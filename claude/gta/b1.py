@@ -90,7 +90,7 @@ def s2(t):
         else:
             u=t-h2;f=spr(f,'police',X2-520*u,y-190-560*u+560*u*u,180,90,(int(u*500/24)%14*24+24)) if u<1.5 else f;f=vzryv(f,X2+80,y-120,t,h2,340,sd=3)
     if t>15.4:                                                       # Германия выезжает из дыма
-        X3=mx(-420,340,ss(t,15.5,16.4))+14*s_(t*2);f=polF(f,t,X3,y+10,190,90,.1);g=tk(A(SUS,yaw=.35,px=.5),3,t,0,.26);f=B(f,'de',g,t,X3-6,y+10-190*1.18+74,74,S=ST(t,.4),post=gari,**RIC)
+        X3=mx(-420,340,ss(t,15.5,16.4))+14*s_(t*2);f=polF(f,t,X3,y+10,190,90,.1);g=tk(A(SUS,yaw=.35,px=.5),3,t,0,.26);f=B(f,'de',g,t,X3-6,y+10-190*1.36+74,74,S=ST(t,.4),post=gari,**RIC)
         f=spr(f,'police',X3,y+10+2.6*s_(t*31+.1),190,90,0,mig(t,.1),clip=niz(y+10-190*1.02)*(np.abs(XX-X3)<150))
         [f:=dym(f,X3-560+i*50,y-150,t,15.6+i*.45,7,.8,(.25,.2,.28)) for i in range(5)]
     aim=ss(t,11.4,11.8);au=tk(A(HA if t<fi else SMI,yaw=-.35,px=-.6),7,t,.02,.34);au=tk(au,29,t,.02,.32) if t>14 else au
@@ -217,7 +217,7 @@ def s5(t):
     if sho:
         for i in range(5): k=int(t*7+i*.4)/7;f=iskry(f,960+850*s_(k*(13+i)),760+90*s_(k*(7+i)),t,k-i*.05,12,.6)
     # Германия спокойно идёт сквозь пули
-    gx=mx(960,960,0);gy=mx(690,1010,ss(t,38.9,42.5));gr=mx(74,150,ss(t,38.9,42.5));G=PO(8);w=ss(t,44.2,45.2)
+    gx=mx(960,960,0);gy=mx(812,1010,ss(t,38.9,42.5));gr=mx(74,150,ss(t,38.9,42.5));G=PO(8);w=ss(t,44.2,45.2)
     if t>38.8:
         x,y,r=mx(gx,G[0]+30,w),mx(gy,G[1],w),mx(gr,125,w);g=blink(tk(A(SUS,U=.15,D=.17,bt=0,yaw=.05),78,t,0,.26),t,.2)
         if 45.2<t<48.9: g=blink(A(CALM,yaw=-.35,px=-.6),t)
