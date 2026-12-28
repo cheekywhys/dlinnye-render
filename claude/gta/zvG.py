@@ -27,6 +27,30 @@ def mu(tr,ss_,a,b,g=1.2,lo=1800,mixl=.4,fi=.3,fo=.4):
     b=min(b,T);n=int((b-a)*SR);x=rd(B+'music_lib/'+MF[tr]+'.mp3',ss_,b-a+.2)[:n];x=np.r_[x,np.zeros(n-len(x))];x=fil(x,None,lo)*mixl+x*(1-mixl);x/=np.sqrt((x**2).mean())+1e-9;q=np.arange(n)/SR;add(G.M,x*g*np.minimum(1,q/fi)*np.minimum(1,(b-a-q)/fo),a,1.)
 lap=lambda a,b,dt,f:[f(x) for x in np.arange(a,b,dt)]
 mute=[]
+if GL=='b1':
+    boom,rl,rv,ric,pan,gp,pin,hit_,fire_,tromb=[F(f) for f in('battle/explosion.wav','vehicles/rocket_launch.wav','jungle/rocket_volley.wav','impacts/ricochet.wav','weapons/frying_pan_bonk.wav','weapons/gun_cartoon_pop.wav','weapons/grenade_pin_throw.wav','battle/hit.wav','magic/fire_blast.wav','crowd/fail_trombone.wav')];pu=[F('impacts/punch_cartoon_%d.wav'%i) for i in(1,2,3)]
+    def BUM(a,g=1.): fx(rev(boom,1.,.3),a,.75*g);bum(a,1.2,40,3.6,1.15*g);fx(rev(crash,.5,.2),a+.04,.28*g);fx(rev(sto,.8,.3),a+.35,.22*g)
+    def OCH(a,b,g,dt=.095,sd=1,pr=.7,x=None):                         # стрельба очередями
+        r=np.random.default_rng(sd)
+        for q in np.arange(a,b,dt):
+            if np.sin(q*4.1+sd)+.55>1-pr*1.4+r.uniform(-.2,.2): fx(sh if x is None else x,q+r.uniform(0,.02),g*r.uniform(.7,1.1))
+    def RIC(a,b,g,n,sd=5): [fx(ric,q,g) for q in np.random.default_rng(sd).uniform(a,b,n)]
+    s1,s2,s3,s4,s5,s6=[S['s%d'%i] for i in range(1,7)]
+    motor(0,s3[0],.12,84);motor(*s3,.15,96);motor(*s4,.12,86);fx(eng,0,.3);fx(skid,.1,.22);sirena(0,12.4,.035);sirena(12.7,13.6,.05,1.);sirena(15.5,18.4,.04);sirena(26.2,32.1,.02,2.);fx(eng,s3[0],.25)
+    OCH(.2,5.9,.17,.11,2);RIC(1.4,5.8,.12,7);fx(rev(met,.3,.2),4.02,.5);fx(gls,4.05,.3);wh(4.0,.3,.2);fx(rev(pin,.2,.2),4.55,.55);wh(5.25,.5,.35);[fx(tick,5.4+i*.14,.25) for i in range(4)];BUM(5.95,1.15);BUM(6.05,.7);svist(6.15,.95,.10,900,300);BUM(7.15,.9);fx(gls,7.15,.45);fx(met,7.2,.4);fx(skid,7.5,.18)
+    OCH(9.8,12.3,.13,.13,3);wh(11.0,.35,.3);fx(rev(met,.2,.15),11.33,.22);fx(rl[:int(.9*SR)],12.0,.55);fx(rev(can,.7,.3),12.03,.45);BUM(12.42,1.2);svist(12.55,1.,.08,800,260);fx(skid,12.9,.35);BUM(13.55,1.1);fx(met,14.3,.12);svist(13.7,1.2,.06,700,240);fx(eng,15.5,.18)
+    fx(gasp,18.45,.2)
+    for i,(a,g) in enumerate(((18.75,.6),(19.55,.55),(20.35,.55),(20.95,.55),(21.45,.55),(24.1,.6),(24.6,.55),(25.1,.55))): fx(pu[i%3],a,g);fx(bnc,a+.03,.3);svist(a+.06,.55,.07,500,1300);bum(a,.25,60,6,.45)
+    fx(rev(sq_,.3,.2),21.95,1.);fx(gls,21.97,.45);bum(21.95,.4,52,5,.9);fx(rev(ko,.4,.2),22.1,.2);skrip(22.25,.8,.05,640);fx(rev(whip,.2,.1),22.85,.12);skrip(22.9,.5,.10,420);wh(23.05,.5,.4);svist(23.2,.6,.09,1100,400);skrip(23.5,.45,.07,460)
+    vert(26.0,32.15,([26.0,26.9,32.15],[.4,1.,1.]),.36);OCH(26.95,31.5,.26,.075,7,.8);RIC(27.1,31.4,.15,8,9);fx(rev(met,.2,.1),27.6,.15);fx(rev(met,.2,.1),30.2,.15);fx(skid,28.95,.3);fx(skid,30.2,.2)
+    wh(30.7,.35,.3);fx(rl[:int(.8*SR)],31.75,.55);fx(rev(can,.7,.3),31.78,.45);BUM(32.15,1.);vert(32.2,33.75,([32.2,33.75],[1.,.7]),.4);svist(32.3,1.45,.14,1500,260);BUM(33.75,1.35);fx(gls,33.8,.3);fx(fire_,33.9,.3)
+    OCH(36.0,40.25,.27,.08,11,.85);OCH(36.05,40.2,.16,.13,12,.8,gp);OCH(36.0,40.2,.18,.11,13,.7);RIC(36.1,40.2,.15,12,3);BUM(37.3,1.);fx(pu[0],38.05,.6);fx(rev(ko,.4,.2),38.45,.2);BUM(38.7,1.)
+    [tup(q,.12) for q in np.arange(39.,42.4,.45)];fx(cric[:int(3*SR)] if len(cric)>3*SR else cric,40.5,.05)
+    [tup(q,.2) for q in np.arange(43.75,45.2,.10)];fx(rev(pin,.2,.2),45.3,.45);[(fx(pop,45.5+(i+.8)*.42,.32),wh(45.5+(i+.55)*.42,.18,.12)) for i in range(8)];[fx(tick,45.5+i*.21,.16+.012*i) for i in range(16)];[fx(tick,48.9+i*.08,.36) for i in range(5)]
+    BUM(49.3,1.5);fx(gls,49.4,.4);[tup(49.95+i*.09,.35) for i in range(8)];fx(rev(ko,.6,.3),50.4,.2);fx(tromb[:int(1.6*SR)],50.6,.16)
+    fon_(tankr,52.2,57.,.42,.3);fon_(tankr,57.,60.1,.55,.1);motor(52.2,60.1,.12,44,.04);sirena(52.2,55.2,.03);[(fx(crash,a,.6),fx(rev(met,.5,.3),a,.5),fx(gls,a+.05,.4),bum(a,.6,45,5,1.)) for a in(53.45,54.15)];fx(rev(can,1.,.4),55.2,.85);bum(55.2,.9,38,4,1.3);BUM(55.32,1.);wh(57.0,.5,.35,150,1800);skrip(58.0,.8,.06,170);fx(rev(met,.4,.3),59.75,.35)
+    fx(rev(can,1.6,.5),60.2,1.);BUM(60.2,1.5);bum(60.55,1.4,33,2.2,1.6)
+    mu('G',24.,0,49.28,1.5,2600,.3,.05,.03);mu('G',74.,52.2,60.18,1.6,2600,.3,.1,.03)
 if GL=='g2':
     ud=AT[15]-1.25;wh(ud-.34,.34,.3);bum(ud,1.,42,4.5,1.2);fx(rev(sto,.8,.3),ud,.8);fx(crash[:int(.8*SR)],ud,.35);[drip(ud+.6+i*.23,.05,900) for i in range(4)];motor(S['tup'][1]-1.2,S['tup'][1],.2,90);fx(eng,S['tup'][1]-1.4,.35);fx(rev(sto,.5,.3),S['tup'][1]-.4,.4);sirena(0,ud,.035,1.)
     a,b=S['m1'][0],S['m3'][1];fx(nois(b-a,400,5200,3)*(.7+.3*np.sin(np.arange(int((b-a)*SR))/SR*7)),a,.075);lap(a,b,.42,lambda x:fx(nois(.3,900,5000,int(x*50))*np.sin(np.pi*np.linspace(0,1,int(.3*SR)))**2,x,.10));p=e(17)-.30;fx(rev(tick,.3,.2),p,.6);fx(spark,p+.05,.30);[fx(pop,x,.10) for x in np.arange(a+.6,b,.9)]

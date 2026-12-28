@@ -7,15 +7,16 @@ STO=cv2.resize(STO,(W,H),interpolation=cv2.INTER_CUBIC).astype(np.float32)
 WOW=A(SCARE,U=.29,D=.27,cl=.26,mw=.24);ZLO=dict(SUS,U=.13,D=.16,bt=.20,mw=.2)
 YC=XX*0+YY
 def niz(y): return np.clip((YC-y)/2+.5,0,1)
-def ekF(f,t,x,y,p,us,br,au=None,inn=None,an=0.,hop=0.,mid=None,sp=1.):    # суперкар спереди с экипажем; mid(f) рисует то, что держит задний ряд
+def ekF(f,t,x,y,p,us,br,au=None,inn=None,an=0.,hop=0.,mid=None,sp=1.,noz=0):    # суперкар спереди с экипажем; mid(f) рисует то, что держит задний ряд
     P=lambda X,Z:(x+X*p*math.cos(an)+Z*p*math.sin(an),y-Z*p*math.cos(an)+X*p*math.sin(an));j=lambda s:.012*p*s_(t*23+s)*sp
-    f=ten(f,x,y,p*1.75,.8);f=spr(f,'super',x,y,p,0,0,0,an)
+    mz=1-((XX<x-1.0*p)&(YC>y-1.42*p)&(YC<y-.99*p)).astype(np.float32) if noz else 1
+    f=ten(f,x,y,p*1.75,.8);f=spr(f,'super',x,y,p,0,0,0,an,clip=mz if noz else None)
     if inn: X,Y=P(.98,1.42);f=B(f,'in',inn,t,X,Y+.30*p+j(2)-hop*.35*p,.30*p,rot=an-.05*s_(t*4.4),S=ST(t+.7,1.4),**RIC)
     if au: X,Y=P(-.02,1.98);f=B(f,'au',au,t,X,Y+.36*p+j(1)-hop*.3*p,.36*p,rot=an+.05*s_(t*4+1),S=ST(t,1.4),**RIC)
     if mid: f=mid(f,P)
     X,Y=P(.50,1.32);f=B(f,'br',br,t,X,Y+.38*p+j(3)-hop*.3*p,.38*p,rot=an+.08+.06*s_(t*13)*sp,S=ST(t+.3,1.),capj=hop*.4,**RIM)
     X,Y=P(-.55,1.34);f=B(f,'us',us,t,X,Y+.42*p+j(4)-hop*.2*p,.42*p,rot=an-.06+.03*s_(t*3.3),S=ST(t,1.),capj=hop*.25,**RIM)
-    f=spr(f,'super',x,y,p,0,0,0,an,clip=niz(y-1.10*p))
+    f=spr(f,'super',x,y,p,0,0,0,an,clip=niz(y-1.10*p)*mz)
     f=ruki(f,[(*P(-.55+sg*.26,1.13+.05*sg*s_(t*2.6)),.0013*p,sg*.4,-sg) for sg in(-1,1)])
     for sg in(-1,1): f=glow(f,*P(sg*.80,.74),p*.13,(255,240,205),.35)
     return f
@@ -62,7 +63,10 @@ def s1(t):
             Y2-=ss(t,4.0,4.4)*.32*p;pu=ss(t,4.65,4.85);f=spr(f,'granata',X2,Y2,p*1.0,90,an=.3+.5*ss(t,4.9,th));f=ruki(f,[(X2+10,Y2+.16*p,.0014*p,.2,1),(X2-.05*p-.35*p*pu,Y2-.22*p-.1*p*pu,.0012*p,0,-1)])
             if t>4.7: f=ov(f,lambda c:(c.arc(X2-.05*p-.42*p*pu,Y2-.24*p-.1*p*pu,.05*p,0,7),c.set_source_rgb(.95,.9,.8),c.set_line_width(5),c.stroke()))
         return f
-    f=ekF(f,t,x+dx,y+dy,p,us,br,A(HA if t>bo else SMI,yaw=-.25,px=-.4,cl=.08+.1*abs(s_(t*7)) if t<4 else .1),inn,an=-.03+.03*s_(t*1.3)+tx*.0009,hop=abs(s_((t-bo)*9))*math.exp(-(t-bo)*4) if t>bo else abs(s_(t*3.1))**8*.25,mid=mid)
+    f=ekF(f,t,x+dx,y+dy,p,us,br,A(HA if t>bo else SMI,yaw=-.25,px=-.4,cl=.08+.1*abs(s_(t*7)) if t<4 else .1),inn,an=-.03+.03*s_(t*1.3)+tx*.0009,hop=abs(s_((t-bo)*9))*math.exp(-(t-bo)*4) if t>bo else abs(s_(t*3.1))**8*.25,mid=mid,noz=t>4.02)
+    if t>4.02:
+        u=t-4.02;f=iskry(f,x-1.17*p,y-1.15*p,t,4.02,40,.8)
+        if u<1.2: X,Y=x-1.17*p-420*u,y-1.15*p-520*u+1500*u*u;f=ov(f,lambda c:(c.translate(X,Y),c.rotate(-u*11),rr(c,-44,-26,88,52,18),fs(c,'#e8182a',7),rr(c,-32,-16,64,32,8),fs(c,'#cfe8ff',3)))
     if th<=t<bo: u=(t-th)/(bo-th);f=spr(f,'granata',mx(1360,1530,u),mx(420,760,u)-330*u*(1-u)*2.4,mx(330,120,u),90,int(u*12)%6*60)
     if t>4.9: X,Y=1300,300
     if t>=kr: f=ov(f,lambda c:[(c.save(),c.translate(1500+BR_[i][0]*700*(t-kr)*2,880+BR_[i][1]*500*(t-kr)*2-300*(t-kr)+1500*(t-kr)**2),c.rotate(i+t*9),poly(c,[(-18,-10),(16,-14),(8,16)]),fs(c,'#cfe8ff',3),c.restore()) for i in range(18)]) if t<kr+.8 else f
@@ -88,7 +92,7 @@ def s2(t):
     if t>15.4:                                                       # Германия выезжает из дыма
         X3=mx(-420,340,ss(t,15.5,16.4))+14*s_(t*2);f=polF(f,t,X3,y+10,190,90,.1);g=tk(A(SUS,yaw=.35,px=.5),3,t,0,.26);f=B(f,'de',g,t,X3-6,y+10-190*1.18+74,74,S=ST(t,.4),post=gari,**RIC)
         f=spr(f,'police',X3,y+10+2.6*s_(t*31+.1),190,90,0,mig(t,.1),clip=niz(y+10-190*1.02)*(np.abs(XX-X3)<150))
-        [f:=dym(f,X3-200+i*60,y-190,t,15.6+i*.45,7,.8,(.25,.2,.28)) for i in range(5)]
+        [f:=dym(f,X3-560+i*50,y-150,t,15.6+i*.45,7,.8,(.25,.2,.28)) for i in range(5)]
     aim=ss(t,11.4,11.8);au=tk(A(HA if t<fi else SMI,yaw=-.35,px=-.6),7,t,.02,.34);au=tk(au,29,t,.02,.32) if t>14 else au
     if fi-.35<t<fi+.05: au=dict(au,U=.05,lid=1.)
     def gun(f,P):
@@ -99,7 +103,7 @@ def s2(t):
     face=(A(HA,yaw=.3,px=.6),A(WOW,yaw=-.3,px=-.7,cl=.2+.14*abs(s_(t*8))),A(CALM,yaw=-.2,px=-.6)) if t<ht or t>14 else (A(SCARE,yaw=-.3,px=-.7),A(WOW,yaw=-.4,px=-.9),A(HA,yaw=-.3,px=-.7))
     f=ekB(f,t,x,y,p,face[0],face[1],au,face[2],an=.006*s_(t*9),gun=gun,hop=max(0,s_((t-ht)*7))*math.exp(-(t-ht)*3) if t>ht else 0)
     if fi<=t<ht: u=(t-fi)/(ht-fi);X=mx(x-3.0*p,Lp+170,u);Y=y-mx(1.52*p,140,u);f=dym(f,X+90,Y,t,fi,8,.6);f=vspyh(f,X+70,Y,0,120,t);f=spr(f,'raketa',X,Y,210,270)
-    return zf(f,z,mx(960,1010,ss(t,14.2,14.6)) if t<16 else 960,620) if z>1.003 else f
+    return zf(f,z,960,540) if 0 else f
 # ---------- 3. вид от водителя: прохожие
 PRO=[(18.75,'fr',-.55,-1),(19.55,'jp',.45,1),(20.35,'ca',-.1,-1),(20.95,'eg',.62,1),(21.45,'nz',-.7,-1),(24.1,'gb',.35,1),(24.6,'fr',-.35,-1),(25.1,'it',.6,1)]
 SP_=21.95
@@ -134,7 +138,7 @@ def s3(t):
     a=.3*s_(t*1.7+.6);f=ruki(f,[(620+math.cos(a+q)*250,1130+math.sin(a+q)*180,.95,a+.3*sg,sg) for q,sg in((-2.45,-1),(-.70,1))])
     # лица в зеркале
     def zer(f):
-        x,y,w,h=1240,130,250,74;g=f.copy();g[y-h:y+h,x-w:x+w]=g[y-h:y+h,x-w:x+w]*0+np.array([52,34,76.]);g=B(g,'in',tk(A(WOW,yaw=-.1,px=-.2),67,t,.03,.36),t,x-125,y+92,88,S=ST(t,1.),**RIC);g=B(g,'br',A(WOW,cl=.22+.16*abs(s_(t*9)),yaw=.1),t,x+120,y+96,88,rot=.08*s_(t*13),S=ST(t+.3,1.),**RIM)
+        x,y,w,h=960,150,390,122;g=f.copy();g[y-h:y+h,x-w:x+w]=g[y-h:y+h,x-w:x+w]*0+np.array([52,34,76.]);g=B(g,'in',tk(A(WOW,yaw=-.1,px=-.2),67,t,.03,.36),t,x-185,y+138,138,S=ST(t,1.),**RIC);g=B(g,'br',A(WOW,cl=.22+.16*abs(s_(t*9)),yaw=.1),t,x+180,y+142,138,rot=.08*s_(t*13),S=ST(t+.3,1.),**RIM)
         m=np.zeros((H,W),np.float32);cv2.rectangle(m,(x-w+26,y-h+26),(x+w-26,y+h-26),1,-1);cv2.circle(m,(x,y),1,1,-1);m=np.clip(cv2.GaussianBlur(m,(0,0),1)*1.,0,1)[...,None];f=f*(1-m)+g*m
         return ov(f,lambda c:(rr(c,x-w+22,y-h+22,2*w-44,2*h-44,26),c.set_source_rgb(.05,.04,.08),c.set_line_width(16),c.stroke(),c.move_to(x,y-h+20),c.line_to(x,20),c.set_line_width(20),c.stroke()))
     return zer(f)
@@ -196,7 +200,7 @@ def s5(t):
         gr_=(t-45.5)/.42-OCH.index(n)
         if 0<=gr_<1.15: g=A(SMI,yaw=.35 if gr_>.4 else -.1,px=.7 if gr_>.4 else 0,py=.4)
         if n=='gb' and gr_>=.9: g=A(CALM,yaw=.35,px=.7,py=.2)
-        if n=='it' and 38.05<=t<43.7:
+        if n=='fr' and 38.05<=t<43.7:
             u=ss(t,38.05,38.45);f=luzha(f,x+20,y+4,100*ss(t,38.4,39.6))
             with policaj(n): f=trup(f,n,t,x+60*u,y,r,rot=1.35*u,h=90*math.sin(math.pi*u))
             return bryzgi(f,x,y-r,t,38.05,1.2,30)
@@ -231,19 +235,17 @@ def s5(t):
         f=vzryv(f,x-60,y-60,t,GB,560,sd=1);f=FL(f,max(0,1-u/.18)*.9)
     if t<43.6:                                                       # камера гуляет по перестрелке
         zz=1.34-.30*ss(t,42.6,43.6);cx=mx(520,1400,ss(t,36.7,37.3));cx=mx(cx,1500,ss(t,37.8,38.0));cx=mx(cx,960,ss(t,38.7,39.3));f=nz_(f,zz,cx,860)
-    z2=ss(t,48.75,49.05)*(t<GB)
-    if z2: f=nz_(f,1+.45*z2,G[0]-60,820)
     return f
 # ---------- 6. угнанный танк
 def s6(t):
     if t<57.0:                                                       # сбоку давит полицию
-        x=mx(-700,1000,ss(t,52.2,54.6))+90*(t-54.6)*(t>54.6);tx,ty=tryas(t,(53.45,40),(54.25,40),(55.2,60));f=zf(STO,1.04,960-tx,540-ty);y=1000;p=205
-        for X,a,k in((760,53.45,0),(1240,54.25,1),(1690,56.2,2)):
-            s=ss(t,a-.12,a+.12);f=ten(f,X,y-40,360,.7)
-            if s<.5: f=polF(f,t,X,y-40,170,270,k*.3)
-            else: im,cx,cy,pp=SP('police',270,0,0);q=cv2.resize(im,None,fx=170/pp*1.12,fy=170/pp*.34,interpolation=cv2.INTER_AREA);f=lay(f,q*255*np.array([1/1,1,1,1]),X,y-40-q.shape[0]/2) if 0 else sq_(f,q,X,y-40)
+        x=mx(-700,1000,ss(t,52.2,54.6))+90*(t-54.6)*(t>54.6);tx,ty=tryas(t,(53.45,40),(54.15,40),(55.2,60));f=zf(STO,1.04,960-tx,540-ty);y=1000;p=205
+        for X,a,k in((800,53.45,0),(1510,54.15,1)):
+            s=ss(t,a-.12,a+.12);f=ten(f,X,y-40,320,.7)
+            if s<.5: f=polF(f,t,X,y-40,140,270,k*.3)
+            else: im,cx,cy,pp=SP('police',270,0,0);q=cv2.resize(im,None,fx=140/pp*1.12,fy=140/pp*.34,interpolation=cv2.INTER_AREA);f=lay(f,q*255*np.array([1/1,1,1,1]),X,y-40-q.shape[0]/2) if 0 else sq_(f,q,X,y-40)
             f=iskry(f,X,y-120,t,a,60);f=dym(f,X,y-90,t,a,10,1.1,(.5,.45,.55))
-        up=sum(math.sin(math.pi*min(1,max(0,(t-a+.15)/.8))) for a in(53.45,54.25));pi=0
+        up=sum(math.sin(math.pi*min(1,max(0,(t-a+.15)/.8))) for a in(53.45,54.15));pi=0
         sh_=55.2;rc=math.exp(-(t-sh_)*6)*(t>=sh_);X=x-40*rc;Y=y+6-46*up+3*s_(t*40);f=ten(f,X,y+4,720,.8)
         def on_(X_,Z,k=1): return X+X_*p,Y-Z*p
         for n,g,X_,Z,r in(('in',A(HA,yaw=.3,px=.6),-2.75,1.55,84),('br',A(WOW,yaw=.3,px=.5,cl=.2+.15*abs(s_(t*9))),-1.85,1.72,94)): f=B(f,n,g,t,*on_(X_,Z),r,h=abs(s_(t*9+X_))*12,S=ST(t,1.3),**RIC)
@@ -268,9 +270,24 @@ def wasted(f,k):
     f[430:650]*=1-.6*k
     def fn(c): c.translate(960,540);c.scale(1+.25*(1-k),1+.25*(1-k));c.push_group();nadpis(c,'WASTED',0,66,190,(.93,.10,.16),(.05,.0,.02),.10);c.pop_group_to_source();c.paint_with_alpha(k)
     return ov(f,fn)
+CAM={0:[(0,1,960,540),(2.2,1,960,540),(2.6,1.42,840,640),(4.0,1.46,840,640),(4.3,1.6,1260,480),(5.25,1.62,1270,480),(5.6,1,960,540),(7.4,1,960,540),(7.75,1.5,960,600),(9.4,1.56,960,600)],
+ 1:[(9.4,1.75,1080,740),(11.3,1.75,1080,740),(11.75,1,960,540),(14.25,1,960,540),(14.6,1.75,1080,740),(15.9,1.75,1080,740),(16.35,1.8,420,800),(18.4,1.9,420,800)],
+ 3:[(26,1,960,540),(26.6,1.05,960,560),(26.95,1.62,1230,720),(28.5,1.62,1230,720),(28.85,1.72,1290,730),(30.4,1.75,1290,730),(30.8,1,960,540),(36,1,960,540)],
+ 4:[(45.2,1,960,540),(45.6,1.55,620,800),(48.4,1.55,1258,800),(48.75,1.6,1320,800),(49.05,1.95,1430,820),(49.29,2.0,1430,820),(49.3,1,960,540),(50.7,1,960,540),(51.2,1.6,1320,800),(52.2,1.65,1320,800)],
+ 5:[(52.2,1,960,540),(54.5,1,960,540),(54.8,1.12,960,600),(55.1,1,960,540),(57,1,960,540)]}
+def kam(f,i,t):
+    K=CAM.get(i)
+    if not K or t<K[0][0] or t>K[-1][0]: return f
+    a=max(k for k in K if k[0]<=t);n=[k for k in K if k[0]>t]
+    if not n: return f if a[1]<=1 else nz_(f,*a[1:])
+    n=n[0];u=ss(t,a[0],n[0]);return nz_(f,*[mx(a[j],n[j],u) for j in(1,2,3)])
+ZV=[(0,2),(6.0,3),(20.95,4),(32.2,5)]
+def hud_(f,t):
+    if t>60.2: return f
+    a,n=[q for q in ZV if q[0]<=t][-1];return tablo(f,t,n,a if a else -9,1000000+int(t*1370),14200000+t*8100,0,1.)
 SC=[s1,s2,s3,s4,s5,s6]
 def frame(t):
-    i=max(k for k in range(6) if t>=C[k]);f=SC[i](t);f=bloom(np.clip(f,0,400),.38,185);return np.clip(f,0,255).astype(np.uint8)
+    i=max(k for k in range(6) if t>=C[k]);f=kam(SC[i](t),i,t);f=hud_(bloom(np.clip(f,0,400),.38,185),t);return np.clip(f,0,255).astype(np.uint8)
 if len(ARZ)>1 and ARZ[0].endswith('b1.py'):
     cv2.setNumThreads(1)
     if ARZ[1]=='s':
