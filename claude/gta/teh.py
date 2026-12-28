@@ -2,7 +2,7 @@
 # нос машины смотрит на −Y; угол 0 — спереди, 90 — нос вправо
 import sys,os;sys.path.insert(0,'/home/claude/z');AR=sys.argv[:];sys.argv=AR[:1]+AR[1:3]+['x']
 exec(open('/home/claude/z/lib3d.py').read().split('# ---- материалы')[0])
-KTO=AR[4];ANG=[float(a) for a in AR[5].split(',')];MIG=int(AR[6]) if len(AR)>6 else 0
+KTO=AR[4];ANG=[tuple(float(q) for q in (a+'p0').split('p')[:2]) for a in AR[5].split(',')];MIG=int(AR[6]) if len(AR)>6 else 0
 FONT=bpy.data.fonts.load('/home/claude/f/a.ttf')
 K=lambda n,c,r=.25,m=0.,**k:mat(n,c,r,m,**k)
 E_=lambda n,c,e:mat(n,c,.4,em=c,es=e)
@@ -177,19 +177,62 @@ def heli():
     c=cyl(.16,5.62,2.42,.62,.01,dk,'x',64);[setattr(box(.16,5.62,2.42,.02,.10,1.2,lop,0),'rotation_euler',(a,0,0)) for a in(.4,1.9)]
     minigan(1.22,-.9,.62,0,1.1);box(1.10,-.85,.66,.30,.16,.10,mat_,.02);cyl(-.30,-1.9,.55,.17,.20,mat_,'z',bev=.03);cyl(-.30,-1.98,.44,.12,.06,fara,'z')
     box(0,-.7,.55,.30,.12,.08,kr,.03);box(0,.5,.55,.30,.12,.08,si,.03);return 3.3,7.6
-MD=dict(police=police,jeep=jeep,tank=tank,heli=heli)
+def super_():                                                         # красный суперкар банды, верх открыт
+    ML=K('rl',(.62,.004,.012),.13,coat=1.);bk=chern;kozh=K('kozh',(.10,.02,.045),.45,coat=.3)
+    o=kuzov(5,1,0,[(-2.42,.78,.24,.42,.46),(-2.36,.92,.16,.46,.51),(-2.05,1.02,.13,.60,.66),(-1.45,1.08,.12,.80,.83),(-.90,1.05,.12,.77,.84),(-.2,.99,.12,.72,.83),(.8,1.02,.12,.77,.87),(1.45,1.08,.13,.84,.93),(2.05,1.05,.20,.86,.95),(2.32,.98,.30,.84,.92),(2.38,.86,.40,.78,.86)],ML)
+    Y=(-1.45,1.45);cut(o,*[cyl(sg*1.02,y,.37,.45,.60,mat_) for sg in(-1,1) for y in Y],box(0,.05,.95,1.52,1.70,.72,mat_,.12))
+    box(0,.05,.52,1.60,1.76,.10,mat_,.02);[box(sg*.79,.05,.72,.06,1.70,.34,kozh,.02) for sg in(-1,1)];box(0,-.80,.74,1.5,.10,.20,bk,.03);box(0,.02,.66,.22,1.4,.24,bk,.04)
+    for sg in(-1,1):
+        for y in Y: koleso(sg*.90,y,.375,.34,sg,chr_,7);box(sg*.70,y,.45,.30,.92,.54,mat_,.02);arka(sg*1.045,y,.37,.45,bk,.022)
+        q=ploskost([(.10,.60),(.10,1.02),(.24,1.10),(.40,1.06),(.44,.60)],sg*.40-.25,sg*.40+.25,kozh,.06);ploskost([(.12,.78),(.10,1.00),(.13,1.0),(.16,.78)],sg*.40-.16,sg*.40+.16,K('stz',(.75,.05,.08),.4),.02);box(sg*.40,-.12,.62,.50,.60,.14,kozh,.05)
+        q=box(sg*.66,-2.20,.60,.46,.10,.05,fara,.018);q.rotation_euler=(.12,sg*.20,sg*.42);q=box(sg*.70,-2.33,.27,.44,.14,.16,bk,.03);q.rotation_euler=(0,0,sg*.30)
+        q=ploskost([(-1.35,.865),(-1.02,.875),(-1.02,.84),(-1.35,.83)],sg*.44-.13,sg*.44+.13,bk,.004)
+        q=box(sg*1.02,.72,.62,.10,.50,.24,bk,.04);q=box(sg*1.10,-.62,.92,.22,.12,.12,ML,.045);box(sg*.98,-.62,.86,.10,.05,.03,bk,.01);box(sg*.62,2.37,.74,.44,.05,.05,stop_,.015);[cyl(sg*(.24+.14*i),2.40,.40,.055,.16,chr_,'y',bev=.01) for i in(0,1)]
+        box(sg*.72,2.12,1.06,.05,.20,.26,bk,.015);box(sg*1.04,2.16,1.22,.03,.42,.20,ML,.015);tube([(sg*1.02,-1.0,.16),(sg*1.04,0,.15),(sg*1.02,1.0,.16)],.045,bk)
+        tube([(sg*.80,-.86,.80),(sg*.66,-.42,1.16)],.028,bk)
+    q=ploskost([(1.98,1.17),(1.96,1.21),(2.10,1.225),(2.38,1.26),(2.38,1.235)],-1.04,1.04,ML,.008)
+    tube([(-.66,-.42,1.16),(0,-.46,1.19),(.66,-.42,1.16)],.028,bk);quad([(-.80,-.86,.81),(.80,-.86,.81),(.66,-.42,1.16),(-.66,-.42,1.16)],K('ls',(.55,.75,.95),.02,0,t=.92),.008)
+    box(0,-2.40,.26,1.0,.08,.14,bk,.03);box(0,-2.42,.14,1.96,.24,.03,bk,.01);box(0,-2.455,.35,.52,.02,.12,bel,.01);T_('B4LLS',(0,-2.47,.35),(math.pi/2,0,0),.115,mat_)
+    c=lathe(0,0,0,[(.155,-.012),(.18,-.012),(.18,.012),(.155,.012)],bk,48,cap=False);c.location=(.40,-.62,.94);c.rotation_euler=(1.1,0,0);box(.40,-.62,.94,.30,.03,.04,bk,.01,(1.1,0,0))
+    for i in range(6): q=box(0,1.22+i*.13,.905+i*.006,1.0-.03*i,.06,.03,bk,.01);q.rotation_euler=(.5,0,0)
+    return 1.35,5.0
+def oruzh(k):                                                         # оружие, ствол на −Y, центр на высоте 1
+    gold=K('gold',(.95,.60,.12),.18,1.);der=noise(K('der',(.35,.12,.03),.35,coat=.6),scale=(1,.2,1),sc=14,c0=(.16,.05,.015),c1=(.48,.18,.05));zel=K('zelb',(.10,.17,.05),.38,coat=.4);kra=K('krb',(.80,.03,.02),.3,coat=.5)
+    c_=lambda y,z,r,w,M,b=.006:cyl(0,y,1+z,r,w,M,'y',40,b);b_=lambda y,z,w,d,h,M,rx=0,bv=.012,x=0:box(x,y,1+z,w,d,h,M,bv,(rx,0,0) if rx else None)
+    if k=='bazuka':
+        c_(.05,0,.085,1.30,zel);c_(-.62,0,.10,.12,chern);c_(.74,0,.12,.20,chern);c_(.20,0,.098,.34,der);c_(-.25,0,.094,.05,gold);c_(.45,0,.094,.05,gold);b_(-.18,-.17,.05,.07,.22,chern,-.25);b_(.10,-.17,.05,.07,.20,chern,-.2);b_(-.05,.13,.05,.22,.08,chern);cyl(0,-.17,1.13,.03,.02,fara,'y');lathe(0,-.66,1,[(.0,-.34),(.05,-.26),(.115,-.10),(.115,.0),(.05,.08)],kra,40).rotation_euler=(-math.pi/2,0,0)
+        return 1.75
+    if k=='raketa':
+        lathe(0,-.35,1,[(.0,.34),(.05,.28),(.115,.12),(.115,.0),(.06,-.08)],kra,40).rotation_euler=(math.pi/2,0,0);c_(.05,0,.055,.66,zel);c_(-.12,0,.062,.04,gold);c_(.40,0,.07,.08,chern)
+        for a in range(4): q=b_(.34,0,.012,.18,.34,chern,0,.004);q.rotation_euler=(0,a*math.pi/4 if a<2 else 0,0)
+        return 1.25
+    if k=='avtomat':
+        b_(0,0,.06,.40,.10,chern);c_(-.42,.015,.016,.50,hrom2);c_(-.36,.05,.02,.26,chern);c_(-.70,.015,.026,.08,chern);b_(-.24,.005,.075,.24,.075,der);b_(.36,-.05,.05,.36,.10,der,.12,.02);b_(.12,-.13,.045,.07,.17,der,.30);b_(-.04,-.17,.042,.09,.17,gold,-.10);b_(-.085,-.31,.042,.09,.16,gold,-.38);b_(-.62,.07,.012,.03,.09,chern);b_(-.02,.065,.03,.30,.03,mat_)
+        return 1.35
+    if k=='pistol':
+        b_(-.05,.05,.075,.46,.10,gold);b_(-.03,-.02,.07,.38,.05,chern);b_(.12,-.14,.07,.12,.24,chern,-.22,.02);c_(-.28,.05,.028,.03,mat_);tube([(0,-.02,.97),(0,-.08,.90),(0,.04,.89),(0,.07,.95)],.012,chern);[b_(.10+i*.022,.05,.08,.008,.085,mat_,0,.001) for i in range(4)]
+        return .85
+    if k=='granata':
+        o=ball(0,0,1,.13,zel,(1,1,1.25));[tube([(.133*math.cos(a)*math.cos(q),.133*math.sin(a)*math.cos(q),1+.166*math.sin(q)) for a in [i*.3927 for i in range(17)]],.007,chern) for q in(-.55,-.18,.18,.55)];cyl(0,0,1.18,.05,.07,chern,'z',32,.008);b_(-.09,.13,.035,.02,.20,hrom2,-.25);tube([(.05,.02,1.20),(.12,.03,1.24),(.16,.03,1.18),(.10,.03,1.13),(.05,.02,1.18)],.011,gold)
+        return .55
+    minigan(0,.25,1,0,1.);[b_(yy,-.16,.05,.07,.20,chern) for yy in(.18,)];b_(-.05,.17,.05,.34,.04,chern);b_(-.20,.12,.04,.04,.10,chern);b_(.10,.12,.04,.04,.10,chern);return 1.9
+MD=dict(police=police,jeep=jeep,tank=tank,heli=heli);MD['super']=super_
+for k_ in('bazuka','raketa','avtomat','pistol','granata','minigan'): MD[k_]=(lambda q:lambda:(2.174,oruzh(q)))(k_)
+ORU=KTO in('bazuka','raketa','avtomat','pistol','granata','minigan')
 def svet():
     W=bpy.data.worlds.new('w');s.world=W;W.use_nodes=True;T=W.node_tree;k=T.links;b=T.nodes['Background'];tc=T.nodes.new('ShaderNodeTexCoord');sx=T.nodes.new('ShaderNodeSeparateXYZ');r=T.nodes.new('ShaderNodeValToRGB');e=r.color_ramp.elements;e[0].position=.48;e[0].color=(.02,.012,.035,1);e[1].position=1;e[1].color=(.10,.05,.30,1)
     for p,c in((.51,(1.,.42,.20)),(.58,(.95,.16,.42)),(.72,(.36,.09,.50))): q=e.new(p);q.color=(*c,1)
     mr=T.nodes.new('ShaderNodeMapRange');mr.inputs['From Min'].default_value=-1;k.new(tc.outputs['Generated'],sx.inputs[0]);k.new(sx.outputs[2],mr.inputs[0]);k.new(mr.outputs[0],r.inputs[0]);k.new(r.outputs[0],b.inputs[0]);b.inputs[1].default_value=.75
 def lampa(loc,to,e,sx,sy,c,par):
     L_=bpy.data.lights.new('a','AREA');L_.energy=e;L_.shape='RECTANGLE';L_.size=sx;L_.size_y=sy;L_.color=c;o=link('a',L_);o.location=loc;o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler();o.parent=par;o.visible_camera=False;return o
-FAR=dict(police=1.6,jeep=1.7,tank=1.75,heli=1.75).get(KTO,1.6)
+FAR=dict(police=1.6,jeep=1.7,tank=1.75,heli=1.75,granata=2.6,super=1.6).get(KTO,1.6)
 if __name__=='__main__':
     hh,ll=MD[KTO]();svet();piv=link('p',None);H_=hh*.46
     lampa((-5,-5,5),(0,0,.7),620,5,2.2,(1,.93,.86),piv);lampa((6,-2.5,3.2),(0,0,.7),520,1.2,5,(.25,.75,1),piv);lampa((-6,2.5,2.6),(0,0,.7),520,1.2,5,(1,.20,.55),piv);lampa((0,6,4.5),(0,0,1),520,6,1.5,(1,.62,.35),piv);lampa((0,0,8),(0,0,0),260,3,6,(.85,.80,1),piv)
-    C=bpy.data.cameras.new('c');C.sensor_width=36;C.lens=50;cam=link('c',C);s.camera=cam;cam.parent=piv;D=ll*FAR;cam.location=(0,-D,1.35);cam.rotation_euler=(Vector((0,0,H_))-Vector((0,-D,1.35))).to_track_quat('-Z','Y').to_euler()
+    C=bpy.data.cameras.new('c');C.sensor_width=36;C.lens=50;cam=link('c',C);s.camera=cam;cam.parent=piv;D=ll*FAR;ZC=H_+.06*D if ORU else 1.35;cam.location=(0,-D,ZC);cam.rotation_euler=(Vector((0,0,H_))-Vector((0,-D,ZC))).to_track_quat('-Z','Y').to_euler()
     bpy.data.objects.remove(link('x',None));gr=box(0,0,-.05,60,60,.1,K('pol',(.03,.022,.045),.22),0);gr.visible_camera=False
     s.render.film_transparent=True;s.render.resolution_x,s.render.resolution_y=1400,800;s.render.resolution_percentage=int(SC*100);c=s.cycles;c.samples=SPP;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE';c.use_adaptive_sampling=True;c.adaptive_threshold=.04;c.max_bounces=6;c.sample_clamp_indirect=4;c.caustics_reflective=c.caustics_refractive=False
     s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=.55;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA';s.render.use_persistent_data=True;os.makedirs(AR[3],exist_ok=True)
-    for a in ANG: piv.rotation_euler=(0,0,math.radians(-a));s.render.filepath='%s/%s_%03d_%d.png'%(AR[3],KTO,int(a)%360,MIG);bpy.ops.render.render(write_still=True)
+    from mathutils import Matrix
+    if ORU: gr.location.z=-3
+    for a,p in ANG: c_=Matrix.Translation((0,0,H_));piv.matrix_world=c_@Matrix.Rotation(math.radians(-p),4,'X')@Matrix.Rotation(math.radians(-a),4,'Z')@c_.inverted();cam.location=(0,-D*(1.35 if p else 1),ZC);gr.hide_render=bool(p);s.render.filepath='%s/%s_%03d%s_%d.png'%(AR[3],KTO,int(a)%360,'p%03d'%p if p else '',MIG);bpy.ops.render.render(write_still=True)
