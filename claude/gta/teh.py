@@ -192,7 +192,7 @@ def super_():                                                         # крас
         tube([(sg*.80,-.86,.80),(sg*.66,-.42,1.16)],.028,bk)
     q=ploskost([(1.98,1.17),(1.96,1.21),(2.10,1.225),(2.38,1.26),(2.38,1.235)],-1.04,1.04,ML,.008)
     tube([(-.66,-.42,1.16),(0,-.46,1.19),(.66,-.42,1.16)],.028,bk);quad([(-.80,-.86,.81),(.80,-.86,.81),(.66,-.42,1.16),(-.66,-.42,1.16)],K('ls',(.55,.75,.95),.02,0,t=.92),.008)
-    box(0,-2.40,.26,1.0,.08,.14,bk,.03);box(0,-2.42,.14,1.96,.24,.03,bk,.01);box(0,-2.455,.35,.52,.02,.12,bel,.01);T_('B4LLS',(0,-2.47,.35),(math.pi/2,0,0),.115,mat_)
+    box(0,-2.40,.26,1.0,.08,.14,bk,.03);box(0,-2.36,.155,1.36,.22,.05,bk,.02);box(0,-2.455,.35,.52,.02,.12,bel,.01);T_('B4LLS',(0,-2.47,.35),(math.pi/2,0,0),.115,mat_)
     c=lathe(0,0,0,[(.155,-.012),(.18,-.012),(.18,.012),(.155,.012)],bk,48,cap=False);c.location=(.40,-.62,.94);c.rotation_euler=(1.1,0,0);box(.40,-.62,.94,.30,.03,.04,bk,.01,(1.1,0,0))
     for i in range(6): q=box(0,1.22+i*.13,.905+i*.006,1.0-.03*i,.06,.03,bk,.01);q.rotation_euler=(.5,0,0)
     return 1.35,5.0
@@ -207,7 +207,7 @@ def oruzh(k):                                                         # оруж
         for a in range(4): q=b_(.34,0,.012,.18,.34,chern,0,.004);q.rotation_euler=(0,a*math.pi/4 if a<2 else 0,0)
         return 1.25
     if k=='avtomat':
-        b_(0,0,.06,.40,.10,chern);c_(-.42,.015,.016,.50,hrom2);c_(-.36,.05,.02,.26,chern);c_(-.70,.015,.026,.08,chern);b_(-.24,.005,.075,.24,.075,der);b_(.36,-.05,.05,.36,.10,der,.12,.02);b_(.12,-.13,.045,.07,.17,der,.30);b_(-.04,-.17,.042,.09,.17,gold,-.10);b_(-.085,-.31,.042,.09,.16,gold,-.38);b_(-.62,.07,.012,.03,.09,chern);b_(-.02,.065,.03,.30,.03,mat_)
+        b_(0,0,.06,.40,.10,chern);c_(-.42,.015,.016,.50,hrom2);c_(-.36,.05,.02,.26,chern);c_(-.70,.015,.026,.08,chern);b_(-.24,.005,.075,.24,.075,der);b_(.36,-.05,.05,.36,.10,der,.12,.02);b_(.12,-.13,.045,.07,.17,der,.30);b_(-.04,-.17,.042,.09,.17,gold,-.10);b_(-.10,-.27,.042,.09,.17,gold,-.30);b_(-.62,.07,.012,.03,.09,chern);b_(-.02,.065,.03,.30,.03,mat_)
         return 1.35
     if k=='pistol':
         b_(-.05,.05,.075,.46,.10,gold);b_(-.03,-.02,.07,.38,.05,chern);b_(.12,-.14,.07,.12,.24,chern,-.22,.02);c_(-.28,.05,.028,.03,mat_);tube([(0,-.02,.97),(0,-.08,.90),(0,.04,.89),(0,.07,.95)],.012,chern);[b_(.10+i*.022,.05,.08,.008,.085,mat_,0,.001) for i in range(4)]
@@ -235,4 +235,4 @@ if __name__=='__main__':
     s.view_settings.view_transform='AgX';s.view_settings.look='AgX - Medium High Contrast';s.view_settings.exposure=.55;s.render.image_settings.file_format='PNG';s.render.image_settings.color_mode='RGBA';s.render.use_persistent_data=True;os.makedirs(AR[3],exist_ok=True)
     from mathutils import Matrix
     if ORU: gr.location.z=-3
-    for a,p in ANG: c_=Matrix.Translation((0,0,H_));piv.matrix_world=c_@Matrix.Rotation(math.radians(-p),4,'X')@Matrix.Rotation(math.radians(-a),4,'Z')@c_.inverted();cam.location=(0,-D*(1.35 if p else 1),ZC);gr.hide_render=bool(p);s.render.filepath='%s/%s_%03d%s_%d.png'%(AR[3],KTO,int(a)%360,'p%03d'%p if p else '',MIG);bpy.ops.render.render(write_still=True)
+    for a,p in ANG: c_=Matrix.Translation((0,0,H_));piv.matrix_world=c_@Matrix.Rotation(math.radians(-p),4,'X')@Matrix.Rotation(math.radians(-a),4,'Z')@c_.inverted();cam.location=(0,-D*(1.85 if p else 1),ZC);gr.hide_render=bool(p);s.render.filepath='%s/%s_%03d%s_%d.png'%(AR[3],KTO,int(a)%360,'p%03d'%p if p else '',MIG);bpy.ops.render.render(write_still=True)

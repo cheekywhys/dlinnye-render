@@ -140,6 +140,7 @@ if VID in('tupik','tupik2'):                                          # глух
 OUTD,a,b=AR[3],int(AR[5]),int(AR[6]);os.makedirs(OUTD,exist_ok=True)
 if VID=='pered':  street(-1,3);o=cam((0,0,1.75),(0,40,2.75),24);setup();move(o,-1,NF)     # смотрим назад, на полицию: дома уходят
 if VID=='bok':    street(-1,2);o=cam((6.4,30,1.75),(-11,30,3.1),19);setup();move(o,1,NF)    # сбоку: город летит влево
+if VID in('stoit','stoit2'): street(-1,2);o=cam((6.4,30,1.75),(-11,30,3.1),19) if VID=='stoit' else cam((-6.2,46,1.75),(11,46,3.1),19);setup()
 if VID=='proba': street(-1,1);o=cam((3,14,1.75),(-11,34,5.1),19);setup()
 if VID=='perek':  street(-3,0);street(1,3);o=cam((0,-14,3.0),(0,30,2.2),24);setup()
 for f in range(a,b):
