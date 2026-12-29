@@ -27,3 +27,11 @@ def bereg():                                                          # бере
         h=R_.uniform(7,30);x=k*9+R_.uniform(-2,2);w=R_.uniform(5,7.5);yy=20+R_.uniform(0,30);box(x,yy,h/2,w,8,h,WALLS[k%6],0);quads([[(x-w/2+.5+j*1.3,yy-4.05,2+i*2.1),(x-w/2+1.4+j*1.3,yy-4.05,2+i*2.1),(x-w/2+1.4+j*1.3,yy-4.05,3.4+i*2.1),(x-w/2+.5+j*1.3,yy-4.05,3.4+i*2.1)] for i in range(int((h-3)/2.1)) for j in range(int((w-1)/1.3))],WM[k%2])
 koll('ber',bereg);c=ekz('ber');d=ekz('ber');d.location=(0,-T.YG,0);d.rotation_euler=(0,0,math.pi)
 HC=avto(1);[kop('k%d'%i) for i in range(3)];EKSP=(.65,.75)
+
+exec(open(GDR+'zad.py').read());[koll('ce%d'%i,kv_centr,P,pk) for i,(P,pk) in enumerate(((Q1,0),(Q2,1),(Q3,2)))]
+def za_mostom():                                                      # улица позади берега: погоня приехала из города
+    box(0,190,-.1,14.7,240,.2,road,0);[box(sg*2.3,76+i*8,.012,.16,3.6,.012,line,0) for sg in(-1,1) for i in range(28)]
+    for i in range(6):
+        for sg in(-1,1): dom(sg*(31+(i%2)*3),84+i*28,11,20,(24,31,20,28,22,30)[(i+(sg>0)*2)%6],i*5+sg+3)
+koll('zm',za_mostom);ekz('zm')
+for i in range(4): c=ekz('ce%d'%(i%3));c.location=(0,72+i*55,0)
