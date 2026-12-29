@@ -10,7 +10,7 @@ jobs:
   part:
     name: part ${{ matrix.j.n }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 300
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix: {j: "${{ fromJSON(inputs.jobs) }}"}
@@ -20,7 +20,7 @@ jobs:
         with: {python-version: '3.13'}
       - name: tools
         run: |
-          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6
+          for n in 1 2 3 4; do sudo timeout 60 apt-get update -q; sudo timeout 110 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 && break; sudo sed -i "s#http://azure.archive#http://archive#g" /etc/apt/apt-mirrors.txt || true; done
           pip install -q bpy==5.3.1 numpy
           sudo mkdir -p /home/claude && for d in $(ls claude); do sudo ln -s "$GITHUB_WORKSPACE/claude/$d" /home/claude/$d; done; sudo chmod a+rx /home/claude; mkdir -p out; nproc
       - name: shoot
