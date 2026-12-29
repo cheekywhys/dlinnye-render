@@ -74,7 +74,7 @@ def dyrka(t,P,D):
         if not ok or not (ob.hide_render or ob in LS): break
         P=loc+D*.004
     if ok and ob.hide_render: return
-    if not ok or ob not in Hn or ob in fly or ob in LS or ob.parent in KOL_ or min(abs(loc.y-q) for q in(-1.45,1.45))<.50 and loc.z<.84 and abs(loc.x)>.7: return
+    if not ok or ob not in Hn or ob in fly or ob in LS or ob.parent in KOL_ or min(abs(loc.y-q) for q in(-1.45,1.45))<.50 and loc.z<.84 and abs(loc.x)>.7 or (loc.z>.84 and -.95<loc.y<-.35): return
     q=n.to_track_quat('Z','Y');r=rn.uniform(.026,.040);g=[]
     for rr_,M,h in((r*1.75,kr_,.004),(r,dk_,.007)):
         m=12;v=[(0,0,h)]+[(rr_*(1+.22*rn.uniform(-1,1))*math.cos(a*6.2832/m),rr_*(1+.22*rn.uniform(-1,1))*math.sin(a*6.2832/m),h) for a in range(m)];me=bpy.data.meshes.new('h');me.from_pydata(v,[],[(0,i+1,(i+1)%m+1) for i in range(m)]);me.materials.append(M);o=link('h',me);o.matrix_world=Matrix.Translation(loc)@q.to_matrix().to_4x4();o.parent=ob.parent if ob.parent in FE else HE;g.append(o)

@@ -121,7 +121,7 @@ def avto(uron=0,fara_l=1):                                            # крас
                 ok,loc,n,_i,ob,_m_=s.ray_cast(dg,P,D)
                 if not ok or not(ob.hide_render or ob in LS or ob in snyat_): break
                 P=loc+D*.004
-            if not ok or ob not in Hn or ob.hide_render or ob.parent in KO_ or min(abs(loc.y-q) for q in(-1.45,1.45))<.50 and loc.z<.84 and abs(loc.x)>.7: return
+            if not ok or ob not in Hn or ob.hide_render or ob.parent in KO_ or min(abs(loc.y-q) for q in(-1.45,1.45))<.50 and loc.z<.84 and abs(loc.x)>.7 or (loc.z>.84 and -.95<loc.y<-.35): return
             q=n.to_track_quat('Z','Y');r=r_.uniform(.026,.040)
             for rr_,M,hh in((r*1.75,kr_,.004),(r,dk_,.007)):
                 m=12;v=[(0,0,hh)]+[(rr_*(1+.22*r_.uniform(-1,1))*math.cos(a*6.2832/m),rr_*(1+.22*r_.uniform(-1,1))*math.sin(a*6.2832/m),hh) for a in range(m)];me=bpy.data.meshes.new('h');me.from_pydata(v,[],[(0,i+1,(i+1)%m+1) for i in range(m)]);me.materials.append(M);o=link('h',me);o.matrix_world=Matrix.Translation(loc)@q.to_matrix().to_4x4();o.parent=HE
