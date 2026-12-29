@@ -14,10 +14,12 @@ TEP=dict(rim=(255,190,120),tn=(1.03,.99,.95))
 def dyrk(c,x,y,r): c.new_path();c.arc(x,y,r*1.5,0,7);c.set_source_rgb(.55,.5,.5);c.fill();c.new_path();c.arc(x,y,r,0,7);c.set_source_rgb(.02,.02,.03);c.fill()
 def pyl(c,X,Y,R,q=.75):                                                # побелка после обвала
     c.new_path();c.arc(X,Y-R,R*.985,0,7);c.clip();r=np.random.default_rng(4)
-    for i in range(26): a,b,s=r.uniform(-1,1),r.uniform(-2.,-.2),r.uniform(.08,.34);g=cairo.RadialGradient(X+a*R,Y+b*R,0,X+a*R,Y+b*R,s*R);g.add_color_stop_rgba(0,.93,.90,.86,q);g.add_color_stop_rgba(.6,.93,.90,.86,q*.5);g.add_color_stop_rgba(1,.93,.90,.86,0);c.new_path();c.arc(X+a*R,Y+b*R,s*R,0,7);c.set_source(g);c.fill()
+    for i in range(34):                                                # мелкие крошки по краям, лицо чистое
+        w=r.uniform(0,2*math.pi);d=r.uniform(.74,.97);s=r.uniform(.025,.075)
+        c.save();c.translate(X+math.cos(w)*d*R,Y-R+math.sin(w)*d*R);c.rotate(w*3);c.scale(s*R,s*R*.7);c.new_path();c.arc(0,0,1,0,7);c.restore();c.set_source_rgba(.95,.93,.90,.55+.4*q);c.fill()
 def shary(k,f,n,g,P,r,**kw):
     x,y,z,p=k.P(P)
-    return k.za(f,lambda q:B(q,n,g,k.t,x,y+r*p,r*p,**{**TEP,**kw}),z-r*.12) if z>.7 else f
+    return k.za(f,lambda q:B(q,n,g,k.t,x,y+r*p,r*p,**{**TEP,**kw}),z-(1.3 if n=='de' and k.t>18 else r*.12)) if z>.7 else f
 BL_=[a for a,*_ in TC]
 def ryad(t,x,y,z,R=2.): return max([math.exp(-(t-a)*9)*(1 if sum((q-w)**2 for q,w in zip(p,(x,y,z)))<R*R else 0) for a,p in TC if 0<=t-a<.4] or [0])
 SHG=8.95;SHA=10.42                                                     # слетают шляпы продавца и Австралии
