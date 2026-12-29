@@ -30,7 +30,7 @@ def gang(n,t):                                                        # мест
     if t>=DIV: P=poleT(t-DIV,(-7.6,12.4,.9),(1.5,9.),14.);return P,.45,(t-DIV)*9,('net' if P[2]<-1 else 'let')
     return (x,y,.45+h+j+(.55 if t>10 else 0)),.45,0.,''
 def akt(t):
-    a=dict(w0=(0,0,0) if t<.04 else None,w1=(0,0,0) if t>=.04 else None)
+    a=dict(w0=None,w1=(0,0,0))
     for i,(x,y,t0) in enumerate(BO): P=(x,y,0,i*1.1);a['b%d'%i]=P if t<t0 else kuv(t-t0,P,((-1)**i*3.,(4,5,3)[i%3]),0,2.,(12,10,13)[i%3],.62,polov=5) if t<t0+1.9 else None
     a['j1']=(*JP[:2],0,JP[2]) if t<JB else kuv(t-JB,(*JP[:2],0,JP[2]),(-2.6,3.5),0,.9,11.5,1.1,polov=3,n=2)
     a['j2']=jip2(t);a['div']=(-7.6,11.6,0,0) if t<DIV else kuv(t-DIV,(-7.6,11.6,0,0),(1.0,4.),0,1.,12.5,.6,polov=3) if t<DIV+3 else None
