@@ -1,2 +1,2 @@
 exec(open(GDR+'dvig3.py').read())
-EKSP=(.95,.85)
+EKSP=(.78,.75)

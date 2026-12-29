@@ -137,7 +137,7 @@ def rakety(k,f):
 def ekipazh(k,f,skip=()):
     t=k.t;h=T.hero(t);L={n:T.mesto(n,t) for n in T.EKIP if n not in skip and not(n in getattr(T,'NET',{}) and T.NET[n](t))};sx={n:k.P(P)[0] for n,(P,r) in L.items()};G={n:lico(k,n,sx[n],sx) for n in L}
     for n in sorted(L,key=lambda n:-k.P(L[n][0])[2]):
-        P,r=L[n];d=T.duck(n,t);po=getattr(T,'POST',{}).get(n);f=sh2(k,f,n,G[n],P,r,rot=h[5]+.05*s_(k.t*4+len(n)*2+ord(n[0])),S=ST(k.t,1.5),capj=.08*strah(k),post=po,z=dict(jip=.15,avto=.15,skor=.25).get(T.geroj,1.),**(RIC if n in('au','in') else RIM))
+        P,r=L[n];d=T.duck(n,t);po=getattr(T,'POST',{}).get(n);f=sh2(k,f,n,G[n],P,r,rot=h[5]+.05*s_(k.t*4+len(n)*2+ord(n[0])),S=ST(k.t,1.5),capj=.08*strah(k),post=po,z=dict(jip=.15,avto=.15,skor=.25,kater=.3).get(T.geroj,1.),**(RIC if n in('au','in') else RIM))
         f=oruzhie(k,f,None,h,n)
         if d>.5 and n!='us': f=ruk(k,f,[((P[0]+sg*r*.6,P[1]-.1,P[2]+r*.8),sg*.5,-sg,.0013) for sg in(-1,1)],.45)
     return f

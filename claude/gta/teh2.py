@@ -40,7 +40,6 @@ def _ventil(col):
     for i in range(10): a=i*.6283;tube([(.1*math.cos(a),2.12,2.05+.1*math.sin(a)),(1.0*math.cos(a),2.14,2.05+1.0*math.sin(a))],.014,hrom2)
     for sg in(-1,1): tube([(sg*.6,2.3,.8),(sg*.55,2.35,1.3)],.05,mat_);box(sg*.38,2.78,2.0,.05,.42,1.35,col,.02)
     box(0,2.15,1.75,.5,.6,.5,mat_,.06)
-    dk=K('disk2',(.95,.85,.45),.5);b=dk.node_tree.nodes['Principled BSDF'];b.inputs['Alpha'].default_value=.06;cyl(0,2.32,2.05,.94,.01,dk,'y',64)
     lp=K('lop2',(.95,.75,.2),.4);lp.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.6
     _osY(0,2.32,2.05,.94,lambda:[setattr(box(0,0,0,.03,.16,1.84,lp,0),'rotation_euler',(q,0,0)) for q in(0,1.047,2.094)],.02)
 def kater():
