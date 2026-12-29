@@ -14,9 +14,9 @@ def au(t):
     if t<2.62: return P0,r,0.
     u=(t-2.62)/(PR1-2.62);D=(AX,STY,AZ)
     if u<1: return tuple(mx(p,q,u) for p,q in zip(P0,D))[:2]+(mx(P0[2],AZ,u)+1.6*math.sin(math.pi*u),),r,-u*2*math.pi
-    d=t-PR1;y=mx(STY,17.2,1-math.exp(-d*5));q=ss(t,3.75,4.0);return (AX,mx(y,15.3,q),mx(mx(AZ,.45,min(1,d*3)),1.35,q)+.05*S_(t*4)*q),mx(r,.42,q),0.
+    d=t-PR1;y=mx(STY,17.2,1-math.exp(-d*5));q=ss(t,3.75,4.0);return (AX,mx(y,15.3,q),mx(mx(AZ,.45,min(1,d*3)),1.62,q)+.05*S_(t*4)*q),mx(r,.42,q),0.
 def kop_(i,t):
-    d=t-(5.55,5.85)[i];y=mx(-26,4.4-2.6*i,1-(1-min(1,max(0,d)/.9))**2) ;return ((-1.7,1.9)[i],y,0,math.pi+(-1)**i*.5*ss(d,.4,.9),0,0) if d>-.3 else None
+    d=t-(5.55,5.85)[i];y=mx(-26,4.4-2.6*i,1-(1-min(1,max(0,d)/.9))**2) ;return ((-3.3,-.5)[i],y,0,math.pi+(-1)**i*.5*ss(d,.4,.9),0,0) if d>-.3 else None
 def akt(t): return dict(w0=(0,0,0) if t<PR1 else None,w1=(0,0,0) if PR1<=t<PR2 else None,w2=(0,0,0) if t>=PR2 else None,k0=kop_(0,t),k1=kop_(1,t))
 def mesto(n,t): 
     if n=='au': return au(t)[:2]
