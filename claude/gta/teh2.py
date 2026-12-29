@@ -69,7 +69,7 @@ def samolet():
     box(0,-.55,.52,9.6,1.35,.14,wh,.05);[box(sg*4.2,-.55,.60,.7,1.36,.02,ye,0) for sg in(-1,1)];box(0,4.35,1.10,3.0,.75,.09,wh,.03);ploskost([(3.9,1.1),(4.35,2.15),(4.85,2.2),(4.85,1.0)],-.05,.05,ye,.02)
     for sg in(-1,1): T_('G DAY',(sg*3.0,-.55,.60),(0,0,0),.6,ye,.004);koleso(sg*1.0,-.9,.0+.0+.26,.16,sg,wh,5) if 0 else None;tube([(sg*.55,-.9,.5),(sg*.95,-.95,-.1)],.05,bk);cyl(sg*.98,-.95,-.18,.26,.16,rez,'x',48,.04);cyl(sg*1.07,-.95,-.18,.12,.02,wh,'x')
     tube([(-.60,-.62,1.30),(-.42,-.48,1.62),(.42,-.48,1.62),(.60,-.62,1.30)],.03,bk);cyl(0,-2.62,.88,.20,.30,wh,'y',bev=.06)
-    dk=K('disk3',(.95,.92,.85),.5);b=dk.node_tree.nodes['Principled BSDF'];b.inputs['Alpha'].default_value=.035;cyl(0,-2.72,.88,1.35,.01,dk,'y',64);lp=K('lop3',(.12,.10,.10),.4);lp.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.6
+    dk=K('disk3',(.95,.92,.85),.5);b=dk.node_tree.nodes['Principled BSDF'];b.inputs['Alpha'].default_value=.035;lp=K('lop3',(.12,.10,.10),.4);lp.node_tree.nodes['Principled BSDF'].inputs['Alpha'].default_value=.6
     _osY(0,-2.72,.88,1.3,lambda:[setattr(box(0,0,0,.03,.18,2.6,lp,0),'rotation_euler',(q,0,0)) for q in(0,math.pi/2)],.03);return 1.6,9.6
 def bugor():
     sb=K('sbu',(.95,.72,.05),.5);box(0,0,.10,13.4,1.1,.34,sb,.14);[box(-6+k_*1.2,0,.115,.55,1.12,.35,mat_,.12) for k_ in range(11)]
