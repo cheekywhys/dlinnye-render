@@ -10,8 +10,9 @@ class nichego:
     def __exit__(s,*a): pass
 class bezsh:                                                          # шар без своей шляпы
     def __init__(s,n): s.n=n
-    def __enter__(s): s.o=(CAPS.pop(s.n,None),HAT.get(s.n));HAT[s.n]=('pusto',320,340,.93,-.56)
+    def __enter__(s): s.o=(CAPS.pop(s.n,None),HAT.get(s.n));HAT[s.n]=('pusto',320,340,.93,-.56);s.p=OD['probka'].copy();OD['probka'][...]=0
     def __exit__(s,*a):
+        OD['probka'][...]=s.p
         if s.o[0] is not None: CAPS[s.n]=s.o[0]
         if s.o[1] is None: HAT.pop(s.n,None)
         else: HAT[s.n]=s.o[1]
