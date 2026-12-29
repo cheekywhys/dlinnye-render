@@ -109,3 +109,22 @@ def bashnya(k0,k1):                                                   # фаса
     for q in range(3): koll('fm%d'%q,mod,q)
     for i in range(k0,k1+1): ekz('fm%d'%(i%3)).location=(0,0,8*i)
 MESTA['bashnya']=bashnya
+ZT=40.
+def terrasa(k0,k1):                                                   # терраса с бассейном на 12-м этаже
+    bashnya(k0,k1);pl=plitka('tpl',(.80,.62,.50),(.70,.50,.42),.9,'xy',.2);wh=mat('tbo',(.93,.92,.90),.4);cy=NEON['cy']
+    box(0,-20.5,ZT-.9,34,13,1.6,wh,.1);box(-14.5,-7,ZT-.9,5,14,1.6,wh,.1);box(14.5,-7,ZT-.9,5,14,1.6,wh,.1);box(0,1.,ZT-.9,34,3,1.6,wh,.1)
+    box(0,-20.5,ZT-.06,33.6,12.6,.12,pl,0);box(-14.5,-7,ZT-.06,4.6,14,.12,pl,0);box(14.5,-7,ZT-.06,4.6,14,.12,pl,0);box(0,1.,ZT-.06,33.6,2.8,.12,pl,0)
+    box(0,-7,ZT-1.6,24,14,.2,mat('dnob',(.05,.45,.60),.3,em=(.04,.55,.80),es=.9),0);box(0,-7,ZT-.42,24,13.4,.1,voda('vbas',(.02,.35,.50),(.10,.65,.80),.05,.5),0)
+    [box(0,-14.05+i*13.6,ZT+.03,24,.35,.16,wh,.04) for i in(0,1)]
+    for sg in(-1,1): box(sg*17,-13,ZT+.55,.08,28,1.1,E('trl%d'%sg,(.15,.9,1),1.1),0);palm(sg*13.6,-17,7.,1+sg);palm(sg*14.2,-9,6.4,2+sg);[area((sg*9,-15,ZT+5),(0,-9,ZT),420,5,c) for c in(((1,.5,.7),(.5,.8,1))[sg>0],)]
+    for o in list(s.collection.objects):
+        if o.name.startswith('palm') : pass
+    for i in range(4): zont(-10.5+i*1.0*7,-22.5,('pink','cy','ye','gr')[i])
+def _podnyat(fn,dz):                                                  # построить на земле и поднять
+    H_,_=novye(fn);bpy.context.view_layer.update()
+    for o in H_:
+        if o.parent is None: o.location.z+=dz
+_p0,_z0=palm,zont
+def palm(x,y,h,a): _podnyat(lambda:_p0(x,y,h,a),ZT) if y<0 and T.karta[0]=='terrasa' else _p0(x,y,h,a)
+def zont(x,y,c): _podnyat(lambda:_z0(x,y,c),ZT) if T.karta[0]=='terrasa' else _z0(x,y,c)
+MESTA['terrasa']=terrasa
