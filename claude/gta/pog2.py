@@ -16,10 +16,10 @@ class Kadr:
         if not len(ys): return f
         xs=np.where(m.any(0))[0];y0,y1,x0,x1=max(0,ys[0]-4),min(H,ys[-1]+5),max(0,xs[0]-4),min(W,xs[-1]+5);a=(s.z[y0:y1,x0:x1]<d).astype(np.float32);a=np.clip(cv2.GaussianBlur(a,(0,0),bl)*1.35-.17,0,1)[...,None]
         g[y0:y1,x0:x1]=g[y0:y1,x0:x1]*(1-a)+f[y0:y1,x0:x1]*a;return g
-def fly(k,f,n,g,P,r,rot=0.,**kw):                                     # шар в точке мира
+def fly(k,f,n,g,P,r,rot=0.,dz=.15,**kw):                                     # шар в точке мира
     x,y,z,p=k.P(P)
     if z<.6 or x<-500 or x>W+500: return f
-    return k.za(f,lambda q:B(q,n,g,k.f,x,y+r*p,r*p,rot=rot,**{**SVET,**kw}),z-r*.15)
+    return k.za(f,lambda q:B(q,n,g,k.f,x,y+r*p,r*p,rot=rot,**{**SVET,**kw}),z-r*dz)
 BLI=[3.45,3.7,3.98,4.3,4.9,5.35,5.8,6.2,7.3,7.75,8.25,8.7,10.5,10.9]       # пуля рядом
 def ispug(t,sd=0): return max([math.exp(-(t-b)*7) for b in BLI if t>=b] or [0])
 def zhmur(g,k): return dict(g,U=g['U']*(1-.8*k),D=g['D']*(1-.7*k),lid=min(1,g.get('lid',0)+.8*k),by=g.get('by',-.4)+.10*k)
@@ -121,7 +121,7 @@ def geroi(k,f):
         if n=='br' and k.i<2 and d>.4: P=(P[0]-.12*d,P[1]+.15*d,P[2])       # лезет за спину Индии
         if n=='au' and SHL<t<SHL+.75: bz=bez('au');bz.__enter__()
         else: bz=None
-        f=fly(k,f,n,G[n],P,r,rot=an+(.05*s_(f_(k)*4+pr[n][0]*.01))+tr_,sq=sq,S=ST(k.f,1.5),capj=.30*max(0,s_((t-14.95)*9))*math.exp(-(t-14.95)*3) if t>14.95 else .10*sp,**kw)
+        f=fly(k,f,n,G[n],P,r,dz=1.1 if n=='br' and k.i==0 and d>.05 else .15,rot=an+(.05*s_(f_(k)*4+pr[n][0]*.01))+tr_,sq=sq,S=ST(k.f,1.5),capj=.30*max(0,s_((t-14.95)*9))*math.exp(-(t-14.95)*3) if t>14.95 else .10*sp,**kw)
         if bz: bz.__exit__()
         # руки
         if n=='us' and k.i in(0,4):
@@ -164,8 +164,6 @@ def frame(n):
         f=kopot(k,f,lambda b:(lambda q:(q[0],q[1],q[2]+1.1))(T.kuvyrok(b,c1,T.BUM1,14.,2.,vz=8.5)),T.BUM1,12.,1.1,.08)
         for s_t in(1.55,2.2): f=iskry(f,*k.P((lambda q:(q[0],q[1],.2))(T.kuvyrok(T.BUM1+s_t,c1,T.BUM1,14.,2.,vz=8.5)))[:2],t,T.BUM1+s_t,40,.6) if k.i==1 else f
     f=ogon3(k,f,(c1[0],c1[1]-.8,.9),T.BUM1,2.3,1)
-    if k.i==4 and t>T.UD3:                                              # светофор горит
-        for X in(5.4,2.0): x,y,z,p=k.P((X,-289.9,5.0));f=k.za(f,lambda w:ov(glow(w,x,y-p*.8,p*1.3,(255,110,30),.35),lambda c:plamya(c,x,y,p*1.15,t,X)),z,1.5)
     f=hvost(k,f);f=geroi(k,f);f=rake(k,f);f=trass(k,f);f=popad(k,f);f=steklo_(k,f);f=shlyapka(k,f)
     if k.i==3 and t>=T.UDAR: x,y,z,p=k.P((0,-281.3,1.3));f=iskry(f,x,y,t,T.UDAR,70,1.1) if z>1 else f;f=dymm(k,f,(-.8,-281.6,1.),T.UDAR,12,1.6,(.9,.75,.45),.7);f=dymm(k,f,(1.2,-281.6,1.2),T.UDAR+.05,12,1.6,(.9,.75,.45),.7)
     if k.i==2: f=stoiki(k,f)
