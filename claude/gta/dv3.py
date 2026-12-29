@@ -8,7 +8,7 @@ nastr(*EKSP)
 def stav(t,fr):
     out=[];h=T.hero(t) if getattr(T,'hero',None) else None
     if HC:
-        if h is None: HC.e.hide_render=True;[setattr(o,'hide_render',True) for o in HC.e.children_recursive];HC.e.location=(0,0,-50);out.append(HC.e)
+        if h is None: HC.e.location=(0,0,-50);out.append(HC.e)
         else:
             HM=MM(h);HC.e.matrix_world=HM;out.append(HC.e);p=getattr(T,'put_h',lambda t:-HM.translation.y)(t)
             for e in HC.kol: e.rotation_euler=(p/e['r'],0,-getattr(T,'rul',lambda t:0)(t) if e.location.y<0 else 0);out.append(e)
