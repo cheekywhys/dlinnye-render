@@ -76,6 +76,8 @@ def ekip_vraga(k,f,i,P,zhiv=True):                                    # кто �
         if og and int(t*24)%2: f=pal(k,f,A_,cl(i),.45,i)
     elif v=='heli':
         A_=tm(P,(1.22,-1.9,.62));w=2
+        if q.get('who')=='de':
+            with policaj('de'): f=sh2(k,f,'de',lico(k,'de'),tm(P,(0,-1.95,1.62)),.56,1.5,rot=.03*s_(t*3),S=ST(t,.5),**RIC)
         if og and int(t*24)%2: f=pal(k,f,A_,cl(i),.6,i)
     elif v=='tank':
         n=q.get('who') or GN[i%4];f=shar_gang(k,f,n,lok_((.55,.30,2.62),P),.44);A_=lok_((0,-4.5,1.76),P);w=1

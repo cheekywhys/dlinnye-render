@@ -54,6 +54,7 @@ def make(g,KON,V=17.,X=None,kach=1.5,karta=('centr',-1,6),geroj='jip',VR=(),VZ=(
             if 'X' in q: xx+=KEY(t,q['X'])[0]
             return (xx,Yh(t)+G_,zz+.012*S_(t*29+i)+(.25*S_(t*1.7+i) if zz else 0),0.+(.12*S_(t*.9+i) if zz else 0),.01*S_(t*21)-(.12 if zz else 0),.012*S_(t*19+i)+(.06*S_(t*1.3) if zz else 0))
         if t<b or q['sm']=='uhod': return f(t)
+        if q['sm']=='sedn': return None
         d=t-b;v=VH(b);P=f(b)
         if q['sm']=='pad':                                            # вертолёт падает, крутясь
             return (P[0]+d*2*(-1)**i,P[1]-v*.6*d,max(.4,P[2]+1.5*d-7*d*d),d*7,-.3*min(1,d),.4*S_(d*6))
