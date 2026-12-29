@@ -8,8 +8,9 @@ GAB=dict(jip=dict(us=(.40,-.24,1.64,.40),br=(-.02,1.45,2.62,.40),au=(-1.12,.35,1
  kater=dict(us=(.48,-.35,1.35,.42),br=(-.50,-.32,1.33,.40),au=(-.35,1.35,1.72,.42),**{'in':(.12,.62,1.42,.33)}),
  tank=dict(us=(.62,.30,2.62,.44),br=(-.76,-.20,2.52,.40),au=(-.08,1.25,3.02,.42),**{'in':(-.06,-.78,2.38,.33)}),
  kat=dict(us=(0.,.55,1.26,.42),br=(1.35,.65,1.22,.38),au=(-1.40,1.05,1.26,.40),**{'in':(-.05,1.75,1.18,.32)}),
+ lift=dict(us=(1.02,.10,.50,.44),br=(-.18,-.55,.46,.40),au=(-1.0,.25,.50,.44),**{'in':(.32,-.95,.40,.33)}),
  plane=dict(us=(-.42,.55,1.30,.38),br=(.42,.60,1.26,.36),au=(0,-.55,1.42,.42),**{'in':(0.,1.55,1.24,.31)}))
-RAZ=dict(jip=1.,avto=.92,skor=1.12,limo=1.05,kater=1.05,tank=1.35,kat=1.05,plane=1.1)
+RAZ=dict(jip=1.,avto=.92,skor=1.12,limo=1.05,kater=1.05,tank=1.35,kat=1.05,plane=1.1,lift=.92)
 def KEYL_(t,L):                                                       # гладкая ломаная [(t,v)]
     return KEY(t,L) if len(L)>1 else L[0][1:]
 def slots(L,a,b,n0):                                                  # раздать номера так, чтобы живущие вместе не совпали
@@ -46,7 +47,7 @@ def make(g,KON,V=17.,X=None,kach=1.5,karta=('centr',-1,6),geroj='jip',VR=(),VZ=(
     VR=[dict(dict(v='police',sm='kuv',x=0,g=10,a=-1,b=99,V=None,wz=1.),**q) for q in VR];sl,ns=slots(VR,lambda q:q['a'],lambda q:min(KON+1,q['b']+2.4),0)
     for q,i in zip(VR,sl): q['s']='k%d'%i
     def vr(i,t):
-        q=VR[i];a,b=q['a'],q['b']
+        q=VR[i];a,b=q['a'],q['b'];ya=q.get('yaw',0.);vz_=(VYS(t if t<b else b) if VYS and q.get('rel') else 0)
         if t<a or t>b+(2.4 if q['sm']!='uhod' else 1.8): return None
         x,gg=q['x'],q['g'];far=34 if gg>0 else -60;zz=q.get('z',0)
         def f(t): 
@@ -54,12 +55,12 @@ def make(g,KON,V=17.,X=None,kach=1.5,karta=('centr',-1,6),geroj='jip',VR=(),VZ=(
             if q['sm']=='uhod' and t>b: G_+=(t-b)**2*14
             xx=x+.35*S_(t*1.5+i)
             if 'X' in q: xx+=KEY(t,q['X'])[0]
-            return (xx,Yh(t)+G_,zz+.012*S_(t*29+i)+(.25*S_(t*1.7+i) if zz else 0),0.+(.12*S_(t*.9+i) if zz else 0),.01*S_(t*21)-(.12 if zz else 0),.012*S_(t*19+i)+(.06*S_(t*1.3) if zz else 0))
+            return (xx,Yh(t)+G_,(VYS(t) if VYS and q.get('rel') else 0)+zz+.012*S_(t*29+i)+(.25*S_(t*1.7+i) if zz else 0),q.get('yaw',0.)+(.12*S_(t*.9+i) if zz else 0),.01*S_(t*21)-(.12 if zz else 0),.012*S_(t*19+i)+(.06*S_(t*1.3) if zz else 0))
         if t<b or q['sm']=='uhod': return f(t)
         if q['sm']=='sedn': return None
         d=t-b;v=VH(b);P=f(b)
         if q['sm']=='pad':                                            # вертолёт падает, крутясь
-            return (P[0]+d*2*(-1)**i,P[1]-v*.6*d,max(.4,P[2]+1.5*d-7*d*d),d*7,-.3*min(1,d),.4*S_(d*6))
+            return (P[0]+d*2*(-1)**i,P[1]-v*.6*d,max(q.get('dno',.4),P[2]+1.5*d-7*d*d),d*7,-.3*min(1,d),.4*S_(d*6))
         return kuv(d,P,((-1)**i*2.2,-v*.55),0,(-1)**i*1.1*q['wz'],(9,7.5,10,8.5,11,8,9.5)[i%7],polov=(3,2,3,4,3,2,3)[i%7],tr_=.8)
     ST=[dict(dict(v='t0',x=0,dy=0,a=0,t=1,sm='kuv',vz=9,vx=0,z=0),**q) for q in ST]
     def st(i,t):
@@ -122,5 +123,5 @@ def make(g,KON,V=17.,X=None,kach=1.5,karta=('centr',-1,6),geroj='jip',VR=(),VZ=(
     sv=dop.get('svet',lambda t:(hx(t),Yh(t),.35 if geroj in('tank','skor') else 0))
     def zhiv(n,t): return any(q['s']==n and q['a']<=t<q['b']+.3 and q['v']=='police' for q in VR)
     dop.pop('svet',None)
-    g.update(dict(KON=KON,CUT=CUT,shot=shot,mir=mir_,hero=hero,Yh=Yh,VH=VH,hx=hx,mesto=mesto,duck=duck,akt=akt,shary=shary,VSP=VSP,svet=sv,kam=kam,zhiv=zhiv,VR=VR,vr=vr,ST=ST,st=st,VZ=VZ_,BV=BV,cen=cen,ns=ns,tr_n=tr_n,karta=karta,geroj=geroj,ogn=ogn,OG=OG,PR=PR,TR=TR,EKIP=ek,rul=lambda t:-.3*(hx(t+.05)-hx(t-.05))*2))
+    g.update(dict(VYS_=VYS or (lambda t:0.),KON=KON,CUT=CUT,shot=shot,mir=mir_,hero=hero,Yh=Yh,VH=VH,hx=hx,mesto=mesto,duck=duck,akt=akt,shary=shary,VSP=VSP,svet=sv,kam=kam,zhiv=zhiv,VR=VR,vr=vr,ST=ST,st=st,VZ=VZ_,BV=BV,cen=cen,ns=ns,tr_n=tr_n,karta=karta,geroj=geroj,ogn=ogn,OG=OG,PR=PR,TR=TR,EKIP=ek,rul=lambda t:-.3*(hx(t+.05)-hx(t-.05))*2))
     g.update(dop)

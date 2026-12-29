@@ -5,6 +5,19 @@ GA_=dict(mx=SHRAM if 'SHRAM' in globals() else None,pl=tsep,tr=tsep,za=tsep)
 KTO_={l['n']:l['who'].lower() for l in json.load(open(GD+'v/lines.json',encoding='utf8'))['lines']}
 STIL={l['n']:l['style'] for l in json.load(open(GD+'v/lines.json',encoding='utf8'))['lines']}
 BLZ=[('fr','it'),('jp','gb'),('it','fr'),('gb','jp')]
+class nichego:
+    def __enter__(s): pass
+    def __exit__(s,*a): pass
+class bezsh:                                                          # шар без своей шляпы
+    def __init__(s,n): s.n=n
+    def __enter__(s): s.o=(CAPS.pop(s.n,None),HAT.get(s.n));HAT[s.n]=('pusto',320,340,.93,-.56)
+    def __exit__(s,*a):
+        if s.o[0] is not None: CAPS[s.n]=s.o[0]
+        if s.o[1] is None: HAT.pop(s.n,None)
+        else: HAT[s.n]=s.o[1]
+def shl3(k,f,P,r=.42,an=0.):                                          # шляпа Австралии в мире
+    from gl4 import shlyapa
+    x,y,z,p=k.P(P);return k.za(f,lambda w:shlyapa(w,x,y,p*r/280,an),z-.4) if z>.6 else f
 T=None
 def scena(q):
     global T
@@ -50,7 +63,7 @@ def shar_gang(k,f,n,P,r,**kw):
 GN=('mx','pl','tr','za')
 def ekip_vraga(k,f,i,P,zhiv=True):                                    # кто сидит во вражеской машине
     q=T.VR[i];t=k.t;v=q['v'];h=T.hero(t);og=T.ogn(t) and q['a']+1.<t<q['b'] and q.get('og',1);L=[]
-    cl=lambda j:(h[0]+(.8 if j%2 else -.8),h[1]-4,1.3)
+    cl=lambda j:(h[0]+(.8 if j%2 else -.8),h[1]+getattr(T,'CELY',-4),1.3+T.VYS_(t))
     if v=='police':
         who=q.get('who')
         for sg in(-1,1):
@@ -149,7 +162,7 @@ def pushka(k,f):                                                       # выс�
 def ekipazh(k,f,skip=()):
     t=k.t;h=T.hero(t);L={n:T.mesto(n,t) for n in T.EKIP if n not in skip and not(n in getattr(T,'NET',{}) and T.NET[n](t))};sx={n:k.P(P)[0] for n,(P,r) in L.items()};G={n:lico(k,n,sx[n],sx) for n in L}
     for n in sorted(L,key=lambda n:-k.P(L[n][0])[2]):
-        P,r=L[n];d=T.duck(n,t);po=getattr(T,'POST',{}).get(n);f=sh2(k,f,n,G[n],P,r,rot=h[5]+.05*s_(k.t*4+len(n)*2+ord(n[0])),S=ST(k.t,1.5),capj=.08*strah(k),post=po,z=dict(jip=.15,avto=.15,skor=.25,kater=.3).get(T.geroj,1.),**(RIC if n in('au','in') else RIM))
+        P,r=L[n];d=T.duck(n,t);po=getattr(T,'POST',{}).get(n);bs=bezsh(n) if getattr(T,'BEZSH',{}).get(n,lambda t:False)(t) else nichego();bs.__enter__();f=sh2(k,f,n,G[n],P,r,rot=h[5]+.05*s_(k.t*4+len(n)*2+ord(n[0])),S=ST(k.t,1.5),capj=.08*strah(k),post=po,z=dict(jip=.15,avto=.15,skor=.25,kater=.3).get(T.geroj,1.),**(RIC if n in('au','in') else RIM));bs.__exit__()
         f=oruzhie(k,f,None,h,n)
         if d>.5 and n!='us': f=ruk(k,f,[((P[0]+sg*r*.6,P[1]-.1,P[2]+r*.8),sg*.5,-sg,.0013) for sg in(-1,1)],.45)
     return f
@@ -165,6 +178,8 @@ def dopshary(k,f,blizhe=None):                                        # оста
         kw=dict(rot=ro,S=ST(k.t,1.),post=e.get('post'));kw.update(RIC)
         if e.get('kop'):
             with policaj(n): f=sh2(k,f,n,g,P,e.get('r',.42),e.get('z',.5),**kw)
+        elif e.get('bezsh') and e['bezsh'](k.t):
+            with bezsh(n): f=sh2(k,f,n,g,P,e.get('r',.42),e.get('z',.5),**kw)
         else: f=sh2(k,f,n,g,P,e.get('r',.42),e.get('z',.5),**kw)
     return f
 def rul2(k,f,h):

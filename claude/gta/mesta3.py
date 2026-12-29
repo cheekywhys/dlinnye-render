@@ -81,3 +81,31 @@ def klub(k0,k1):
     # судейский стол на сцене
     box(0,12.2,1.35,3.2,.8,.9,dark,.05);box(0,11.78,1.35,3.0,.05,.7,mat('sto',(.10,.02,.16),.4),.02);txt('JUDGE',(0,11.74,1.36),(RX,0,0),.52,NEON['cy'],.02)
 MESTA['klub']=klub
+def oknam(n,c,e,sx=.42,sy=.36):                                       # стена с горящими окнами (дальние небоскрёбы)
+    m=mat(n,(.03,.03,.06),.35);nt=m.node_tree;L=nt.links;ge=nt.nodes.new('ShaderNodeNewGeometry');sp=nt.nodes.new('ShaderNodeSeparateXYZ');L.new(ge.outputs['Position'],sp.inputs[0]);ad=nt.nodes.new('ShaderNodeMath');L.new(sp.outputs[0],ad.inputs[0]);L.new(sp.outputs[1],ad.inputs[1]);co=nt.nodes.new('ShaderNodeCombineXYZ');L.new(ad.outputs[0],co.inputs[0]);L.new(sp.outputs[2],co.inputs[1])
+    b=nt.nodes.new('ShaderNodeTexBrick');b.offset=0.;b.inputs['Scale'].default_value=1.;b.inputs['Brick Width'].default_value=2.6;b.inputs['Row Height'].default_value=3.2;b.inputs['Mortar Size'].default_value=.55;b.inputs['Mortar Smooth'].default_value=0.;b.inputs['Bias'].default_value=-.15;b.inputs['Color1'].default_value=(.01,.01,.02,1);b.inputs['Color2'].default_value=(*c,1);b.inputs['Mortar'].default_value=(0,0,0,1);L.new(co.outputs[0],b.inputs['Vector']);B=nt.nodes['Principled BSDF'];L.new(b.outputs['Color'],B.inputs['Emission Color']);B.inputs['Emission Strength'].default_value=e;return m
+def bashnya(k0,k1):                                                   # фасад небоскрёба, вдоль него кабина; внизу город
+    global sky
+    sky=nebo2([(0,(1.,.45,.25)),(.06,(.85,.30,.45)),(.22,(.38,.18,.55)),(.55,(.10,.08,.30)),(1,(.03,.03,.14))]);M_=[oknam('ok%d'%i,c,e) for i,(c,e) in enumerate((((1,.62,.25),2.2),((.35,.75,1),2.),((1,.35,.60),2.)))]
+    r=random.Random(12)
+    for i in range(130):
+        a=r.uniform(-math.pi,0)+(.0);R=r.uniform(45,420);x,y=R*math.cos(a)*1.25,R*math.sin(a)-6;h=r.uniform(60,190)*(1.25 if R>120 else .6)+(R>200)*r.uniform(0,160);w=r.uniform(16,30);box(x,y,h/2,w,r.uniform(16,30),h,M_[i%3],.0)
+        if i%3==0: box(x,y,h+.6,w+1,w,1.2,list(NEON.values())[i%4],0)
+    for sg in(-1,1):
+        for i in range(8): h=r.uniform(120,380);box(sg*(36+i*26),14+i*9,h/2,20,24,h,M_[i%3],0)
+    box(0,-300,-.5,1600,900,1,mat('zem',(.03,.02,.06),.4),0)
+    for i in range(-9,10): box(i*34,-300,.1,3.,800,.1,E('ul',(1,.55,.25),1.6),0)
+    for i in range(20): box(0,-20-i*36,.1,700,3.,.1,E('ul2',(1,.75,.55),1.4),0)
+    st_=noise(mat('fst2',(.04,.10,.18),.06,.3,coat=1.),sc=.4,c0=(.03,.08,.16),c1=(.07,.16,.26),bump=.02);go=mat('gold2',(.95,.58,.12),.22,1.)
+    def mod(q):
+        rr_=random.Random(q);box(0,3.0,4,30,1.,8,st_,0)
+        for x in range(-7,8): box(x*2.1+(.0),2.42,4,.12,.22,8,go if x in(-1,1) else dark,0)
+        for z in(0,4): box(0,2.40,z+.2,30,.28,.42,dark,0)
+        for z in(0,4):
+            for x in range(-7,7):
+                if rr_.random()<.42 and x not in(-1,0): box(x*2.1+1.05,2.47,z+2.2,1.8,.02,2.9,E('fo%d'%(rr_.randrange(3)),((1,.62,.25),(1,.32,.45),(.3,.65,1))[rr_.randrange(3)],.62),0)
+        for sg in(-1,1): box(sg*.8,2.2,4,.14,.3,8,go,0)
+        if q==0: [area((sg*6,-5,4),(0,2,4),260,4,c) for sg,c in((-1,(1,.45,.65)),(1,(.45,.65,1)))]
+    for q in range(3): koll('fm%d'%q,mod,q)
+    for i in range(k0,k1+1): ekz('fm%d'%(i%3)).location=(0,0,8*i)
+MESTA['bashnya']=bashnya

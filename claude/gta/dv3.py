@@ -15,7 +15,7 @@ def stav(t,fr):
             for l,sg in zip(HC.f,(1,-1)): l.matrix_world=HM@Matrix.Translation((sg*.68,-2.55,.60))@Matrix.Rotation(math.radians(-84),4,'X');out.append(l)
     c=getattr(T,'svet',None);c=c(t) if c else (HM.translation if HC and h is not None else (0,0,0))
     for l,(p,to) in zip(KEYL,(((-1.5,-4.6,4.2),(0,0,1)),((-4.5,.5,2.6),(0,0,.9)),((4.5,.5,2.6),(0,0,.9)),((0,5.2,3.6),(0,0,1.2)))):
-        a=Vector((c[0]+p[0],c[1]+p[1],p[2]));l.location=a;l.rotation_euler=(Vector((c[0]+to[0],c[1]+to[1],to[2]))-a).to_track_quat('-Z','Y').to_euler();out.append(l)
+        zS=getattr(T,'SVZ',lambda t:0)(t);a=Vector((c[0]+p[0],c[1]+p[1],p[2]+zS));l.location=a;l.rotation_euler=(Vector((c[0]+to[0],c[1]+to[1],to[2]+zS))-a).to_track_quat('-Z','Y').to_euler();out.append(l)
     P=T.akt(t)
     for n,e in AKT_.items():
         q=P.get(n)
