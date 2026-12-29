@@ -68,7 +68,7 @@ def ekip_vraga(k,f,i,P,zhiv=True):                                    # кто �
     if v=='police':
         who=q.get('who')
         for sg in(-1,1):
-            C=lok_((sg*1.0,-.30,1.24+.08*s_(t*4+i+sg)),P);n=(who if who and sg<0 else BLZ[i%4][sg>0])
+            C=lok_((sg*1.0,-.30,1.24+.08*s_(t*4+i+sg)),P);n=(who if who and sg==q.get('whos',-1) else BLZ[i%4][sg>0])
             if n=='de': 
                 with policaj('de'): f=sh2(k,f,'de',lico(k,'de'),C,.29,rot=.04*s_(t*5),S=ST(t,.8),**RIC)
                 continue

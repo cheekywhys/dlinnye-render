@@ -3,7 +3,7 @@ S=scena('S2')
 from dvig2 import T
 def posle(k,f):
     t=k.t;h=T.hero(t);b,r=T.mesto('br',t)
-    if t<T.TA+1.4: C=(b[0]+.02,b[1]-.42,b[2]-.36);f=shl3(k,f,C,.34,.05*s_(t*2));f=ruk(k,f,[((C[0]+sg*.28,C[1]-.05,C[2]-.03),sg*.3,-sg,.0011) for sg in(-1,1)],.35)
+    if 0: C=(b[0]-.20,b[1]-.42,b[2]-.30);f=shl3(k,f,C,.27,.05*s_(t*2));f=ruk(k,f,[((C[0]+sg*.22,C[1]-.05,C[2]-.03),sg*.3,-sg,.0011) for sg in(-1,1)],.35)
     if t<T.TA:                                                        # коктейли
         for n,cl in(('us','#ff7a3a'),('in','#ff4a8a')):
             P,r=T.mesto(n,t);C=(P[0]-r*.95,P[1]-.35,P[2]-.05+.03*s_(t*3+r*9));x,y,z,p=k.P(C)
