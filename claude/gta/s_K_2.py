@@ -1,4 +1,5 @@
 from dv2 import *
+from s_I_2 import vspl
 T=init('K');AT.update({214:1.45,216:3.6,217:5.76,219:7.35,220:8.8,221:10.8,222:12.75,223:18.4,224:25.2})
 HK_=json.load(open(GD+'k_dyr.json')) if os.path.exists(GD+'k_dyr.json') else []
 ZLB=dict(SUS,U=.17,D=.17,bt=.18,mw=.2)
@@ -88,7 +89,6 @@ def frame(n):
     for j,(x,y,t0) in enumerate(T.BO): f=babah(k,f,(x,y,1.1),t0,2.5 if j<2 else 2.2,j)
     f=babah(k,f,(*T.JP[:2],1.2),T.JB,3.4,3);f=babah(k,f,(-7.6,11.6,1.),T.DIV,2.6,2)
     if T.BAS<t<T.BAS+2.2:                                              # вода из бассейна столбом
-        from s_I_2 import vspl
         for j,(x,y) in enumerate(((8,4),(10.4,5.4),(9.2,2.6))): f=vspl(k,f,(x,y,.1),T.BAS+.07*j,1.9)
     if T.BAS+1.0<t<27.6:                                               # вода льётся сверху дождём
         g=(1-ss(t,26.6,27.6));f=ov(f,lambda c:[(c.move_to(X,Y),c.line_to(X-6,Y+46),c.set_line_cap(1),c.set_source_rgba(.75,.93,1,.6*g),c.set_line_width(5),c.stroke()) for X,Y in[((q*137.3)%1960,((q*211.7+t*1500*(1+.3*(q%3)))%1240)-80) for q in range(70)]])
