@@ -25,7 +25,7 @@ def stav(t,fr):
     for n in PRX:
         if n not in sh: PRX[n].location=(0,0,-60);out.append(PRX[n])
     for n,(p,r) in sh.items(): o=tenshar(n,r*.94);o.location=p;out.append(o)
-    DOP(t,fr,out);C,TT,fl=KAM_(t);a=Vector(C);CA.location=a;q=(Vector(TT)-a).to_track_quat('-Z','Y')
+    obl_stav(t,out);DOP(t,fr,out);C,TT,fl=KAM_(t);a=Vector(C);CA.location=a;q=(Vector(TT)-a).to_track_quat('-Z','Y')
     if fr==0: stav.q=q
     elif stav.q.dot(q)<0: q=-q
     CA.rotation_quaternion=q;KM.lens=fl;out.append(CA);return out

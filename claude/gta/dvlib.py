@@ -2,8 +2,8 @@
 rn=random.Random(5);RX=math.pi/2
 _m=open(GDR+'mesta.py').read();exec(_m[_m.index('def plit('):_m.index("if Q=='moyka':")]);exec(_m[_m.index('def voda('):_m.index('def nebo2(')])
 _m2=open(GDR+'mesta2.py').read();exec(_m2[_m2.index('def kirpstena('):_m2.index("if Q in('bank','bank_d'):")].replace('rn=random.Random(3)',''))
-def mesto_iz(q,D=False):                                              # готовое место из mesta2 без камеры и съёмки
-    a=_m2.index("if Q in('%s'"%q);b=_m2.find("\nif Q in(",a+5);b=len(_m2) if b<0 else b;src=_m2[a:b];src=re_.sub(r"cam\(\(.*?\),\(.*?\),\d+\);shot\([^\n]*\)","pass",src);g=globals();g['Q']=q if not D else D;exec(src,g)
+def mesto_iz(q,Qn=None):                                              # готовое место из mesta2 без камеры и съёмки
+    a=_m2.index("if Q in('%s'"%q);b=_m2.find("\nif Q in(",a+5);b=len(_m2) if b<0 else b;src=_m2[a:b];src=re_.sub(r"cam\(\(.*?\),\(.*?\),\d+\);shot\([^\n]*\)","pass",src);g=globals();g['Q']=Qn or q;exec(src,g)
 import re as re_
 Q1=[p for p in PLAN if p[1]<47];Q2=[(sg,y0-48,w,d,h,st) for sg,y0,w,d,h,st in PLAN if y0>=48];Q3=[(1,0,20,10,8,1),(1,20.8,13,9,24,3),(1,34.6,13,9,11,2),(-1,0,15,10,20,3),(-1,15.8,12,9,8,5),(-1,28.6,19,10,14,1)]
 def ogni(pk,ST=(-1,1)):
@@ -153,3 +153,17 @@ OGN=[]                                                                # вспы
 FIR_=[tochka(0,(1,.45,.12),1.2) for _ in range(3)]
 KM=bpy.data.cameras.new('k');KM.sensor_width=36;KM.clip_end=900;CA=link('k',KM);s.camera=CA;CA.rotation_mode='QUATERNION'
 def MM(P): return P if isinstance(P,Matrix) else Matrix([list(map(float,r)) for r in P]) if hasattr(P,'shape') else Matrix.Translation(P[:3])@Matrix.Rotation(P[3] if len(P)>3 else 0,4,'Z')@Matrix.Rotation(P[4] if len(P)>4 else 0,4,'X')@Matrix.Rotation(P[5] if len(P)>5 else 0,4,'Y')
+
+OBL=[]                                                                # обломки: разлёт, подскок, лежат
+def oblomki(t0,P,n,V,mats,w=(.1,.5),raz=(1.,.3,.8),pl=.35,z0=.05,otn=None,sd=3):
+    r=random.Random(sd+int(t0*10));L=[]
+    for i in range(n):
+        a=r.uniform(*w);o=box(0,0,0,a,a*r.uniform(.3,1),max(.03,a*pl*r.uniform(.3,1.4)),r.choice(mats),.008);o.rotation_mode='QUATERNION';L.append((o,[r.uniform(-1,1) for _ in range(8)]))
+    OBL.append((t0,P,V,raz,z0,L))
+def obl_stav(t,out):
+    for t0,P,V,raz,z0,L in OBL:
+        d=t-t0
+        for o,q in L:
+            if d<0: o.hide_render=True;o.location=(0,0,-60);out.append(o);continue
+            o.hide_render=False;e=(1-math.exp(-1.3*d))/1.3;vz=V[2]*(.5+.6*abs(q[4]));zz=P[2]+q[2]*raz[2];T1=(vz+math.sqrt(max(0,vz*vz+19.6*max(0,zz-z0))))/9.8;z=zz+vz*d-4.9*d*d if d<T1 else z0+max(0,(.3*vz)*(d-T1)-4.9*(d-T1)**2);kk=min(d,T1+.25)
+            o.location=(P[0]+q[0]*raz[0]+(V[0]*(.5+.5*abs(q[3]))+q[0]*V[3])*e,P[1]+q[1]*raz[1]+(V[1]*(.4+.6*abs(q[5]))+q[1]*V[3]*.5)*e,max(z0,z));o.rotation_quaternion=Euler((q[3]*7*kk,q[6]*7*kk,q[7]*6*kk)).to_quaternion();out.append(o)
