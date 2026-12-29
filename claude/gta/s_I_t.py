@@ -26,7 +26,7 @@ def hero(t):
     e=d-TP;z=Zdor(y);p=A_*(1-ss(-y-YG,-1.8,1.8));return x,y,z+.45*abs(S_(e*7))*math.exp(-e*3.5),.16*S_(e*5)*math.exp(-e*1.5),p+.05*math.exp(-e*4)*S_(e*17),.05*S_(e*6)*math.exp(-e*2)
 def kop_(i,t):                                                        # полиция не долетает
     dt=(.62,1.0,1.45)[i];x=(-2.2,2.0,-.2)[i];v=(9.,8.,7.)[i];tk=TK+dt;y0=-VK
-    if t<tk: y=y0+v*(tk-t);return x,y,Zdor(y),0,-A_*ss(-y,-1.6,1.6),.012*S_(t*18+i)
+    if t<tk: s=tk-t;e=min(s,.6);y=y0+v*e+9.*e*e+(v+10.8)*max(0,s-.6);return x,y,Zdor(y),0,-A_*ss(-y,-1.6,1.6),.012*S_(t*18+i)
     d=t-tk;z=HK+v*math.tan(A_)*.62*d-.5*G*d*d;ZW=-6.8
     if z<ZW-2: return None
     return Tr(x,y0-v*d,z+.7)@Rx(-A_+(1.5+.5*i)*d*1.35)@Ry((-1)**i*.5*d)@Tr(0,0,-.7)
