@@ -78,18 +78,23 @@ def svetofor(x,y,sg,krasn=True):
         X=x-sg*q;box(X,y,5.55,.46,.30,1.35,dark,.05)
         for k in range(3):
             for f_ in(-1,1): ball(X,y+f_*.16,5.98-k*.42,.15,RD_ if (k==0)==krasn and k!=1 else GR if k==2 and not krasn else OFF_,(1,.4,1))
+exec(open(GDR+'zad.py').read())
 def ulica(r,k0=-1,k1=6,kr=()):                                         # улица района r; перекрёстки y=−70k; kr — где поперечки нет
     KV={'centr':((Q1,0),(Q2,1),(Q3,2)),'nab':((Q1,0),(Q2,1),(Q3,2)),'prom':((0,0),(0,1),(0,2))}[r];fn=dict(centr=kv_centr,nab=kv_nab,prom=kv_prom)[r]
     for i,(P,pk) in enumerate(KV): koll('%s%d'%(r,i+1),fn,P,pk)
-    le=(k1-k0+2)*70;ym=-(k0+k1)*35;box(0,ym,-.1,14.7,le,.2,road,0)
-    if r=='nab': sea=voda('more',(.02,.03,.12),(.18,.07,.22),.05,.6);box(137,ym,-.95,200,le+400,.3,sea,0);[ (lambda h,x,y:(box(x,y,h/2-1,9,9,h,WALLS[i%6],0),quads([[(x-4.6,y-3.6+j*1.6,2+n*2.2),(x-4.6,y-2.6+j*1.6,2+n*2.2),(x-4.6,y-2.6+j*1.6,3.4+n*2.2),(x-4.6,y-3.6+j*1.6,3.4+n*2.2)] for j in range(5) for n in range(int(h/2.2)-1)],WM[i%2])))(random.uniform(8,34),190+random.uniform(0,30),ym-le/2-60+i*(le+120)/26) for i in range(26)]
+    le=(k1-k0+4)*70;ym=-(k0+k1)*35;box(0,ym,-.1,14.7,le,.2,road,0)
+    if r=='nab':
+        more_(ym,le);[koll('centr%d'%(i+1),kv_centr,P,pk) for i,(P,pk) in enumerate(((Q1,0),(Q2,1),(Q3,2)))]
+    rb='centr' if r=='nab' else r;gorod_vglub(range(k0-1,k1+2),(-1,) if r=='nab' else (-1,1),lambda k,sg:('%s%d'%(rb,1+(k+(sg>0))%3),r!='nab' and k0<=k<k1))
+    for k in(k0-1,k1):
+        y=-70*k;box(0 if r!='nab' else -71,y,-.095,300 if r!='nab' else 156,14.7,.2,road,0);c=ekz('%s%d'%(r,(k*2)%3+1));c.location=(0,y-59,0)
     for k in range(k0,k1):
-        y=-70*k;pp=r!='nab';box(0 if pp else -34,y,-.095,150 if pp else 82,14.7,.2,road,0)
+        y=-70*k;pp=r!='nab';box(0 if pp else -71,y,-.095,300 if pp else 156,14.7,.2,road,0)
         for sg in(-1,1):
             for i in range(8): box(-6.1+i*1.74,y+sg*9.0,.012,.9,2.6,.012,wl,0);(sg<0 or pp) and box(sg*9.0,y-6.1+i*1.74,.013,2.6,.9,.012,wl,0)
             box(0,y+sg*10.9,.012,13.6,.35,.012,wl,0)
             if sg<0 or pp:
-                for i in range(12): box(sg*(14+i*6),y,.012,3.2,.16,.012,line,0)
+                for i in range(21): box(sg*(14+i*6),y,.012,3.2,.16,.012,line,0)
                 c=ekz('%s%d'%(r if pp else 'centr0' if 0 else r,1+(k+(sg>0))%3)) if pp else None
                 if c: c.location=(sg*22,y,0);c.rotation_euler=(0,0,-RX if sg>0 else RX)
         svetofor(8.0,y-9.9,1);svetofor(-8.0,y+9.9,-1);area((0,y,7.5),(0,y,0),700,7,(1,.72,.5))

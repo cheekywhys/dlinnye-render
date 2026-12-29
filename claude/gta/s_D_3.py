@@ -21,3 +21,5 @@ def bub(i):
 r=random.Random(4);L=[]
 for i in range(46): o=bub(i);o.rotation_mode='QUATERNION';o.scale=(1.25,)*3;L.append((o,[r.uniform(-1,1) for _ in range(8)]))
 OBL.append((T.BO+.2,(0,11.5,2.4),(0,-10,5.2,3.2),(4.,.3,1.2),.10,L))
+
+exec(open(GDR+'zad.py').read());[dom(-154+i*14,32+(i%2)*5,11.5,10,(23,30,19,34,26)[i%5],i*5+1) for i in range(23)];[dom(sg*(78+i*15),17,13,11,(16,24,13,20,28)[i],i*3+sg+2) for sg in(-1,1) for i in range(5)]

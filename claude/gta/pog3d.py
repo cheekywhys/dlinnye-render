@@ -27,16 +27,17 @@ def svetofor(x,y,sg,krasn):                                           # мачт
         for k in range(3):
             for f_ in(-1,1): ball(X,y+f_*.16,5.98-k*.42,.15,RD_ if (k==0)==krasn and k!=1 else GR if k==2 and not krasn else OFF_,(1,.4,1))
 def perek(k):
-    y=-70*k;box(0,y,-.095,150,14.7,.2,road,0)
+    y=-70*k;box(0,y,-.095,300,14.7,.2,road,0)
     for sg in(-1,1):
         for i in range(8): box(-6.1+i*1.74,y+sg*9.0,.012,.9,2.6,.012,wl,0);box(sg*9.0,y-6.1+i*1.74,.013,2.6,.9,.012,wl,0)
         box(0,y+sg*10.9,.012,13.6,.35,.012,wl,0)
-        for i in range(12): box(sg*(14+i*6),y,.012,3.2,.16,.012,line,0)
+        for i in range(21): box(sg*(14+i*6),y,.012,3.2,.16,.012,line,0)
         for a in(-1,1):
             c=ekz('k%d'%(1+(k+(sg>0)+(a>0))%3));c.location=(sg*22 if sg>0 else -22,y,0);c.rotation_euler=(0,0,-math.pi/2 if sg>0 else math.pi/2)
             if a<0: bpy.data.objects.remove(c)
     svetofor(8.0,y-9.9,1,True);svetofor(-8.0,y+9.9,-1,True)
     area((0,y,7.5),(0,y,0),700,7,(1,.72,.5))
+exec(open('/home/claude/gta/zad.py').read());gorod_vglub(range(-2,9),(-1,1),lambda k,sg:('k%d'%(1+(k+(sg>0)+1)%3),-1<=k<8))
 for k in range(-1,8):
     perek(k)
     c=ekz('k%d'%((k*2)%3+1));c.location=(0,-70*k-59,0)

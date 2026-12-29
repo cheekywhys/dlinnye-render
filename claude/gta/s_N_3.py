@@ -28,3 +28,5 @@ for i in range(3):
 lamp(T.XB+.0,T.LY,1);tube([(T.XB,T.LY,0),(T.XB,T.LY,5.6)],.13,dark)
 for i,c in enumerate(((.05,.35,.75),(.85,.65,.10),(.62,.12,.55))): koll('t%d'%i,parked,0,0,c,1);akt('v%d'%i,'t%d'%i)
 EKSP=(.62,.7)
+
+exec(open(GDR+'zad.py').read());gorod_vglub(range(-3,6),(-1,1),None,48)

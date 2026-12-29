@@ -10,3 +10,5 @@ for x in(20,27,34,41): palm(x,7.4,7.6,int(x));lamp(x+3,6.6,1) if 0 else None
 box(0,-6,-.12,160,26,.1,road,0);box(0,8.6,.02,160,5.6,.24,walk,.0);box(0,5.75,.05,160,.24,.28,kerb,.0)
 HC=avto(0);koll('sejf',_NS['sejf']);akt('sejf','sejf')
 kb=bpy.data.materials['kam2'];kk=bpy.data.materials['kam'];oblomki(T.BO,(0,11.4,3.),90,(0,-13,5.5,3.),(kb,kb,kk,dark),(.14,.55),(3.2,.3,2.4),.7,.05);oblomki(T.BO,(0,11.8,2.4),16,(0,-9,6.5,4.),(kk,kb),(.6,1.2),(2.8,.3,1.6),.8,.15,sd=9)
+
+exec(open(GDR+'zad.py').read());[dom(-154+i*14,32+(i%2)*5,11.5,10,(23,30,19,34,26)[i%5],i*5+1) for i in range(23)];[dom(sg*(78+i*15),17,13,11,(16,24,13,20,28)[i],i*3+sg+2) for sg in(-1,1) for i in range(5)]

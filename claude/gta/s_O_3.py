@@ -36,3 +36,5 @@ OBL.append((T.BO+.05,(0,11,2.8),(0,-10,7.5,4.5),(5.5,.4,1.6),.14,L))
 ZG=[tochka(0,(1,.42,.10),.5) for _ in range(3)];[setattr(q,'location',(x,12.5,1.8)) for q,x in zip(ZG,(-5,.5,5.5))]
 SOST=lambda t,f:[setattr(q.data,'energy',(900+300*math.sin(t*19+i*2))*T.ss(t,T.BO+.3,T.BO+.9)) for i,q in enumerate(ZG)]
 EKSP=(.60,.65)
+
+exec(open(GDR+'zad.py').read());[dom(-154+i*14,32+(i%2)*5,11.5,10,(23,30,19,34,26)[i%5],i*5+1) for i in range(23)];[dom(sg*(78+i*15),17,13,11,(16,24,13,20,28)[i],i*3+sg+2) for sg in(-1,1) for i in range(5)]
