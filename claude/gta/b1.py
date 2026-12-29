@@ -14,17 +14,20 @@ def ekF(f,t,x,y,p,us,br,au=None,inn=None,an=0.,hop=0.,mid=None,sp=1.,noz=0):    
     if inn: X,Y=P(.98,1.42);f=B(f,'in',inn,t,X,Y+.30*p+j(2)-hop*.35*p,.30*p,rot=an-.05*s_(t*4.4),S=ST(t+.7,1.4),**RIC)
     if au: X,Y=P(-.02,1.98);f=B(f,'au',au,t,X,Y+.36*p+j(1)-hop*.3*p,.36*p,rot=an+.05*s_(t*4+1),S=ST(t,1.4),**RIC)
     if mid: f=mid(f,P)
-    X,Y=P(.50,1.32);f=B(f,'br',br,t,X,Y+.38*p+j(3)-hop*.3*p,.38*p,rot=an+.08+.06*s_(t*13)*sp,S=ST(t+.3,1.),capj=hop*.4,**RIM)
-    X,Y=P(-.55,1.34);f=B(f,'us',us,t,X,Y+.42*p+j(4)-hop*.2*p,.42*p,rot=an-.06+.03*s_(t*3.3),S=ST(t,1.),capj=hop*.25,**RIM)
+    X,Y=P(.50,1.32)
+    if br: f=B(f,'br',br,t,X,Y+.38*p+j(3)-hop*.3*p,.38*p,rot=an+.08+.06*s_(t*13)*sp,S=ST(t+.3,1.),capj=hop*.4,**RIM)
+    X,Y=P(-.55,1.34)
+    if us: f=B(f,'us',us,t,X,Y+.42*p+j(4)-hop*.2*p,.42*p,rot=an-.06+.03*s_(t*3.3),S=ST(t,1.),capj=hop*.25,**RIM)
     f=spr(f,'super',x,y,p,0,0,0,an,clip=niz(y-1.10*p)*mz)
-    f=ruki(f,[(*P(-.55+sg*.26,1.13+.05*sg*s_(t*2.6)),.0013*p,sg*.4,-sg) for sg in(-1,1)])
+    if us: f=ruki(f,[(*P(-.55+sg*.26,1.13+.05*sg*s_(t*2.6)),.0013*p,sg*.4,-sg) for sg in(-1,1)])
     for sg in(-1,1): f=glow(f,*P(sg*.80,.74),p*.13,(255,240,205),.35)
     return f
 def ekB(f,t,x,y,p,us,br,au,inn,an=0.,fl=1,gun=None,hop=0.,upa=0.,**k):   # сбоку. gun(f,P) — оружие Австралии
     P=lambda X,Z:(x+fl*X*p*math.cos(an)+Z*p*math.sin(an),y-Z*p*math.cos(an)+fl*X*p*math.sin(an));j=lambda s:.012*p*s_(t*23+s)
     f=ten(f,x,y,p*2.5,.8);f=spr(f,'super',x,y,p,90,0,0,an,fl)
-    X,Y=P(-1.74,1.56);f=B(f,'au',au,t,X,Y+.38*p+j(1),.38*p,rot=an+.05*s_(t*4+1)+upa,h=hop*.4*p,S=ST(t,1.3),**RIC)
-    for n,g,q,X_,r in(('in',inn,.7,-1.02,.29),('br',br,.3,-.48,.33),('us',us,0,.08,.36)): X,Y=P(X_,1.28);f=B(f,n,g,t,X,Y+r*p+j(X_)-hop*.25*p,r*p,rot=an+(.06*s_(t*11) if n=='br' else -.04),S=ST(t+q,1.1),**RIM)
+    X,Y=P(-1.74,1.56)
+    if au: f=B(f,'au',au,t,X,Y+.38*p+j(1),.38*p,rot=an+.05*s_(t*4+1)+upa,h=hop*.4*p,S=ST(t,1.3),**RIC)
+    for n,g,q,X_,r in[q_ for q_ in(('in',inn,.7,-1.02,.29),('br',br,.3,-.48,.33),('us',us,0,.08,.36)) if q_[1]]: X,Y=P(X_,1.28);f=B(f,n,g,t,X,Y+r*p+j(X_)-hop*.25*p,r*p,rot=an+(.06*s_(t*11) if n=='br' else -.04),S=ST(t+q,1.1),**RIM)
     m=niz(y-.97*p);m=np.where((XX-x)*fl<-1.32*p,0,m) if not an else m
     f=spr(f,'super',x,y,p,90,0,0,an,fl,clip=m);return gun(f,P) if gun else f
 def kopy(f,t,L,fire=1,tg=None):                                       # полиция сзади: (x,y,ppm,ракурс,фаза)
@@ -36,6 +39,29 @@ def kopy(f,t,L,fire=1,tg=None):                                       # поли
                 with policaj(n): f=B(f,n,ZLO,t+ph,X,Y+.24*p,.24*p,S=ST(t,1.),**RIC) if p>120 else f
                 if stre(t,ph*2+sg): f=vspyh(f,X+sg*.05*p,Y+.02*p,1.45,p*.34,t,int(ph*9)+sg);f=tras(f,och(t,X,Y,960+(x-960)*1.7+sg*300,1120,ph+sg*.3,4.,1,240),max(3,p*.03))
     return f
+def kapot(f):
+    def kap(c):
+        c.move_to(180,1090);c.curve_to(330,900,620,850,960,850);c.curve_to(1300,850,1590,900,1740,1090);c.close_path();fs(c,lin(0,850,0,1080,[(0,'#ff5a50'),(.35,'#e8182a'),(1,'#7a0418')]),9)
+        for sg in(-1,1): c.move_to(960+sg*150,862);c.curve_to(960+sg*200,920,960+sg*250,1000,960+sg*290,1090);c.set_source_rgba(.35,0,.06,.6);c.set_line_width(9);c.stroke()
+        c.move_to(560,905);c.curve_to(700,868,850,862,900,862);c.set_source_rgba(1,.85,.85,.55);c.set_line_width(12);c.stroke()
+    return ov(f,kap)
+def salon_(f,t,wi=0.,st=None):                                       # вид из-за руля: дворники, приборка, руки
+    st=.3*s_(t*1.7+.6) if st is None else st
+    def salon(c):                                                    # дворники, приборка, руль, руки, стойки
+        for x0,l in((560,560),(1120,560)): a=mx(-.12,-2.65,wi);c.move_to(x0+280,985);X,Y=x0+280+math.cos(a)*l,985+math.sin(a)*l*.9;c.line_to(X,Y);c.set_line_cap(1);c.set_source_rgb(.05,.04,.08);c.set_line_width(20);c.stroke()
+        c.move_to(0,1090);c.line_to(0,980);c.curve_to(400,930,1500,930,1920,980);c.line_to(1920,1090);c.close_path();fs(c,lin(0,940,0,1080,[(0,'#3a3054'),(1,'#100c1c')]),9)
+        for sg in(-1,1): poly(c,[(960+sg*960,0),(960+sg*760,0),(960+sg*930,980),(960+sg*960,980)]);fs(c,'#17122a',8)
+        c.rectangle(0,0,1920,34);fs(c,'#17122a',6)
+    f=ov(f,salon)
+    f=ov(f,lambda c:(c.save(),c.translate(620,1130),c.rotate(st),c.scale(1,.72),c.arc(0,0,250,0,7),c.set_source_rgb(.05,.04,.08),c.set_line_width(52),c.stroke(),c.arc(0,0,250,0,7),c.set_source_rgb(.23,.19,.34),c.set_line_width(26),c.stroke(),c.restore()))
+    a=st;f=ruki(f,[(620+math.cos(a+q)*250,1130+math.sin(a+q)*180,.95,a+.3*sg,sg) for q,sg in((-2.45,-1),(-.70,1))])
+    return f
+def zerk(f,t,gi,gb):                                                 # лица Индии и Бразилии в зеркале
+    def zer(f):
+        x,y,w,h=960,150,390,122;g=f.copy();g[y-h:y+h,x-w:x+w]=g[y-h:y+h,x-w:x+w]*0+np.array([52,34,76.]);g=B(g,'in',gi,t,x-185,y+138,138,S=ST(t,1.),**RIC);g=B(g,'br',gb,t,x+180,y+142,138,rot=.08*s_(t*13),S=ST(t+.3,1.),**RIM)
+        m=np.zeros((H,W),np.float32);cv2.rectangle(m,(x-w+26,y-h+26),(x+w-26,y+h-26),1,-1);cv2.circle(m,(x,y),1,1,-1);m=np.clip(cv2.GaussianBlur(m,(0,0),1)*1.,0,1)[...,None];f=f*(1-m)+g*m
+        return ov(f,lambda c:(rr(c,x-w+22,y-h+22,2*w-44,2*h-44,26),c.set_source_rgb(.05,.04,.08),c.set_line_width(16),c.stroke(),c.move_to(x,y-h+20),c.line_to(x,20),c.set_line_width(20),c.stroke()))
+    return zer(f)
 # ---------- 1. погоня, граната
 def s1(t):
     bo=5.95;kr=7.15;dx,dy=sh(t,1.);q=ss(t,0,1.);p=mx(470,365,q)+14*s_(t);tx,ty=tryas(t,(bo,46),(kr,60),(1.35,16));x=mx(980,940,q)+45*s_(t*1.3);y=1015+(p-365)*.9
@@ -115,12 +141,7 @@ def s3(t):
             k=1/(d*3.2+1);x=960+X0*760*k;y=470+430*k;r=165*k;f=ten(f,x,y,r);f=B(f,n,A(WOW,cl=.3,yaw=.2*s_(t*9)),t,x+20*k*s_(t*15),y,r,h=abs(s_(t*14+X0))*.35*r,rot=.15*s_(t*15),S=ST(t,1.5),hands=[(.8,-.9+.2*s_(t*20),0,.5,1),(-.8,-.9-.2*s_(t*20),0,.5,-1)],**RIM)
         elif -.75<d<=0:                                               # отлетает
             u=-d;x=960+X0*760+sg*1500*u;y=900-1500*u+1000*u*u;f=trup(f,n,t,x,y,165+110*u,rot=sg*u*13);f=bryzgi(f,960+X0*760,760,t,a,1.);f=zvezdy(f,960+X0*760+sg*900*u,600-500*u,120,t)
-    # капот и стекло
-    def kap(c):
-        c.move_to(180,1090);c.curve_to(330,900,620,850,960,850);c.curve_to(1300,850,1590,900,1740,1090);c.close_path();fs(c,lin(0,850,0,1080,[(0,'#ff5a50'),(.35,'#e8182a'),(1,'#7a0418')]),9)
-        for sg in(-1,1): c.move_to(960+sg*150,862);c.curve_to(960+sg*200,920,960+sg*250,1000,960+sg*290,1090);c.set_source_rgba(.35,0,.06,.6);c.set_line_width(9);c.stroke()
-        c.move_to(560,905);c.curve_to(700,868,850,862,900,862);c.set_source_rgba(1,.85,.85,.55);c.set_line_width(12);c.stroke()
-    f=ov(f,kap)
+    f=kapot(f)
     for a,*_ in PRO: f=iskry(f,960+_[1]*700,820,t,a,26,.7)
     if SP_<=t<23.55:                                                  # шлёпнулся на стекло
         u=t-SP_;q=math.exp(-u*9);w=ss(t,23.05,23.5);x=960-1500*w;y=560+36*ss(t,22.2,23.1)-60*w;R=300
@@ -128,20 +149,8 @@ def s3(t):
         if w<.02: f=ov(f,lambda c:[(c.move_to(960+math.cos(a)*330,560+math.sin(a)*310),[c.line_to(960+math.cos(a+.05*(-1)**i)*(330+i*70*(.6+.4*s_(a*7))),560+math.sin(a+.05*(-1)**i)*(310+i*60)) for i in range(1,5)],c.set_source_rgba(1,1,1,.75),c.set_line_width(4),c.stroke()) for a in np.linspace(.3,6.4,11)])
     f=bryzgi(f,960,560,t,SP_,1.5,30)
     wi=ss(t,22.85,23.45)-ss(t,23.5,24.0)
-    def salon(c):                                                    # дворники, приборка, руль, руки, стойки
-        for x0,l in((560,560),(1120,560)): a=mx(-.12,-2.65,wi);c.move_to(x0+280,985);X,Y=x0+280+math.cos(a)*l,985+math.sin(a)*l*.9;c.line_to(X,Y);c.set_line_cap(1);c.set_source_rgb(.05,.04,.08);c.set_line_width(20);c.stroke()
-        c.move_to(0,1090);c.line_to(0,980);c.curve_to(400,930,1500,930,1920,980);c.line_to(1920,1090);c.close_path();fs(c,lin(0,940,0,1080,[(0,'#3a3054'),(1,'#100c1c')]),9)
-        for sg in(-1,1): poly(c,[(960+sg*960,0),(960+sg*760,0),(960+sg*930,980),(960+sg*960,980)]);fs(c,'#17122a',8)
-        c.rectangle(0,0,1920,34);fs(c,'#17122a',6)
-    f=ov(f,salon)
-    f=ov(f,lambda c:(c.save(),c.translate(620,1130),c.rotate(.3*s_(t*1.7+.6)),c.scale(1,.72),c.arc(0,0,250,0,7),c.set_source_rgb(.05,.04,.08),c.set_line_width(52),c.stroke(),c.arc(0,0,250,0,7),c.set_source_rgb(.23,.19,.34),c.set_line_width(26),c.stroke(),c.restore()))
-    a=.3*s_(t*1.7+.6);f=ruki(f,[(620+math.cos(a+q)*250,1130+math.sin(a+q)*180,.95,a+.3*sg,sg) for q,sg in((-2.45,-1),(-.70,1))])
-    # лица в зеркале
-    def zer(f):
-        x,y,w,h=960,150,390,122;g=f.copy();g[y-h:y+h,x-w:x+w]=g[y-h:y+h,x-w:x+w]*0+np.array([52,34,76.]);g=B(g,'in',tk(A(WOW,yaw=-.1,px=-.2),67,t,.03,.36),t,x-185,y+138,138,S=ST(t,1.),**RIC);g=B(g,'br',A(WOW,cl=.22+.16*abs(s_(t*9)),yaw=.1),t,x+180,y+142,138,rot=.08*s_(t*13),S=ST(t+.3,1.),**RIM)
-        m=np.zeros((H,W),np.float32);cv2.rectangle(m,(x-w+26,y-h+26),(x+w-26,y+h-26),1,-1);cv2.circle(m,(x,y),1,1,-1);m=np.clip(cv2.GaussianBlur(m,(0,0),1)*1.,0,1)[...,None];f=f*(1-m)+g*m
-        return ov(f,lambda c:(rr(c,x-w+22,y-h+22,2*w-44,2*h-44,26),c.set_source_rgb(.05,.04,.08),c.set_line_width(16),c.stroke(),c.move_to(x,y-h+20),c.line_to(x,20),c.set_line_width(20),c.stroke()))
-    return zer(f)
+    f=salon_(f,t,wi)
+    return zerk(f,t,tk(A(WOW,yaw=-.1,px=-.2),67,t,.03,.36),A(WOW,cl=.22+.16*abs(s_(t*9)),yaw=.1))
 # ---------- 4. вертолёт
 def s4(t):
     fi=31.75;ht=32.15;gr=33.75;x=1290+40*s_(t*1.2);y=950;p=208;tx,ty=tryas(t,(ht,40),(gr,70),(fi,12));f=BOK(t);f=np.roll(f,int(ty),0) if abs(ty)>1 else f;x+=tx;y+=ty
@@ -284,7 +293,7 @@ def kam(f,i,t):
 ZV=[(0,2),(6.0,3),(20.95,4),(32.2,5)]
 def hud_(f,t):
     if t>60.2: return f
-    a,n=[q for q in ZV if q[0]<=t][-1];return tablo(f,t,n,a if a else -9,1000000+int(t*1370),14200000+t*8100,0,1.)
+    a,n=[q for q in ZV if q[0]<=t][-1];return tablo(f,t,n,a if a else -9,500000+int(t*9130),121000+t*41000,0,1.)
 SC=[s1,s2,s3,s4,s5,s6]
 def frame(t):
     i=max(k for k in range(6) if t>=C[k]);f=kam(SC[i](t),i,t);f=hud_(bloom(np.clip(f,0,400),.38,185),t);return np.clip(f,0,255).astype(np.uint8)

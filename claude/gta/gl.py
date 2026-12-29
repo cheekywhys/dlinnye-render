@@ -196,3 +196,6 @@ def golosa():
     else:
         for n,d in DL.items(): i=np.arange(int(d*30));V[n]=np.clip(.5+.5*np.sin(i*1.25+n)+.25*np.sin(i*.6),0,1)*np.minimum(1,np.minimum(i,len(i)-i)/2)
 golosa()
+if os.path.exists(GD+'v/net.json'):                                     # ещё не записанные реплики: рот шевелится примерно
+    for n_,d_ in json.load(open(GD+'v/net.json')).items():
+        i_=np.arange(int(d_*30));V[int(n_)]=np.clip(.5+.5*np.sin(i_*1.25)+.25*np.sin(i_*.6),0,1)*np.minimum(1,np.minimum(i_,len(i_)-i_)/2);DL[int(n_)]=d_

@@ -1,20 +1,20 @@
 # boj.py — бой: 3D-техника картинками, взрывы, трассеры, оружие, прохожие, трупы
 from gl5 import *
-TD=GD+'t3d/';FAR=dict(police=1.6,jeep=1.7,tank=1.75,heli=1.75,granata=2.6,super=1.6);LL=dict(police=5.4,jeep=5.0,tank=7.4,heli=7.6,super=5.0,bazuka=1.75,raketa=1.25,avtomat=1.35,pistol=.85,granata=.55,minigan=1.9);HH=dict(police=1.75,jeep=2.3,tank=2.4,heli=3.3,super=1.35)
+TD=GD+'t3d/';FAR=dict(police=1.6,jeep=1.7,tank=1.75,heli=1.75,granata=2.6,super=1.6,sejf=2.4,bus=1.55,ponch=2.85,bochka=2.5,fonar=2.75,larek=2.75);LL=dict(sejf=2.6,bus=10.8,ponch=4.1,bochka=1.5,fonar=5.6,larek=3.2,police=5.4,jeep=5.0,tank=7.4,heli=7.6,super=5.0,bazuka=1.75,raketa=1.25,avtomat=1.35,pistol=.85,granata=.55,minigan=1.9);HH=dict(sejf=2.05,bus=3.2,ponch=4.08,bochka=1.25,fonar=5.4,larek=3.0,police=1.75,jeep=2.3,tank=2.4,heli=3.3,super=1.35)
 _S={}
 def SP(k,a,p=0,m=0):                                                # картинка техники → (rgba премульт., центр x,y, px на метр)
     q='%s_%03d%s_%d'%(k,a%360,'p%03d'%p if p else '',m)
     if q not in _S:
         im=cv2.imread(TD+q+('.png' if os.path.exists(TD+q+'.png') else '.webp'),-1);assert im is not None,q
-        im=im[...,[2,1,0,3]].astype(np.float32)/255;im[...,:3]*=im[...,3:];ys,xs=np.where(im[...,3]>.01);x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;yb=np.where((im[...,3]>.5).any(1))[0].max()
+        im=im[...,[2,1,0,3]].astype(np.float32)/255;im[...,:3]=np.minimum(im[...,:3],np.array([.90,.84,.80],np.float32)) if k=='super' and a in(0,15,345) else im[...,:3];im[...,:3]*=im[...,3:];ys,xs=np.where(im[...,3]>.01);x0,x1,y0,y1=xs.min(),xs.max()+1,ys.min(),ys.max()+1;yb=np.where((im[...,3]>.5).any(1))[0].max()
         D=LL[k]*FAR.get(k,1.6)*(1.85 if p else 1);_S[q]=(im[y0:y1,x0:x1],700-x0,(400 if p or k not in HH or k=='heli' else yb)-y0,1400*50/36/D)
         if len(_S)>60: _S.pop(next(iter(_S)))
     return _S[q]
-def spr(f,k,x,y,ppm,a=90,p=0,m=0,an=0.,fl=1,tn=(1.06,1.,1.04),dk=1.,al=1.,clip=None,bl=0):   # y — земля (или центр, если кувырок)
-    im,cx,cy,pp=SP(k,a,p,m);s=ppm/pp;h,w=im.shape[:2];co,si=math.cos(an)*s,math.sin(an)*s;C=np.array([[0,0],[w,0],[0,h],[w,h]],float)-(cx,cy);X=C[:,0]*co*fl-C[:,1]*si+x;Y=C[:,0]*si*fl+C[:,1]*co+y
+def spr(f,k,x,y,ppm,a=90,p=0,m=0,an=0.,fl=1,tn=(1.06,1.,1.04),dk=1.,al=1.,clip=None,bl=0,sy=1.):   # y — земля (или центр, если кувырок)
+    im,cx,cy,pp=SP(k,a,p,m);s=ppm/pp;h,w=im.shape[:2];co,si=math.cos(an)*s,math.sin(an)*s;C=np.array([[0,0],[w,0],[0,h],[w,h]],float)-(cx,cy);C[:,1]*=sy;X=C[:,0]*co*fl-C[:,1]*si+x;Y=C[:,0]*si*fl+C[:,1]*co+y
     x0,x1,y0,y1=max(0,int(X.min())-3),min(W,int(X.max())+4),max(0,int(Y.min())-3),min(H,int(Y.max())+4)
     if x1<=x0 or y1<=y0: return f
-    M_=np.float32([[co*fl,-si,x-x0-co*fl*cx+si*cy],[si*fl,co,y-y0-si*fl*cx-co*cy]])
+    M_=np.float32([[co*fl,-si*sy,x-x0-co*fl*cx+si*sy*cy],[si*fl,co*sy,y-y0-si*fl*cx-co*sy*cy]])
     if s<.5: im=cv2.resize(im,None,fx=.5,fy=.5,interpolation=cv2.INTER_AREA);M_[:,:2]*=2
     q=cv2.warpAffine(im,M_,(x1-x0,y1-y0),flags=cv2.INTER_LINEAR)*al
     if bl: q=cv2.blur(q,(int(bl),1))
