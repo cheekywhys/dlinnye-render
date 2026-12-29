@@ -116,7 +116,7 @@ def oruzhie(k,f,G,h,kto_=None):                                                 
         e=ss(t,a,a+.25)*(1-ss(t,b-.25,b))
         P,r=T.mesto(n,t);Q=T.vr(i,t) if i is not None else None;ce=tuple(P2M(Q)[:3,3]+np.array([0,0,1.1])) if Q is not None else (P[0]+2*s_(t),P[1]+20,1.4)
         fire=og and Q is not None and stre(t,ord(n[0])*.7,9) if v!='minigan' else og and Q is not None and int(t*30)%2==0
-        C=(P[0],P[1]-r*.9+.0,P[2]+r*.42-(1-e)*.5);x,y,z,p=k.P(C);X=k.P(ce)
+        C=(P[0],P[1]-r*.9+.0,P[2]-r*.12-(1-e)*.5);x,y,z,p=k.P(C);X=k.P(ce)
         if z<.7: continue
         zad=X[2]>z+3;sg=1 if (X[0]>x if X[2]>.6 else True) else -1;an=.22 if zad else max(-.4,min(.5,math.atan2(-(X[1]-y),abs(X[0]-x)))) if X[2]>.6 else .1
         f=k.za(f,lambda w:stvol(w,v,x+sg*.34*p,y,p*(.62 if v in('minigan','bazuka') else .95),an,sg,fire,t,ord(n[0]),ruka=.0016*p)[0],z-.45)

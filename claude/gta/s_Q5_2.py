@@ -24,23 +24,24 @@ def posle(k,f):
             P=T.gg(n)(t);br=T.our('br')(t)
             fire=t>T.T2 and int(t/T.BT*2)%4==j and (t/T.BT*2)%1<.5
             cel=(br[0]*(-.9)+(.9 if j%2 else -.9),br[1]-1.2,.7+.5*(j%2)) if t>T.T2+1.2 else (P[0]*.6,3.,.8)
-            C=(P[0]+.12,P[1]-.45,P[2]+.42);x,y,z,p=k.P(C);X=k.P(cel)
+            C=(P[0]+.12,P[1]-.45,P[2]-.06);x,y,z,p=k.P(C);X=k.P(cel)
             if z<.7: continue
             sg=1 if X[0]>x else -1;an=max(-.9,min(.5,math.atan2(-(X[1]-y),abs(X[0]-x)))) if X[2]>.5 else -.3
             f=k.za(f,lambda w:stvol(w,'avtomat',x+sg*.2*p,y,p*.95,an,sg,fire,t,j,ruka=.0016*p)[0],z-.4)
             if t>T.T2: u=(t/T.BT*2)%4-j;f=puli_m(k,f,[((C[0]+sg*.5,C[1]-.3,C[2]+.1),(cel[0],cel[1]-3,cel[2]),u*1.7)],.035) if 0<=u<.6 else f
             if fire and t>T.T2+1.2: f=isk(k,f,(cel[0],cel[1],.1),math.floor(t/T.BT*2)/2*T.BT+.08,14,.7)
-    if 24<t<T.T3+.3: P=T.our('br')(t);w=t*math.pi/T.BT;f=ruk(k,f,[((P[0]-.52,P[1]-.1,P[2]+.55+.28*math.sin(w)),.6,-1,.0014),((P[0]+.52,P[1]-.1,P[2]+.55-.28*math.sin(w)),-.6,1,.0014)],.5)
+    if 24<t<T.T3+.3: P=T.our('br')(t);w=t*math.pi/T.BT;f=ruk(k,f,[((P[0]-.52,P[1]-.1,P[2]+.12+.28*math.sin(w)),.6,-1,.0014),((P[0]+.52,P[1]-.1,P[2]+.12-.28*math.sin(w)),-.6,1,.0014)],.5)
     if 16.<t<T.T2:
-        for n in('us','in'): P=T.our(n)(t);q=int(t/T.BT)%2;f=ruk(k,f,[((P[0]-.5,P[1]-.1,P[2]+(.85 if q else .3)),.5,-1,.0013),((P[0]+.5,P[1]-.1,P[2]+(.3 if q else .85)),-.5,1,.0013)],.5)
+        for n in('us','in'): P=T.our(n)(t);q=int(t/T.BT)%2;f=ruk(k,f,[((P[0]-.5,P[1]-.1,P[2]+(.42 if q else -.12)),.5,-1,.0013),((P[0]+.5,P[1]-.1,P[2]+(-.12 if q else .42)),-.5,1,.0013)],.5)
+    if t>T.T3: f=isk(k,f,(0,7.6,.6),T.T3+.8,90,1.6,cols=((1,1,1),(1,.5,.8),(.5,.9,1)));f=dymm(k,f,(0,7.4,.5),T.T3+.8,14,1.8,(.85,.8,.95),1.2)
     # табличка судьи
     if 37.4<t<41.1 or 46.2<t<47.65:
-        C=(.62,11.9,2.05+.02*s_(t*3));x,y,z,p=k.P(C);tx='8.9' if t<42 else '2nd'
-        f=k.za(f,lambda w:ov(w,lambda c:(c.translate(x,y),c.rotate(.05),rr(c,-.03*p,0,.06*p,.5*p,.01*p),fs(c,'#e8dcc8',.012*p),rr(c,-.34*p,-.44*p,.68*p,.5*p,.05*p),fs(c,'#ffffff',.025*p),nadpis(c,tx,0,-.08*p,.36*p,(.92,.12,.28),(1,1,1),.04))),z-.2);f=ruk(k,f,[((C[0],C[1]-.05,C[2]-.30),.1,1,.0014)],.3)
+        C=(-.85,11.9,2.75+.02*s_(t*3));x,y,z,p=k.P(C);tx='8.9' if t<42 else '2nd'
+        f=k.za(f,lambda w:ov(w,lambda c:(c.translate(x,y),c.rotate(-.05),rr(c,-.03*p,0,.06*p,.5*p,.01*p),fs(c,'#e8dcc8',.012*p),rr(c,-.34*p,-.44*p,.68*p,.5*p,.05*p),fs(c,'#ffffff',.025*p),nadpis(c,tx,0,-.08*p,.36*p,(.92,.12,.28),(1,1,1),.04))),z-.2);f=ruk(k,f,[((C[0],C[1]-.05,C[2]-.30),.1,1,.0014)],.3)
     # дым-машина
     if t>T.T4-.1:
-        for i in range(9): f=dymm(k,f,((-1)**i*(1+i*.55),2.2+i*.35,.5),T.T4+i*.14,12,2.6+.3*i,(.80,.55,.85) if i%2 else (.55,.70,.90),3.2)
-        q=ss(t,T.T4+.4,T.T4+2.2)*.93;f=f*(1-q)+np.array([190,150,205],np.float32)*q
+        for i in range(7): f=dymm(k,f,((-1)**i*(1+i*.8),2.6+i*.6,.4),T.T4+i*.10,16,1.5+.2*i,(.80,.55,.85) if i%2 else (.55,.70,.90),3.2)
+        q=ss(t,T.T4,T.T4+1.8)*.93;f=f*(1-q)+np.array([190,150,205],np.float32)*q
         for sg in(-1,1): f=glow(f,960+sg*mx(60,420,ss(t,T.T4+1.9,53.6)),610,mx(20,260,ss(t,T.T4+1.9,53.6)),(255,245,220),.9*ss(t,T.T4+1.9,T.T4+2.3))
     return f
 frame=risuj(posle=posle)
