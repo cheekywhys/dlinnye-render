@@ -43,7 +43,7 @@ def chist():
     for o in _KAD: o.animation_data_clear()
     _KAD.clear()
 def nastr(ex=.3,ws=.55,thr=.12):
-    setup(ex,ws);s.cycles.adaptive_threshold=thr;s.render.use_motion_blur=True;s.render.motion_blur_shutter=1.;s.render.motion_blur_position='START';s.view_layers[0].use_pass_z=True;s.render.use_persistent_data=True
+    setup(ex,ws);s.cycles.denoising_quality='BALANCED';s.cycles.adaptive_threshold=thr;s.render.use_motion_blur=True;s.render.motion_blur_shutter=1.;s.render.motion_blur_position='START';s.view_layers[0].use_pass_z=True;s.render.use_persistent_data=True
 def snyat(p,stav,t0,t1,cam_):                                         # stav(t) расставляет всё и возвращает список подвижных объектов
     chist()
     for fr,t in((0,t0),(1,t1)):
