@@ -1,0 +1,43 @@
+name: ris
+run-name: ris ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      script: {required: true}
+      src: {required: true}
+      parts: {required: true}
+      tag: {required: true}
+permissions: {contents: read, actions: read}
+jobs:
+  part:
+    name: part ${{ matrix.k }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: {k: "${{ fromJSON(inputs.parts) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools
+        run: |
+          for n in 1 2 3 4 5; do
+            sudo timeout 60 apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive timeout 110 apt-get install -y -q --no-install-recommends mypaint mypaint-data mypaint-brushes libmypaint-common python3-numpy python3-opencv python3-pil python3-cairo python3-scipy fonts-dejavu-core ffmpeg gcc libc6-dev fontconfig && break
+            sudo pkill apt-get || true; sudo dpkg --configure -a || true
+            sudo sed -i 's#http://azure.archive.ubuntu.com#http://archive.ubuntu.com#g' /etc/apt/apt-mirrors.txt /etc/apt/sources.list /etc/apt/sources.list.d/* 2>/dev/null || true
+            [ $n = 5 ] && exit 1
+          done
+          sudo mkdir -p /home/claude /home/claude/mas && for d in $(ls "$GITHUB_WORKSPACE/claude"); do sudo ln -s "$GITHUB_WORKSPACE/claude/$d" /home/claude/$d; done
+          sudo ln -s "$GITHUB_WORKSPACE/claude/z/anim2" /home/claude/mas/anim2 && mkdir -p "$GITHUB_WORKSPACE/kadry" && sudo ln -s "$GITHUB_WORKSPACE/kadry" /home/claude/kadry && sudo chmod a+rx /home/claude /home/claude/mas
+          mkdir -p ~/.fonts && cp claude/f/a.ttf ~/.fonts/ && fc-cache -f && fc-list | grep -i anton
+          cd claude/z/re && gcc -O3 -march=x86-64-v3 -ffast-math -shared -fPIC mesh.c -o mesh.so -lm && cd -
+          /usr/bin/python3.12 -c "import cv2,numpy,PIL;print(cv2.__version__,numpy.__version__,PIL.__version__)"
+      - uses: actions/download-artifact@v4
+        with: {name: "part-${{ matrix.k }}", path: tri, run-id: "${{ inputs.src }}", github-token: "${{ github.token }}"}
+      - name: draw
+        env: {S: "${{ inputs.script }}"}
+        run: |
+          case "$S" in s_[A-Z]_2.py|shop2.py|pog2.py) ;; *) exit 1;; esac
+          D="$GITHUB_WORKSPACE/tri"; mkdir -p out; cd claude/gta; N=$(nproc); ls $D/*.npz | xargs -n1 basename | sed 's/.npz//' | sort -n > /tmp/l
+          for i in $(seq 0 $((N-1))); do awk -v n=$N -v i=$i 'NR%n==i' /tmp/l > /tmp/l$i; (OMP_NUM_THREADS=1 /usr/bin/python3.12 -W ignore "$S" "$D" spisok /tmp/l$i "$GITHUB_WORKSPACE/out" || touch /tmp/bad) & sleep 1; done; wait; [ ! -f /tmp/bad ]; [ $(ls "$GITHUB_WORKSPACE/out" | wc -l) = $(wc -l < /tmp/l) ]
+      - uses: actions/upload-artifact@v4
+        with: {name: "part-${{ matrix.k }}", path: out/, if-no-files-found: error, compression-level: 0, retention-days: 5}
