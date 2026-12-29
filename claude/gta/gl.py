@@ -184,7 +184,7 @@ def tablo(f,t,zv,new,money,live,tn,vis=1.):                         # zv звё�
         s='${:,}'.format(int(money));c.set_font_size(58);e=c.text_extents(s);X=1836-e.width-e.x_bearing;Y=194;c.move_to(X,Y);c.text_path(s);c.set_source_rgba(.03,.10,.05,.95);c.set_line_width(11);c.set_line_join(1);c.stroke_preserve();c.set_source(lin(0,Y-50,0,Y,[(0,'#d4ffb8'),(1,'#4fd36a')]));c.fill()
         # значок эфира: все думают, что это украшение
         rr(c,100,62,132,56,12);c.set_source_rgba(.92,.06,.16,.95);c.fill();c.arc(126,90,9*(1+.18*s_(t*5)),0,7);c.set_source_rgb(1,1,1);c.fill();c.set_font_size(38);c.move_to(146,104);c.show_text('LIVE');c.new_path()
-        rr(c,240,62,mx(118,176,1 if live>999 else 0),56,12);c.set_source_rgba(.04,.03,.09,.62);c.fill();c.save();c.translate(270,90);c.scale(1,.62);c.arc(0,0,17,0,7);c.restore();c.set_source_rgb(1,1,1);c.set_line_width(4);c.stroke();c.arc(270,90,6,0,7);c.fill();c.set_font_size(34);c.move_to(296,103);c.show_text('{:,}'.format(int(live)));c.new_path()
+        c.set_font_size(34);rr(c,240,62,max(118,c.text_extents('{:,}'.format(int(live))).width+74),56,12);c.set_source_rgba(.04,.03,.09,.62);c.fill();c.save();c.translate(270,90);c.scale(1,.62);c.arc(0,0,17,0,7);c.restore();c.set_source_rgb(1,1,1);c.set_line_width(4);c.stroke();c.arc(270,90,6,0,7);c.fill();c.set_font_size(34);c.move_to(296,103);c.show_text('{:,}'.format(int(live)));c.new_path()
     return ov(f,fn)
 # ---------- голоса: свои, а пока их нет — подставные огибающие нужной длины
 DL={1:1.4,2:1.9,3:1.6,4:3.1,5:.8,6:1.2,7:1.8,8:1.6,9:1.0,10:2.0,11:2.7,12:1.4,13:3.0};V.clear()
