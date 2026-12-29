@@ -35,7 +35,7 @@ for i,(a,*_) in enumerate(T_.PRO): fx(rev(bod,.3,.2),a,.7);fx(pu[i%3],a,.6);svis
 for a in(1.5,2.6,4.1,5.5): fx(rev(wood,.4,.2),a,.5);fx(rev(crash,.3,.15),a,.3)
 fx(rev(bod,.3,.2),T_.SP,.9);bum(T_.SP,.7,50,5,.8);fx(sq_[:int(.4*SR)],4.3,.35)
 # H
-sc('H');T_=M('H');motor(0,9.8,.10,90);sirena(0,9.,.025);p_=F(T_,T_.POP);z_=F(T_,T_.ZEM);vert(0,z_,([0,1.4,p_,z_],[.15,1.,1.,.4]),.20);OCH(1.6,6.4,.10,.10,6);RIC(1.7,6.4,.13,12,5);[BUM(F(T_,a),.75) for _,a,_ in T_.BO];wh(F(T_,T_.PUSK),.4,.6,200,2600);BUM(p_,1.2);svist(p_+.1,z_-p_,.10,1300,260);BUM(z_,1.6);BUM(z_+.28,1.);udar(z_,1.)
+sc('H');T_=M('H');motor(0,9.8,.10,90);sirena(0,9.,.025);p_=F(T_,T_.POP);z_=F(T_,T_.ZEM);vert(0,z_,([0,1.4,p_,z_],[.15,1.,1.,.4]),.20);OCH(1.6,6.4,.10,.10,6);RIC(1.7,6.4,.13,12,5);[BUM(F(T_,a),.45 if a<3 or a>4.8 else .2) for _,a,_ in T_.BO];wh(F(T_,T_.PUSK),.4,.6,200,2600);BUM(p_,1.2);svist(p_+.1,z_-p_,.10,1300,260);BUM(z_,1.6);BUM(z_+.28,1.);udar(z_,1.)
 # I
 sc('I');T_=M('I');motor(0,3.4,.14,96);sirena(0,3.6,.03);fx(eng,1.6,.4);j_=F(T_,T_.TK);wh(j_,2.6,.35,120,900);fon_(wind,j_,F(T_,T_.TK+T_.TP),.16);[fx(coin,j_+.4+i*.3,.10) for i in range(6)];l_=F(T_,T_.TK+T_.TP);bum(l_,1.3,38,3.6,1.3);udar(l_,.8);fx(skid,l_+.1,.4)
 for a,_ in T_.VT: b_=F(T_,a);svist(b_-1.,1.,.07,1100,300);fx(rev(splash,.8,.3),b_,.85);bum(b_,.6,50,5,.9)
@@ -47,7 +47,7 @@ OCH(T_.OG,17.3,.20,.085,21,.8);OCH(T_.OG+.1,17.2,.14,.12,22,.75,gp);RIC(8.7,17.3
 for i,(x,y,a) in enumerate(T_.BO): BUM(a,1.5 if i<2 else 1.)
 svist(17.6,.9,.13,500,1900);wh(21.52,.3,.5,200,2600);svist(T_.DIV,.8,.10,500,1700);svist(T_.JB,.8,.10,450,1500);udar(T_.JB+2.2,.9);fx(rev(splash,1.2,.4),T_.BAS+.1,1.);bum(T_.BAS+.1,1.,38,3.5,1.3);fon_(nois(3,1500,7000,3),24.2,27.4,.05);fon_(L('nature/campfire_crackle_loop.wav'),22.5,30.,.15);fx(rev(bod,.3,.2),26.73,.6);fx(sq_[:int(.25*SR)],26.75,.5);[fx(bnc,27.9+i*.14,.32) for i in range(4)];fx(eng,28.1,.5);motor(28.2,30.,.15,72)
 # L
-sc('L');T_=M('L');motor(0,12.6,.13,72);sirena(0,9.6,.035);OCH(.9,9.7,.21,.055,31,1.);[fx(coin*.6,q,.05) for q in np.arange(1.,9.6,.23)];[(BUM(a,1.),svist(a+.1,.8,.05,800,280),udar(a+1.5,.4)) for *_,a in T_.KP];[fx(tick,9.8+i*.13,.3) for i in range(5)]
+sc('L');T_=M('L');motor(0,12.6,.13,72);sirena(0,9.6,.035);OCH(.9,9.7,.21,.055,31,1.);[fx(coin*.6,q,.05) for q in np.arange(1.,9.6,.23)];[(BUM(a,.5 if 1.9<a<4.6 else 1.),svist(a+.1,.8,.05,800,280),udar(a+1.5,.25)) for *_,a in T_.KP];[fx(tick,9.8+i*.13,.3) for i in range(5)]
 # S
 sc('S');O2=0.;_q=PROBA[PROBA.index("o=O2;PA="):].replace(",o+17,.05)",",o+19,.05)");ST_=importlib.import_module('shop_t');exec(_q)
 fx(tick,17.2,.3);skrip(17.6,.5,.06,420);BUM(18.62,1.5);wh(18.62,.6,.6,200,2600);fx(rev(sto,1.,.4),19.09,.8)
