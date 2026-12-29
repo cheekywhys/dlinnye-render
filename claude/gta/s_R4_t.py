@@ -20,7 +20,7 @@ def jmp(n):
         u=(t-a)/(b-a);return (mx(P[0],Q[0],u),mx(P[1],Q[1],u),mx(P[2],Q[2],u)+3.6*math.sin(math.pi*u))
     return J
 def au(t): return lok((0,-.35,1.52),PL(t)) if t>TPL-2.2 else None
-make(globals(),KON=41.4,V=[(0,21),(12.4,21),(TS,.0),(41.4,0)],Y0=30.,geroj='avto',karta=('most',0,3,(4,5,6)),VST=False,kach=1.2,AKT=_ak,EKIP=('us','br','in'),
+make(globals(),KON=41.4,V=[(0,21),(12.4,21),(TS,.0),(41.4,0)],Y0=30.,geroj='avto',karta=('most',0,3),VST=False,kach=1.2,AKT=_ak,EKIP=('us','br','in'),
  RC={72:1.0,262:4.6,76:13.0,74:17.1,73:19.4,75:21.2,77:23.0,78:26.4,80:31.0,81:33.0,82:34.7},DEN=(5000000,5000000),LIV=(12700000,13600000),ZV=[(0,5)],OG=((0,24.8),(35.,41.4)),
  VR=[dict(x=-3.6,g=10,b=4.3),dict(v='jeepb',x=3.4,g=12,b=7.4,who='pl'),dict(x=3.6,g=11.,a=3.6,b=10.4),dict(v='heli',x=-3.,g=17,z=7.,a=5.,b=11.6,sm='pad'),dict(v='jeepb',x=-3.8,g=13,a=6.5,b=13.8,who='za'),
   dict(v='tank',x=0,g=17.5,a=16.4,b=99,who='de'),dict(v='tank',x=-5.2,g=19.5,a=16.9,b=99,who='nz'),dict(v='tank',x=5.2,g=19.8,a=17.2,b=99,who='kr'),dict(v='jeepb',x=-2.7,g=26.5,a=18.6,b=99,who='tr'),dict(x=2.8,g=27.,a=18.9,b=99)],
@@ -32,4 +32,3 @@ make(globals(),KON=41.4,V=[(0,21),(12.4,21),(TS,.0),(41.4,0)],Y0=30.,geroj='avto
   (38.05,lambda t:((-6.4,YS-10.5,2.4),(PL(t)[0]*.75,mx(YS,PL(t)[1],.75),PL(t)[2]*.8+1.),23)),(39.7,lambda t:((PL(t)[0]-4.6,PL(t)[1]-7.6,PL(t)[2]+1.9),(PL(t)[0]-.2,PL(t)[1]+1.,PL(t)[2]+1.0),25))],JUMP={n:jmp(n) for n in('us','br','in')},
  EX=[dict(n='au',P=au,r=.44,z=1.,bezsh=lambda t:t<37.8)])
 YS=Yh(20.);YE=-279.5
-Y00=30.-(YE+9.-YS)                                                    # сдвиг старта, чтобы встать у края

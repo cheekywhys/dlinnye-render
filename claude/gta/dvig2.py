@@ -94,7 +94,7 @@ def ekip_vraga(k,f,i,P,zhiv=True):                                    # кто �
             with policaj('de'): f=sh2(k,f,'de',lico(k,'de'),tm(P,(0,-1.95,1.62)),.56,1.5,rot=.03*s_(t*3),S=ST(t,.5),**RIC)
         if og and int(t*24)%2: f=pal(k,f,A_,cl(i),.6,i)
     elif v=='tank':
-        n=q.get('who') or GN[i%4];C_=lok_((.55,.30,2.62),P);f=shar_gang(k,f,n,C_,.44) if n in GN else sh2(k,f,n,ZLO,C_,.44,.4,rot=.05*s_(t*4),S=ST(t,1.),**RIC);A_=lok_((0,-4.5,1.76),P);w=1
+        n=q.get('who') or GN[i%4];C_=lok_((.55,.30,2.62),P);f=shar_gang(k,f,n,C_,.44) if n in GN else sh2(k,f,n,lico(k,'de') if n=='de' else ZLO,C_,.44,.4,rot=.05*s_(t*4),S=ST(t,1.),**RIC);A_=lok_((0,-4.5,1.76),P);w=1
     else: return f
     if og:
         for j in range(w): f=puli_m(k,f,ocher(t,A_,cl(i+j),i*.13+j*.31,4.,1 if w==1 else 2,1.4))
@@ -207,6 +207,6 @@ def risuj(do=None,posle=None,vverh=None):
         f=vragi(k,f,True);f=dopshary(k,f,True)
         if posle: f=posle(k,f)
         d0,d1=T.DEN;l0,l1=T.LIV;u=t/T.KON;z=[q for q in T.ZV if q[0]<=t][-1]
-        f=fin(f,k.f,z[1],d0+(d1-d0)*u+int(t*30)%7,l0+(l1-l0)*u,new=z[0] if z[0]>0 else -9)
+        f=fin(f,k.f,z[1],(T.DENF(t) if hasattr(T,'DENF') else d0+(d1-d0)*u+int(t*30)%7),l0+(l1-l0)*u,new=z[0] if z[0]>0 else -9)
         return vverh(k,f) if vverh else f
     return frame
