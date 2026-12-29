@@ -91,7 +91,14 @@ for i in range(26): t=mx_(1.6,11.6,(i+rn.random())/26);dyr(t,(rn.uniform(-4,4),5
 for i in range(8): dyr(mx_(2,11,i/8),(rn.uniform(-3.9,3.9),11.12,rn.uniform(4.95,5.6)),(0,-1,0),kr_ if 0 else shp,.05,VYV)
 HT=[]                                                                # дырки насквозь в столе: видны с обеих сторон
 for i in range(22): t=mx_(1.6,11.5,(i+rn.random())/22);x=S0['x']+rn.uniform(-1.6,1.6);y=S0['y']+rn.uniform(-.55,.55);dyr(t,(x,y,.972),(0,0,1),shp,.045,TA);dyr(t,(x,y,.745),(0,0,-1),shp,.055,TA);HT.append((t,x,y))
-CV=dict(us=(.55,.25,.35),br=(.05,.50,.15),au=(.05,.10,.45),gb=(.4,.25,.4),**{'in':(.85,.50,.25)});PR={n:prok((.46 if n=='gb' else T.POL[n][2])*.93,CV[n]) for n in CV}
+DYB=[]                                                                # дыры от Бразилии справа и от ракеты слева
+for x_,nr,z_,y_,R in((8.03,(-1,0,0),1.55,2.4,.62),(-8.03,(1,0,0),1.0,2.4,1.5)): DYB.append(disk(R*1.25,wht,.008,(x_,y_,z_),nr,22,.22));DYB.append(disk(R,dk_,.014,(x_,y_,z_),nr,22,.16))
+AREK=[(T.VY+.06,(-7.8,2.4,1.),(7.,0,3.5,3.)),(T.VY+.47,(8.,2.4,1.6),(6.,-1,3.,2.5))]
+OBR=[]
+for t0,P_,V_ in AREK:
+    for i in range(34): w=rn.uniform(.10,.34);o=box(0,0,0,w,w*.7,w*.5,rn.choice((zl,wht,der)),.01);OBR.append((o,t0,P_,V_,[rn.uniform(-1,1) for _ in range(6)]))
+GRM=[o for o in novye(_NS['oruzh'],'granata')[0]];GRE=pust(GRM,(0,0,.84))
+CV=dict(de=(.4,.08,.03),us=(.55,.25,.35),br=(.05,.50,.15),au=(.05,.10,.45),gb=(.4,.25,.4),**{'in':(.85,.50,.25)});PR={n:prok((.46 if n=='gb' else .44 if n=='de' else T.POL[n][2])*.93,CV[n]) for n in CV}
 A1=area((0,0.5,5.3),(0,8,1),430,6,(1,.84,.62));area((0,-3.4,4.2),(0,8,1.5),75,4,(.75,.80,1));area((0,9,5.4),(0,11.4,3),330,5,(1,.75,.5));KF=area((-1,6.6,3.8),(-1.6,.6,.6),0,3,(1,.80,.62));NB=area((0,4,10),(0,6,0),0,8,(.75,.45,1))
 KM=bpy.data.cameras.new('k');KM.sensor_width=36;KM.clip_end=300;CA=link('k',KM);s.camera=CA;CA.rotation_mode='QUATERNION'
 nastr(.35,.25,.08);s.cycles.max_bounces=4;s.cycles.diffuse_bounces=2
@@ -129,10 +136,20 @@ def stav(t,fr):
                 d=t-t0;fz=max(pol+.10*n%.5,P[2]-4.9*d*d);u=min(1,d/1.05);xx=P[0]
                 if L is RO: xx=P[0]+(-1 if P[0]<0 else 1)*max(0,7.4-abs(P[0]))*.0;M=Matrix.Translation((xx,P[1],fz-(3.2 if d>1.02 and 0 else 0)))@Matrix.Rotation(q[0]*.5*u,4,'X')@Matrix.Rotation(q[1]*.6*u,4,'Y')@Matrix.Rotation(q[2]*.9*u,4,'Z')
                 else: M=Matrix.Translation((P[0],P[1],fz))@Matrix.Rotation(q[1]*.32*u,4,'Y')@Matrix.Rotation(q[2]*.25*u,4,'Z')
+            if t>=16.99 and L is not DO:                              # к новой сцене завал растащен к стенам
+                sg=-1 if P[0]<0 else 1;n_=n%7
+                if L is RO: M=Matrix.Translation((sg*(6.3+.25*n_/7),-2.6+1.9*n_,.16+.11*(n//7)))@Matrix.Rotation(q[2]*.5,4,'Z')@Matrix.Rotation(-sg*(.35+.25*abs(q[0])),4,'Y')
+                else: M=Matrix.Translation((0,-3.4,.2)) if n==0 else Matrix.Translation((sg*0+(-1)**n*6.9,2.5+n*.5,.25+.3*(n//2)))@Matrix.Rotation(RX+q[0]*.06,4,'Z')
             mt(o,M,out)
+    for o,t0,P_,V_,q in OBR:
+        d=t-t0;o.hide_render=d<0
+        if d<0: mt(o,Matrix.Translation((0,0,-30)),out);continue
+        e=min(d,1.4);zz=P_[2]+q[0]*.6+(V_[2]+q[1]*2)*d-4.9*d*d;kk=min(d,.9);mt(o,Matrix.Translation((P_[0]+(1 if P_[0]<0 else -1)*(V_[0]*(.3+.7*abs(q[2])))*(1-math.exp(-1.5*e))/1.5,P_[1]+q[3]*V_[3]*(1-math.exp(-1.5*e))/1.5+q[0]*.6,max(.05,zz)))@Matrix.Rotation(q[4]*8*kk,4,'X')@Matrix.Rotation(q[5]*8*kk,4,'Z'),out)
+    mt(GRE,Matrix.Translation((1.06,5.05,1.19+.004*S(t*60)*(t>33.2)))@Matrix.Rotation(.35,4,'Z')@Matrix.Rotation(.02*S(t*55)*(t>33.2),4,'Y') if t>30.5 else Matrix.Translation((0,0,-30)),out);d8=T.DE_(t);PR['de'].location=d8[:3];out.append(PR['de'])
     a=ss_(t,T.OPR,T.OPR+.30);a=a*(math.pi/2)*(1+.06*math.exp(-max(0,t-T.OPR-.3)*8)*S(max(0,t-T.OPR-.3)*25));dr=sum(.035*math.exp(-(t-q)*14) for q,_,_ in HT if q<=t<q+.4)
-    c=Vector(TA['c']);mt(TA,Matrix.Translation(c+Vector((0,.55*a/(math.pi/2)+dr,.0)))@Matrix.Rotation(a+dr*.6,4,'X'),out)
+    c=Vector(TA['c']);mt(TA,Matrix.Translation(c+Vector((0 if t<16.99 else -4.6,.55*a/(math.pi/2)+dr,.0)))@Matrix.Rotation(a+dr*.6,4,'X'),out)
     for n,o in PR.items():
+        if n=='de': continue
         x,y,z,*_=T.prod(t) if n=='gb' else T.geroy(n,t);o.location=(x,y,z);out.append(o)
     C,TT,fl=T.kam(t);v=Vector(C);CA.location=v;q=(Vector(TT)-v).to_track_quat('-Z','Y')
     if fr==0: stav.q=q
@@ -141,11 +158,12 @@ def stav(t,fr):
 S=math.sin;ss_=T.ss
 def sost(t):
     for t0,g in HO: [setattr(o,'hide_render',t<t0) for o in g]
+    for j,o in enumerate(DYB): o.hide_render=t<(T.VY+.47 if j<2 else T.VY+.06)
     m=0 if S(t*21)>0 else 1;kr,si=[k.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'] for k in KPM];kr.default_value,si.default_value=((9,.3) if m==0 else (.5,11))
     for i,q in enumerate(MG): q[0].data.energy,q[1].data.energy=((1500,0) if (m+i)%2==0 else (0,1500))
     fl=1+.8*(S(t*67)>.2)*T.ogon(t);[setattr(l.data,'energy',800*fl) for l in FR]
     for i,(M,(e,l)) in enumerate(zip(lm_,LP)): on=t<LT[i] and t<T.KRY or 0;M.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=10 if on else 0;l.data.energy=260 if on else 0
-    KF.data.energy=230 if T.shot(t)==2 else 0;NB.data.energy=1100*ss_(t,T.KRY+.1,T.KRY+.7);A1.data.energy=430-170*ss_(t,T.KRY,T.KRY+.6)
+    KF.data.energy=230 if T.shot(t)==2 else 0;A1.data.energy=430;NB.data.energy=1100*ss_(t,T.KRY+.1,T.KRY+.7);A1.data.energy=430-170*ss_(t,T.KRY,T.KRY+.6)
 json.dump(TOCH,open(GDR+'shop_dyr.json','w')) if (json:=__import__('json')) else 0
 os.makedirs(AK[2],exist_ok=True)
 import time
