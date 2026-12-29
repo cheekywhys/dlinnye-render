@@ -66,3 +66,18 @@ def most_b(k0,k1):
     me=bpy.data.meshes.new('so');v=[(70*math.cos(a*math.pi/32),0,70*math.sin(a*math.pi/32)) for a in range(64)];me.from_pydata(v,[],[tuple(range(64))]);me.materials.append(E('soln',(1,.40,.09),1.6));o=link('so',me);o.location=(60,ym+850,12);o2=link('so2',me);o2.location=(-60,ym-850,12)
 def nebo_g(k0,k1): ulica('centr',k0,k1)
 MESTA=dict(boloto=boloto,koridor=koridor,most=most_b,nebo=nebo_g)
+def _vyrez(q,nxt):                                                    # кусок mesta.py без камеры и съёмки
+    m=open(GDR+'mesta.py').read();a=m.index("if Q=='%s':"%q);b=m.index("if Q=='%s':"%nxt) if nxt else len(m);src=m[m.index('\n',a)+1:b];src=re_.sub(r'^    ','',src,flags=re_.M);src=re_.sub(r"cam\(\(.*?\),\(.*?\),\d+\);shot\([^\n]*\)","pass",src);return src
+def klub(k0,k1):
+    global sky
+    sky=nebo2([(0,(.02,.01,.04)),(1,(.03,.02,.06))]);src=_vyrez('klub','kassa');i=src.index("bpy.ops.mesh.primitive_uv_sphere_add");j=src.index('\n',i);sh=src[i:j];src=src[:i]+'pass'+src[j:];g=globals();exec(src,g)
+    def _sh(): exec(sh,g)
+    koll('shar',_sh);akt('shar','shar')
+    # левая стена: целая вставка и дыра
+    for o in list(s.collection.objects):
+        if o.type=='MESH' and abs(o.location.x+8.6)<.02 and o.dimensions.y>20: bpy.data.objects.remove(o);break
+    w_=noise(mat('kw2',r=.6),sc=1.,c0=(.05,.02,.10),c1=(.12,.04,.20));box(-8.6,-1.0,4,.3,16-6+4,9,w_,0) if 0 else None
+    box(-8.6,-2.6,4,.3,12.8,9,w_,0);box(-8.6,13.6,4,.3,14.8,9,w_,0);box(-8.6,5.,6.4,.3,2.6,4.4,w_,0);koll('tsel',lambda:box(-8.6,5.,2.,.3,2.6,4.6,w_,0));akt('tsel','tsel');koll('dyra',lambda:(area((-11,5,3),(-6,5,1),900,3,(1,.45,.2)),box(-12,5,2,.2,6,6,E('zar',(1,.5,.25),1.2),0)));akt('dyra','dyra')
+    # судейский стол на сцене
+    box(0,12.2,1.35,3.2,.8,.9,dark,.05);box(0,11.78,1.35,3.0,.05,.7,mat('sto',(.10,.02,.16),.4),.02);txt('JUDGE',(0,11.74,1.36),(RX,0,0),.52,NEON['cy'],.02)
+MESTA['klub']=klub
