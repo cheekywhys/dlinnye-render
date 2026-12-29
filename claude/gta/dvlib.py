@@ -112,7 +112,7 @@ def avto(uron=0,fara_l=1):                                            # крас
     for o in Hn:
         if o.type=='MESH' and o.data.materials and o.data.materials[0].name.startswith('fara'): o.data.materials[0]=fh
         if o.parent is None: o.parent=HE
-    KO_=[o for o in Hn if o.type=='EMPTY'];h.e=HE;h.kol=KO_
+    KO_=[o for o in Hn if o.type=='EMPTY' and 'r' in o];h.e=HE;h.kol=KO_
     if uron:
         bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();dk_=mat('dyr',(.004,.003,.004),.9);kr_=mat('kraj',(.75,.72,.74),.28,1.);r_=random.Random(5)
         def dyrka(P,D):
@@ -130,11 +130,16 @@ def avto(uron=0,fara_l=1):                                            # крас
         for sg in(-1,1): och(26,(sg*7,3.5,1.6),(sg,-2.0,.35),(sg,2.2,.85));och(16,(sg*2.6,6,3.2),(-.95,-2.2,.7),(.95,-.9,.8))
         och(16,(1,9,2),(-.9,1.4,.8),(.9,2.2,1.2));och(12,(-1,-8,1.2),(-.9,-2.4,.3),(.9,-2.0,.62));[bpy.data.objects.remove(o) for o in set(snyat_+LS)]
     h.f=[prozh(1500,(1,.93,.80),58) for _ in range(fara_l+1 if not uron else fara_l)];return h
+def dzhip():                                                          # джип без лобового и зеркал: видно, кто внутри
+    was=set(s.collection.objects);_NS['jeep']();nw=[o for o in s.collection.objects if o not in was]
+    for o in nw:
+        q=o.type=='MESH' and o.data.materials and o.data.materials[0]
+        if q and q.name.startswith('st2') or o.parent is None and abs(abs(o.location.x)-1.02)<.02 and abs(o.location.z-1.5)<.05 and -.65<o.location.y<-.5: bpy.data.objects.remove(o)
 def jip():
-    h=Hero();Hn,_=novye(_NS['jeep']);h.e=link('hero',None);h.e.rotation_mode='QUATERNION'
+    h=Hero();Hn,_=novye(dzhip);h.e=link('hero',None);h.e.rotation_mode='QUATERNION'
     for o in Hn:
         if o.parent is None: o.parent=h.e
-    h.kol=[o for o in Hn if o.type=='EMPTY'];h.f=[prozh(1500,(1,.93,.80),58) for _ in(0,1)];return h
+    h.kol=[o for o in Hn if o.type=='EMPTY' and 'r' in o];h.f=[prozh(1500,(1,.93,.80),58) for _ in(0,1)];return h
 KEYL=[area((0,0,0),(0,0,1),e,sz,c) for e,sz,c in((85,3.2,(1,.90,.82)),(230,2.4,(1,.22,.55)),(230,2.4,(.25,.65,1)),(190,2.8,(1,.65,.4)))]
 CV=dict(us=(.55,.25,.35),br=(.05,.50,.15),au=(.05,.10,.45),gb=(.4,.25,.4),de=(.4,.08,.03),mx=(.05,.35,.12),pl=(.7,.3,.35),tr=(.6,.05,.06),za=(.1,.35,.2),**{'in':(.85,.50,.25)});PRX={}
 def tenshar(n,r):                                                     # тень под нарисованным шаром n

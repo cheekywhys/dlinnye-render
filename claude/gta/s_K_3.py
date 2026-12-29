@@ -10,7 +10,7 @@ DIV_=[o for o in mir_ if o.type=='MESH' and o.data.materials and o.data.material
 c=bpy.data.collections.new('div');KOL['div']=c
 for o in DIV_: s.collection.objects.unlink(o);o.location.x+=7.6;o.location.y-=11.6;c.objects.link(o)
 akt('div','div');bpy.context.view_layer.update()
-koll('bochka',_NS['bochka']);[akt('b%d'%i,'bochka') for i in range(len(T.BO))];koll('jeep',_NS['jeep']);akt('j1','jeep');akt('j2','jeep')
+koll('bochka',_NS['bochka']);[akt('b%d'%i,'bochka') for i in range(len(T.BO))];koll('jeep',_NS['jeep']);akt('j1','jeep');koll('jeepb',dzhip);akt('j2','jeepb')
 HC=avto(1);dn_=mat('dno',(.05,.18,.22),.5);box(9.2,4.6,.085,7.4,6.4,.03,dn_,0) if 0 else None
 sg_=mat('sazh',(.008,.006,.007),.95);SZ=[]                             # чёрные пятна гари
 r=random.Random(3)
