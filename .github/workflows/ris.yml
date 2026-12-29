@@ -36,7 +36,7 @@ jobs:
       - name: draw
         env: {S: "${{ inputs.script }}"}
         run: |
-          case "$S" in s_[A-Z]_2.py|shop2.py|pog2.py) ;; *) exit 1;; esac
+          case "$S" in s_[A-Z]_2.py|s_[A-Z][0-9]_2.py|shop2.py|pog2.py) ;; *) exit 1;; esac
           D="$GITHUB_WORKSPACE/tri"; mkdir -p out; cd claude/gta; N=$(nproc); ls $D/*.npz | xargs -n1 basename | sed 's/.npz//' | sort -n > /tmp/l
           for i in $(seq 0 $((N-1))); do awk -v n=$N -v i=$i 'NR%n==i' /tmp/l > /tmp/l$i; (OMP_NUM_THREADS=1 /usr/bin/python3.12 -W ignore "$S" "$D" spisok /tmp/l$i "$GITHUB_WORKSPACE/out" || touch /tmp/bad) & sleep 1; done; wait; [ ! -f /tmp/bad ]; [ $(ls "$GITHUB_WORKSPACE/out" | wc -l) = $(wc -l < /tmp/l) ]
       - uses: actions/upload-artifact@v4
