@@ -6,7 +6,7 @@ if r_ in('centr','nab','prom'): ulica(r_,k0_,k1_)
 else: MESTA[r_](k0_,k1_)
 CC=((.05,.35,.75),(.85,.65,.10),(.62,.12,.55),(.10,.55,.40),(.9,.88,.85),(.95,.35,.05))
 def _heli_gang(): _NS['heli']()
-VIDY=dict(police=_NS['police'],jeepb=dzhip,bus=_NS['bus'],tank=_NS['tank'],bochka=_NS['bochka'],larek=_NS['larek'],heli=_NS['heli'],kater=_NS['kater'],katerp=_NS['katerp'],katbandy=_NS['katbandy'],katalka=_NS['katalka'],skor=_NS['skoraya'],limo=_NS['limuz'],super=_NS['super_'],samolet=_NS['samolet'],ponch=_NS['ponch'],mostik=_NS['mostik'],kresla=_NS['kresla'],dveri=_NS['dveri'],bugor=_NS['bugor'],shchit=_NS['shchit'],aerostat=_NS['aerostat'],gospital=_NS['gospital'],**{'t%d'%i:(lambda c=c:parked(0,0,c,1)) for i,c in enumerate(CC)})
+VIDY=dict(police=_NS['police'],jeepb=dzhip,bus=_NS['bus'],tank=_NS['tank'],bochka=_NS['bochka'],larek=_NS['larek'],heli=_NS['heli'],kater=_NS['kater'],katerp=_NS['katerp'],katbandy=_NS['katbandy'],katalka=_NS['katalka'],skor=_NS['skoraya'],limo=_NS['limuz'],super=_NS['super_'],samolet=_NS['samolet'],ponch=_NS['ponch'],vorota=_NS['vorota'],vyshka=_NS['vyshka'],fasad=_NS['fasad'],mostik=_NS['mostik'],kresla=_NS['kresla'],dveri=_NS['dveri'],bugor=_NS['bugor'],shchit=_NS['shchit'],aerostat=_NS['aerostat'],gospital=_NS['gospital'],**{'t%d'%i:(lambda c=c:parked(0,0,c,1)) for i,c in enumerate(CC)})
 VIDY.update(globals().get('VIDY_',{}))
 def nado(v):
     if v not in KOL: koll(v,VIDY[v])
@@ -39,4 +39,13 @@ for i in range(T.tr_n): nado('t%d'%i);akt('v%d'%i,'t%d'%i)
 _rm=[dark,steel,mat('ob1',(.75,.10,.06),.5),mat('ob2',(.85,.65,.10),.5)]
 for t0,P,R in T.VZ[:14]: oblomki(t0,(P[0],P[1],.8),16,(0,-T.VH(t0)*.3,7.,5.),_rm,(.12,.45),(.6,.6,.5),.35,.04,sd=int(t0*7)%50)
 for b,i in T.BV[:14]: P=T.cen(i);oblomki(b,(P[0],P[1],.8),12,(0,-T.VH(b)*.5,7.,5.),_rm[:2]+[mat('ob3',(.02,.02,.04),.4)],(.12,.40),(.6,.8,.4),.35,.04,sd=int(b*7)%50)
+if T.geroj=='tank':                                                   # башня крутится отдельно
+    BA=link('bashnya',None);BA.location=(0,.2,0);BA.parent=HC.e;bpy.context.view_layer.update()
+    for o in list(s.collection.objects):
+        if o.parent is not HC.e or o is BA or o.type not in('MESH','EMPTY','FONT'): continue
+        zz=[(o.matrix_local@v.co) for v in o.data.vertices] if o.type=='MESH' and len(o.data.vertices) else [o.matrix_local.translation]
+        if min(v.z for v in zz)>1.36: o.parent=BA;o.matrix_parent_inverse=Matrix.Translation((0,-.2,0))
+    o=box(-.08,1.05,2.34,.9,.62,.52,mat('yash',(.22,.16,.07),.6),.03);o.parent=BA;o=box(-.08,.72,2.36,.5,.03,.2,mat('yash2',(.85,.70,.15),.5),.01);o.parent=BA
+    _bash=getattr(T,'BASH',lambda t:0.)
+    def DOP(t,fr,out): BA.rotation_euler=(0,0,_bash(t));out.append(BA)
 EKSP=(.62,.7)

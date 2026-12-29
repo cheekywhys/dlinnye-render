@@ -6,7 +6,7 @@ GAB=dict(jip=dict(us=(.40,-.24,1.64,.40),br=(-.02,1.45,2.62,.40),au=(-1.12,.35,1
  skor=dict(us=(.52,-1.35,1.62,.42),au=(-.15,1.6,2.78,.40),br=(.62,.2,2.80,.38),**{'in':(-.52,-1.32,1.55,.33)}),
  limo=dict(us=(.50,-1.35,1.30,.40),au=(-.48,1.75,1.42,.38),br=(.10,.55,1.36,.38),**{'in':(-.50,-1.30,1.22,.32)}),
  kater=dict(us=(.48,-.35,1.35,.42),br=(-.50,-.32,1.33,.40),au=(-.35,1.35,1.72,.42),**{'in':(.12,.62,1.42,.33)}),
- tank=dict(us=(.55,.30,2.62,.44),au=(-.75,1.45,2.42,.42),br=(-.72,-.30,2.50,.40),**{'in':(.75,1.40,2.34,.34)}),
+ tank=dict(us=(.62,.30,2.62,.44),br=(-.76,-.20,2.52,.40),au=(-.08,1.25,3.02,.42),**{'in':(-.06,-.78,2.38,.33)}),
  kat=dict(us=(0.,.55,1.26,.42),br=(1.35,.65,1.22,.38),au=(-1.40,1.05,1.26,.40),**{'in':(-.05,1.75,1.18,.32)}),
  plane=dict(us=(-.42,.55,1.30,.38),br=(.42,.60,1.26,.36),au=(0,-.55,1.42,.42),**{'in':(0.,1.55,1.24,.31)}))
 RAZ=dict(jip=1.,avto=.92,skor=1.12,limo=1.05,kater=1.05,tank=1.35,kat=1.05,plane=1.1)
@@ -38,7 +38,9 @@ def make(g,KON,V=17.,X=None,kach=1.5,karta=('centr',-1,6),geroj='jip',VR=(),VZ=(
     M=dict(GAB.get(geroj,GAB['avto']),**(MJ or {}));DK=DUK or {}
     def duck(n,t): return max([ss(t,a,a+.15)*(1-ss(t,b,b+.2)) for a,b in DK.get(n,())]+[0])
     def mesto(n,t):
-        x,y,z,r=M[n];q=.05*abs(S_(t*9+x*3));P=lok((x,y,z+q-.36*duck(n,t)),hero(t))
+        x,y,z,r=M[n];q=.05*abs(S_(t*9+x*3))
+        if 'BASH' in dop: a_=dop['BASH'](t);x,y=x*math.cos(a_)-(y-.2)*math.sin(a_),.2+x*math.sin(a_)+(y-.2)*math.cos(a_)
+        P=lok((x,y,z+q-.36*duck(n,t)),hero(t))
         if JUMP and n in JUMP: P=JUMP[n](t,P)
         return P,r
     VR=[dict(dict(v='police',sm='kuv',x=0,g=10,a=-1,b=99,V=None,wz=1.),**q) for q in VR];sl,ns=slots(VR,lambda q:q['a'],lambda q:min(KON+1,q['b']+2.4),0)
