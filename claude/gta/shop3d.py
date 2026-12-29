@@ -5,7 +5,7 @@ import shop_t as T
 A_,B__=int(AR_[4]),int(AR_[5]);STEP=int(AR_[6]) if len(AR_)>6 else 1
 mx_=lambda a,b,u:a+(b-a)*u;rn=random.Random(8);RX=math.pi/2
 _m=open(GDR+'mesta.py').read();exec(_m[_m.index('def plit('):_m.index("if Q=='moyka':")])
-fl_=plitka('rf',(.40,.16,.10),(.70,.58,.46),1.0,'xy',.10);der=noise(mat('dr',r=.4,coat=.4),scale=(1,1,6),sc=2.5,c0=(.14,.05,.02),c1=(.36,.16,.07),bump=.1);zl=noise(mat('zl',r=.6),sc=1,c0=(.05,.16,.15),c1=(.09,.25,.22));gd=mat('gd',(1,.62,.16),.18,1.);sv_=noise(mat('sv',r=.7),sc=9,c0=(.45,.26,.10),c1=(.72,.48,.22),bump=.4);kirp_=mat('kp',(.42,.16,.12),.9)
+fl_=plitka('rf',(.40,.16,.10),(.70,.58,.46),1.0,'xy',.10);der=noise(mat('dr',r=.4,coat=.4),scale=(1,1,6),sc=2.5,c0=(.14,.05,.02),c1=(.36,.16,.07),bump=.1);zl=noise(mat('zl',r=.6),sc=1,c0=(.05,.16,.15),c1=(.09,.25,.22));gd=mat('gd',(1,.62,.16),.18,1.);sv_=noise(mat('sv',r=.7),sc=9,c0=(.20,.09,.03),c1=(.46,.24,.09),bump=.4);kirp_=mat('kp',(.42,.16,.12),.9)
 box(0,3.7,-.05,18,16,.1,fl_,0);WALL=box(0,11.6,3,18,.3,6.2,zl,0);[box(sg*8.2,3.7,3,.3,16,6.2,zl,0) for sg in(-1,1)];box(0,11.4,.6,18,.12,1.2,der,.02)
 MOV=[]                                                                # (миг, предмет, как движется)
 def pust(L,c):                                                        # объединить под одну ось
@@ -70,7 +70,7 @@ BL=[]
 for k in range(6): y=k*2.6-2;o=box(0,y,5.8,17,.35,.35,der,.04);BL.append((o,(0,y,5.8),rn.uniform(.05,.3),[rn.uniform(-1,1) for _ in range(4)],.18))
 DO=[]                                                                 # мелкие обломки
 for i in range(90): w=rn.uniform(.2,1.1);x,y=rn.uniform(-7.6,7.6),rn.uniform(-3.4,10.8);o=box(x,y,6,w,rn.uniform(.08,.25),.06,rn.choice((der,der,sv_,zl)),.01);DO.append((o,(x,y,6.0),rn.uniform(0,.6),[rn.uniform(-1,1) for _ in range(4)],.05))
-pbar=box(2.35,1.7,5.0,.05,.05,1.6,steel,.01);PBAR=pust([pbar],(2.35,1.7,5.7))   # цепь, за которую дёрнет Австралия
+pbar=tube([(2.35,1.7,1.05),(2.35,1.7,5.75)],.022,gd);PBAR=pust([pbar],(2.35,1.7,5.7))   # цепь, за которую дёрнет Австралия
 # стол
 S0=T.STOL
 def stol_():
@@ -92,7 +92,7 @@ for i in range(8): dyr(mx_(2,11,i/8),(rn.uniform(-3.9,3.9),11.12,rn.uniform(4.95
 HT=[]                                                                # дырки насквозь в столе: видны с обеих сторон
 for i in range(22): t=mx_(1.6,11.5,(i+rn.random())/22);x=S0['x']+rn.uniform(-1.6,1.6);y=S0['y']+rn.uniform(-.55,.55);dyr(t,(x,y,.972),(0,0,1),shp,.045,TA);dyr(t,(x,y,.745),(0,0,-1),shp,.055,TA);HT.append((t,x,y))
 CV=dict(us=(.55,.25,.35),br=(.05,.50,.15),au=(.05,.10,.45),gb=(.4,.25,.4),**{'in':(.85,.50,.25)});PR={n:prok((.46 if n=='gb' else T.POL[n][2])*.93,CV[n]) for n in CV}
-A1=area((0,0.5,5.3),(0,8,1),430,6,(1,.84,.62));area((0,-3.4,4.2),(0,8,1.5),190,4,(.75,.80,1));area((0,9,5.4),(0,11.4,3),330,5,(1,.75,.5));KF=area((-1,6.6,3.8),(-1.6,.6,.6),0,3,(1,.80,.62));NB=area((0,4,10),(0,6,0),0,8,(.75,.45,1))
+A1=area((0,0.5,5.3),(0,8,1),430,6,(1,.84,.62));area((0,-3.4,4.2),(0,8,1.5),75,4,(.75,.80,1));area((0,9,5.4),(0,11.4,3),330,5,(1,.75,.5));KF=area((-1,6.6,3.8),(-1.6,.6,.6),0,3,(1,.80,.62));NB=area((0,4,10),(0,6,0),0,8,(.75,.45,1))
 KM=bpy.data.cameras.new('k');KM.sensor_width=36;KM.clip_end=300;CA=link('k',KM);s.camera=CA;CA.rotation_mode='QUATERNION'
 nastr(.35,.25,.08);s.cycles.max_bounces=4;s.cycles.diffuse_bounces=2
 def pad(t,t0,P,q,pol=.1,vx=1.2,vy=-1.4,vz=.8,w=7,g=9.8,otsk=.28):       # упасть: толчок, полёт, подскок, лежит
