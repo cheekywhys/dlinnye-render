@@ -35,7 +35,7 @@ def make(g,KON,V=17.,X=None,kach=1.5,karta=('centr',-1,6),geroj='jip',VR=(),VZ=(
             if 0<=t-a-D<.8: e=t-a-D;z-=.10*math.exp(-e*7)*S_(e*18);p+=.05*math.exp(-e*5)*S_(e*16)
         for a,k_ in TR:
             if 0<=t-a<1: e=t-a;z+=.10*k_*abs(S_(e*13))*math.exp(-e*4);p+=.05*k_*math.exp(-e*4)*S_(e*17);r+=.04*k_*math.exp(-e*4)*S_(e*14)
-        return hx(t),Yh(t),z+(VYS(t) if VYS else 0),max(-.5,min(.5,vx/v*1.3)),p,r
+        return hx(t),Yh(t),z+(VYS(t) if VYS else 0),max(-.5,min(.5,vx/v*1.3)),p+(dop['TANG'](t) if 'TANG' in dop else 0),r+(dop['KREN'](t) if 'KREN' in dop else 0)
     M=dict(GAB.get(geroj,GAB['avto']),**(MJ or {}));DK=DUK or {}
     def duck(n,t): return max([ss(t,a,a+.15)*(1-ss(t,b,b+.2)) for a,b in DK.get(n,())]+[0])
     def mesto(n,t):
