@@ -55,6 +55,7 @@ def make(g,KON,V=17.,X=None,kach=1.5,karta=('centr',-1,6),geroj='jip',VR=(),VZ=(
             if q['sm']=='uhod' and t>b: G_+=(t-b)**2*14
             xx=x+.35*S_(t*1.5+i)
             if 'X' in q: xx+=KEY(t,q['X'])[0]
+            if X and not q.get('rel') and max(abs(a_[1]) for a_ in X)>8: xx+=KEY(max(0,t-gg/18.),X)[0]
             return (xx,Yh(t)+G_,(VYS(t) if VYS and q.get('rel') else 0)+zz+.012*S_(t*29+i)+(.25*S_(t*1.7+i) if zz else 0),q.get('yaw',0.)+(.12*S_(t*.9+i) if zz else 0),.01*S_(t*21)-(.12 if zz else 0),.012*S_(t*19+i)+(.06*S_(t*1.3) if zz else 0))
         if t<b or q['sm']=='uhod': return f(t)
         if q['sm']=='sedn': return None

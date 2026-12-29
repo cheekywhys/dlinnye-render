@@ -149,3 +149,30 @@ def osobnyak(k0,k1):                                                  # вилл
     for i in range(9): dom(-60+i*15,40+(i%3)*9,13,13,16+(i*7)%5*7,i)
     for i in range(9): dom(-60+i*15,-50-(i%3)*9,13,13,16+(i*7)%5*7,i+3)
 MESTA['osobnyak']=osobnyak
+def _mojka():
+    L=18.;fl=noise(mat('mf',(.1,.15,.2),.05,coat=.8),sc=1.4,c0=(.03,.07,.11),c1=(.08,.16,.22),bump=.12,bd=.01);wt=plitka('wt',(.10,.42,.55),(.14,.52,.62),3.,'yz');box(0,L/2,-.05,14,L,.1,fl,0)
+    for sg in(-1,1):
+        box(sg*4.6,L/2,2.6,.3,L,5.4,wt,0)
+        for z,c in((.9,'pink'),(3.9,'cy'),(4.6,'ye')): box(sg*4.40,L/2,z,.05,L,.09,NEON[c],0)
+        for k in range(3):
+            y=2+k*6.;box(sg*4.2,y,2.5,.35,.35,5,steel,.05);tube([(sg*4.0,y,.4),(sg*3.7,y,1.5),(sg*3.7,y,3.5),(sg*3.9,y,4.8)],.07,chrome);[lathe(sg*3.66,y,.9+j*.55,[(.07,0),(.03,.16)],mat('noz',(1,.7,.1),.3),12,rot=(0,-sg*RX,0)) for j in range(5)]
+        box(sg*4.35,11,2.2,.06,3.2,1.5,dark,.04);txt('FOAM' if sg<0 else 'SHINE',(sg*4.28,11,2.2),(RX,0,-sg*RX),1.15,NEON['pink' if sg<0 else 'ye'],.02)
+    box(0,L/2,5.35,9.4,L,.3,dark,0)
+    for k in range(3): y=2+k*6.;box(0,y,4.95,8.6,.45,.35,steel,.06);[box(x,y+.05,4.72,.9,.22,.06,E('lm',(.75,.92,1),4),.02) for x in(-2.6,0,2.6)]
+    for sg in(-1,1): tube([(sg*2.4,0,.06),(sg*2.4,L,.06)],.06,mat('rel',(1,.75,.05),.4))
+    area((0,4,4.6),(0,6,0),120,3,(.7,.92,1));area((0,13,4.6),(0,11,0),110,3,(1,.55,.85))
+def _sch(c,n):                                                        # щётка: стержень и щетина
+    def f():
+        r=random.Random(n);M=noise(mat('scm%s'%n,c,.8),sc=6.,c0=tuple(q*.55 for q in c),c1=c,bump=.6);tube([(0,0,0),(0,0,4.8)],.12,steel)
+        for i in range(34):
+            z=.35+i*.128
+            for j in range(12): a=j*.5236+i*.27;l=r.uniform(.72,.98);x,y=l*math.cos(a+.22),l*math.sin(a+.22);tube([(.1*math.cos(a),.1*math.sin(a),z),(.5*math.cos(a+.05),.5*math.sin(a+.05),z-.02),(x,y,z-.12)],.055,M)
+    return f
+def mojka(k0,k1):
+    global sky
+    sky=nebo2([(0,(.10,.20,.30)),(1,(.2,.4,.55))]);koll('mo',_mojka);koll('scr',_sch((1.,.10,.40),1));koll('scs',_sch((.05,.45,.95),2))
+    for k in range(k0-1,k1+2): ekz('mo').location=(0,-18.*k,0)
+    for j,(sg,y) in enumerate(T.SCH): akt('sc%d'%j,'scr' if j%4 in(0,3) else 'scs')
+    yv=T.YVX;box(0,yv+.2,2.6,9.4,.3,5.4,E('vyh2',(1,.45,.60),.9),0) if 0 else None
+    koll('arka',lambda:[box(sg*3.3,0,2.3,.5,.9,4.6,mat('arp',(.95,.15,.45),.3),.08) for sg in(-1,1)]+[box(0,0,4.45,7.1,.9,.55,mat('arp',(.95,.15,.45),.3),.08),txt('PREMIUM',(0,.5,4.45),(RX,0,math.pi),.55,E('prt',(1,.9,.95),3.),.02),txt('PREMIUM',(0,-.5,4.45),(RX,0,0),.55,E('prt',(1,.9,.95),3.),.02)]);akt('ark','arka')
+MESTA['mojka']=mojka
