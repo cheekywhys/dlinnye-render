@@ -290,10 +290,11 @@ def kam(f,i,t):
     a=max(k for k in K if k[0]<=t);n=[k for k in K if k[0]>t]
     if not n: return f if a[1]<=1 else nz_(f,*a[1:])
     n=n[0];u=ss(t,a[0],n[0]);return nz_(f,*[mx(a[j],n[j],u) for j in(1,2,3)])
-ZV=[(0,2),(6.0,3),(20.95,4),(32.2,5)]
+ZV=[(0,2),(6.0,3),(16.2,4)]
+K_=lambda t,q:float(np.interp(t,*zip(*q)))                                   # счётчики по общему времени монтажа: куски b1 перемежаются с gm2
 def hud_(f,t):
     if t>60.2: return f
-    a,n=[q for q in ZV if q[0]<=t][-1];return tablo(f,t,n,a if a else -9,500000+int(t*9130),121000+t*41000,0,1.)
+    a,n=[q for q in ZV if q[0]<=t][-1];return tablo(f,t,n,a if a else -9,int(K_(t,[(0,500000),(18.4,567000),(18.401,641000),(26,669000),(26.001,724000),(36,760000),(62,850000)])),K_(t,[(0,121000),(18.4,520000),(18.401,960000),(26,1120000),(26.001,1450000),(36,1660000),(62,1900000)]),0,1.)
 SC=[s1,s2,s3,s4,s5,s6]
 def frame(t):
     i=max(k for k in range(6) if t>=C[k]);f=kam(SC[i](t),i,t);f=hud_(bloom(np.clip(f,0,400),.38,185),t);return np.clip(f,0,255).astype(np.uint8)
