@@ -82,7 +82,7 @@ def duck(t,n):                                                        # кто �
     return k
 PRI=dict(us=[(3.55,4.25,.8),(6.45,6.9,.7),(8.3,8.8,.6),(9.0,9.7,.8),(14.50,15.62,1.)],br=[(1.9,2.45,.6),(3.45,4.6,1.),(4.8,5.5,.8),(5.9,7.6,1.),(7.9,9.9,1.),(10.6,11.2,.8),(14.45,15.62,1.)],**{'in':[(3.4,4.4,1.),(4.9,5.6,.9),(6.0,6.6,.8),(7.4,9.8,1.),(14.5,15.6,1.)]},au=[(14.58,15.62,1.)])
 def lok(P,car):                                                       # точка машины → мир (поворот z, потом тангаж x, крен y — малые)
-    x,y,z=P;X,Y,Z,a,p,r=car
+    x,y,z=P;X,Y,Z,a,p,r=(tuple(car)+(0.,)*6)[:6]
     x,z=x*math.cos(r)+z*math.sin(r),-x*math.sin(r)+z*math.cos(r);y,z=y*math.cos(p)-z*math.sin(p),y*math.sin(p)+z*math.cos(p)
     return X+x*math.cos(a)-y*math.sin(a),Y+x*math.sin(a)+y*math.cos(a),Z+z
 def mesto(n,t):

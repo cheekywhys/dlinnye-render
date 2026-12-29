@@ -1,0 +1,5 @@
+ulica('nab',-1,6)
+HC=avto(0);koll('sejf',_NS['sejf']);akt('sejf','sejf');kop('kd');kop('z0');kop('z1');koll('larek',_NS['larek']);akt('lar','larek')
+for i,c in enumerate(((.05,.35,.75),(.85,.65,.10),(.62,.12,.55),(.10,.55,.40),(.9,.88,.85),(.95,.35,.05))): koll('t%d'%i,parked,0,0,c,1)
+for i in range(3): akt('v%d'%i,'t%d'%(i*2))
+for i in range(4): akt('p%d'%i,'t%d'%(i+1))
