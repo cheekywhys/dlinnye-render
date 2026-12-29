@@ -68,8 +68,13 @@ bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
 dk_=mat('dyr',(.004,.003,.004),.9);kr_=mat('kraj',(.75,.72,.74),.28,1.);st_=mat('tresh',(.95,.97,1),.3,em=(.8,.9,1),es=.35)
 HOLES=[]
 def dyrka(t,P,D):
-    ok,loc,n,_,ob,_=s.ray_cast(dg,Vector(P),Vector(D).normalized())
-    if not ok or ob not in Hn or ob.parent in KOL_ or min(abs(loc.y-q) for q in(-1.45,1.45))<.50 and loc.z<.84 and abs(loc.x)>.7: return
+    D=Vector(D).normalized();P=Vector(P)
+    for _i in range(8):
+        ok,loc,n,_,ob,_=s.ray_cast(dg,P,D)
+        if not ok or not (ob.hide_render or ob in LS): break
+        P=loc+D*.004
+    if ok and ob.hide_render: return
+    if not ok or ob not in Hn or ob in fly or ob in LS or ob.parent in KOL_ or min(abs(loc.y-q) for q in(-1.45,1.45))<.50 and loc.z<.84 and abs(loc.x)>.7: return
     q=n.to_track_quat('Z','Y');r=rn.uniform(.026,.040);g=[]
     for rr_,M,h in((r*1.75,kr_,.004),(r,dk_,.007)):
         m=12;v=[(0,0,h)]+[(rr_*(1+.22*rn.uniform(-1,1))*math.cos(a*6.2832/m),rr_*(1+.22*rn.uniform(-1,1))*math.sin(a*6.2832/m),h) for a in range(m)];me=bpy.data.meshes.new('h');me.from_pydata(v,[],[(0,i+1,(i+1)%m+1) for i in range(m)]);me.materials.append(M);o=link('h',me);o.matrix_world=Matrix.Translation(loc)@q.to_matrix().to_4x4();o.parent=ob.parent if ob.parent in FE else HE;g.append(o)
@@ -147,12 +152,12 @@ def stav(t,fr):
         M=P if isinstance(P,Matrix) else Matrix.Translation(P[:3])@Matrix.Rotation(P[3],4,'Z')
         PL[i].location=M@Vector((0,-4.2,4.6));PL[i].rotation_euler=((M@Vector((0,0,.8)))-PL[i].location).to_track_quat('-Z','Y').to_euler();out.append(PL[i])
         for k,sg in enumerate((-1,1)):
-            l=FARY[i][k];l.matrix_world=M@Matrix.Translation((sg*.70,-2.62,.62))@Matrix.Rotation(math.radians(-86+180-8),4,'X')@Matrix.Rotation(0,4,'Z');l.rotation_mode='XYZ';out.append(l)
+            l=FARY[i][k];l.matrix_world=M@Matrix.Translation((sg*.70,-2.62,.62))@Matrix.Rotation(math.radians(-86),4,'X')@Matrix.Rotation(0,4,'Z');l.rotation_mode='XYZ';out.append(l)
             q=MIG_[i][k];q.matrix_world=M@Matrix.Translation(((-1 if k==0 else 1)*.35,.2,1.95));out.append(q);b=KO[i][k];b.matrix_world=M@Matrix.Translation((sg*.95,-.35,1.26));out.append(b)
     for i,e in enumerate(PP): poza(e,T.poper(i,t));out.append(e)
     for i,e in enumerate(VS): poza(e,T.vstr(i,t));out.append(e)
     b=T.avtobus(t);bm=Matrix.Translation(b[:3])@Matrix.Rotation(b[4],4,'X')@Matrix.Rotation(b[3],4,'Y')@Matrix.Rotation(math.pi/2,4,'Z');[(poza(e,bm),out.append(e)) for e in(BU,BD)]
-    d=t-T.UDAR
+    BU.hide_render=t>=T.UDAR;BD.hide_render=t<T.UDAR;d=t-T.UDAR
     for o,q in OB:
         if d<0 or d>2.6: o.hide_render=True;o.location=(0,0,-20)
         else:
@@ -161,7 +166,7 @@ def stav(t,fr):
     for n,o in PR.items(): (P,r)=T.mesto(n,t);o.location=P;out.append(o)
     for l,(p,to) in zip(KEYL,(((-1.5,-4.6,4.2),(0,0,1)),((-4.5,.5,2.6),(0,0,.9)),((4.5,.5,2.6),(0,0,.9)),((0,5.2,3.6),(0,0,1.2)))):
         a=Vector((h[0]+p[0],h[1]+p[1],p[2]));l.location=a;l.rotation_euler=(Vector((h[0]+to[0],h[1]+to[1],to[2]))-a).to_track_quat('-Z','Y').to_euler();out.append(l)
-    for l,sg in zip(HF,(-1,1)): l.matrix_world=HM@Matrix.Translation((sg*.68,-2.55,.60))@Matrix.Rotation(math.radians(86),4,'X')@Matrix.Rotation(0,4,'Z');out.append(l)
+    for l,sg in zip(HF,(-1,1)): l.matrix_world=HM@Matrix.Translation((sg*.68,-2.55,.60))@Matrix.Rotation(math.radians(-84),4,'X');out.append(l)
     C,TT,fl=KAM_(t);a=Vector(C);CA.location=a;q=(Vector(TT)-a).to_track_quat('-Z','Y')
     if fr==0: stav.q=q
     elif stav.q.dot(q)<0: q=-q

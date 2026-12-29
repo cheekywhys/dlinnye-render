@@ -33,7 +33,7 @@ def vyezd(t,sg,ta,xl):                                                # поли
     return cx-sg*R_*math.sin(th),-8+R_*math.cos(th),0.,-sg*(math.pi/2-th)+sg*.42*k,0.,sg*.05*k
 def pogon(t,sg,ta,xl,gap,xf):                                         # после поворота — держит дистанцию gap(t) за героями
     if t<=ta: return vyezd(t,sg,ta,xl)
-    g0=-8-YH(ta);u=ss(t,ta,ta+1.7);y=YH(t)+mx(g0+2*(t-ta)*(1-u),gap(t),u);q=.05
+    g0=-8-YH(ta);u=ss(t,ta,ta+1.35);y=YH(t)+mx(g0+2*(t-ta)*(1-u),gap(t),u);q=.05
     x=lambda s:mx(xl,xf(s),ss(s,ta,ta+1.6));yaw=math.atan2((x(t+q)-x(t-q))/(2*q),VH(min(t,15)))*1.2
     return x(t),y,.012*S_(t*29+sg),yaw,.010*S_(t*21+sg),.014*S_(t*19)-yaw*.15
 BUM1=9.02
@@ -48,9 +48,9 @@ def kuvyrok(t,P0,t0,v,w,ax=0,g=11.,hh=.85,vz=7.,kon=None):            # подб
     c=abs(math.cos(a));low=.55*c+.0+abs(math.sin(a))*1.4               # чтобы не проваливалась
     return x+v*.05*d,y-dist,max(0,h),a,d
 def cop1(t):
-    f=lambda s:pogon(s,-1,2.35,-2.9,lambda q:mx(9.5,8.2,ss(q,5.5,7.5)),lambda q:-3.0+1.9*ss(q,6.0,7.4)+2.9*ss(q,7.2,8.2)+.3*S_(q*1.7))
+    f=lambda s:pogon(s,-1,1.95,-2.9,lambda q:mx(9.5,8.2,ss(q,5.5,7.5)),lambda q:-3.0+1.9*ss(q,6.0,7.4)+2.9*ss(q,7.2,8.2)+.3*S_(q*1.7))
     return f(t) if t<BUM1 else None
-def cop2(t): return pogon(t,1,2.75,3.1,lambda q:mx(11.0,34.0,ss(q,9.3,14.2)) if q>7 else mx(11.,15.,ss(q,5.6,7.)),lambda q:3.2+.25*S_(q*1.5+1)-5.6*ss(q,9.35,10.3)*(1)+.0)
+def cop2(t): return pogon(t,1,2.3,3.1,lambda q:mx(11.0,34.0,ss(q,9.3,14.2)) if q>7 else mx(11.,15.,ss(q,5.6,7.)),lambda q:3.2+.25*S_(q*1.5+1)-5.6*ss(q,9.35,10.3)*(1)+.0)
 def cop3(t):                                                          # догоняет от перекрёстка −140
     y=YH(t)+mx(60,37,ss(t,8.5,14.));return 3.0+.2*S_(t*1.3),y,.012*S_(t*27),0.,.01*S_(t*20),.012*S_(t*18)
 STOPB=-280+2.6                                                        # борт автобуса со стороны погони
