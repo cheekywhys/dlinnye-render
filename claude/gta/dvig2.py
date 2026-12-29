@@ -80,7 +80,7 @@ def ekip_vraga(k,f,i,P,zhiv=True):                                    # кто �
             with policaj('de'): f=sh2(k,f,'de',lico(k,'de'),tm(P,(0,-1.95,1.62)),.56,1.5,rot=.03*s_(t*3),S=ST(t,.5),**RIC)
         if og and int(t*24)%2: f=pal(k,f,A_,cl(i),.6,i)
     elif v=='tank':
-        n=q.get('who') or GN[i%4];f=shar_gang(k,f,n,lok_((.55,.30,2.62),P),.44);A_=lok_((0,-4.5,1.76),P);w=1
+        n=q.get('who') or GN[i%4];C_=lok_((.55,.30,2.62),P);f=shar_gang(k,f,n,C_,.44) if n in GN else sh2(k,f,n,ZLO,C_,.44,.4,rot=.05*s_(t*4),S=ST(t,1.),**RIC);A_=lok_((0,-4.5,1.76),P);w=1
     else: return f
     if og:
         for j in range(w): f=puli_m(k,f,ocher(t,A_,cl(i+j),i*.13+j*.31,4.,1 if w==1 else 2,1.4))
@@ -134,6 +134,18 @@ def rakety(k,f):
             if z>.8: X=k.P(tuple(ce));f=dym(f,x,y,t,t0,6,.5*p/120+.2);f=k.za(f,lambda w:spr(vspyh(w,x,y,0,.5*p,t),'raketa',x,y,p*.9,270 if X[0]<x else 90),z)
         f=dymm(k,f,(A_[0],A_[1]-.6,A_[2]+.3),t0,8,.9,(.9,.88,.92),.8)
     return f
+def pushka(k,f):                                                       # выстрелы нашего танка: VY=[(миг, точка цели в мире)]
+    t=k.t;h=T.hero(t)
+    for i,(a,C) in enumerate(getattr(T,'VY',())):
+        d=t-a
+        if not 0<=d<1.4: continue
+        an=T.BASH(a) if hasattr(T,'BASH') else 0.;m=lambda L:(L*math.sin(an),.2-L*math.cos(an),1.76);D=lok_(m(4.9),T.hero(a));C=C() if callable(C) else C
+        if d<.14: f=k.za(f,lambda w:glow(w,*k.P(D)[:2],k.P(D)[3]*2.4,(255,190,90),.9),k.P(D)[2]+9) if k.P(D)[2]>.7 else f;f=pal(k,f,D,C,2.6,i)
+        f=dymm(k,f,D,a,14,2.2,(.88,.85,.88),1.3)
+        if d<.26:
+            u=d/.26;P=[mx(p,q,u) for p,q in zip(D,C)];x,y,z,p=k.P(P)
+            if z>.8: f=glow(f,x,y,p*.8,(255,200,110),.8);f=puli_m(k,f,[(D,C,u)],.10)
+    return f
 def ekipazh(k,f,skip=()):
     t=k.t;h=T.hero(t);L={n:T.mesto(n,t) for n in T.EKIP if n not in skip and not(n in getattr(T,'NET',{}) and T.NET[n](t))};sx={n:k.P(P)[0] for n,(P,r) in L.items()};G={n:lico(k,n,sx[n],sx) for n in L}
     for n in sorted(L,key=lambda n:-k.P(L[n][0])[2]):
@@ -175,7 +187,7 @@ def risuj(do=None,posle=None,vverh=None):
         f=vragi(k,f,False);f=stoyat(k,f)
         for i,(a,P,R) in enumerate(T.VZ): f=babah(k,f,P,a,R,i)
         zad=k.K[0][1]>h[1]+1.5                                        # камера сзади
-        f=dopshary(k,f,False);f=ekipazh(k,f);f=rul2(k,f,h) if not zad else f;f=oruzhie(k,f,None,h,'-');f=rakety(k,f);f=iskry_geroya(k,f)
+        f=dopshary(k,f,False);f=ekipazh(k,f);f=rul2(k,f,h) if not zad else f;f=oruzhie(k,f,None,h,'-');f=rakety(k,f);f=pushka(k,f);f=iskry_geroya(k,f)
         f=vragi(k,f,True);f=dopshary(k,f,True)
         if posle: f=posle(k,f)
         d0,d1=T.DEN;l0,l1=T.LIV;u=t/T.KON;z=[q for q in T.ZV if q[0]<=t][-1]
