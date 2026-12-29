@@ -6,7 +6,7 @@ if r_ in('centr','nab','prom'): ulica(r_,k0_,k1_)
 else: MESTA[r_](k0_,k1_)
 CC=((.05,.35,.75),(.85,.65,.10),(.62,.12,.55),(.10,.55,.40),(.9,.88,.85),(.95,.35,.05))
 def _heli_gang(): _NS['heli']()
-VIDY=dict(police=_NS['police'],jeepb=dzhip,bus=_NS['bus'],tank=_NS['tank'],bochka=_NS['bochka'],larek=_NS['larek'],heli=_NS['heli'],kater=_NS['kater'],katerp=_NS['katerp'],katbandy=_NS['katbandy'],katalka=_NS['katalka'],skor=_NS['skoraya'],limo=_NS['limuz'],super=_NS['super_'],samolet=_NS['samolet'],ponch=_NS['ponch'],vorota=_NS['vorota'],vyshka=_NS['vyshka'],fasad=_NS['fasad'],mostik=_NS['mostik'],lift=_NS['lift'],balkon=_NS['balkon'],zamok3=_NS['zamok3'],vorotaz=_NS['vorotaz'],kresla=_NS['kresla'],dveri=_NS['dveri'],bugor=_NS['bugor'],shchit=_NS['shchit'],aerostat=_NS['aerostat'],gospital=_NS['gospital'],**{'t%d'%i:(lambda c=c:parked(0,0,c,1)) for i,c in enumerate(CC)})
+VIDY=dict(police=_NS['police'],jeepb=dzhip,bus=_NS['bus'],tank=_NS['tank'],bochka=_NS['bochka'],larek=_NS['larek'],heli=_NS['heli'],kater=_NS['kater'],katerp=_NS['katerp'],katbandy=_NS['katbandy'],katalka=_NS['katalka'],skor=_NS['skoraya'],limo=_NS['limuz'],super=_NS['super_'],samolet=_NS['samolet'],ponch=_NS['ponch'],vorota=_NS['vorota'],vyshka=_NS['vyshka'],fasad=_NS['fasad'],mostik=_NS['mostik'],lift=_NS['lift'],balkon=_NS['balkon'],krylo=_NS['krylo'],shlagb=_NS['shlagb'],zamok3=_NS['zamok3'],vorotaz=_NS['vorotaz'],kresla=_NS['kresla'],dveri=_NS['dveri'],bugor=_NS['bugor'],shchit=_NS['shchit'],aerostat=_NS['aerostat'],gospital=_NS['gospital'],**{'t%d'%i:(lambda c=c:parked(0,0,c,1)) for i,c in enumerate(CC)})
 VIDY.update(globals().get('VIDY_',{}))
 def nado(v):
     if v not in KOL: koll(v,VIDY[v])
