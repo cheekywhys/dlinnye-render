@@ -1,0 +1,40 @@
+name: film3k
+run-name: film3k ${{ inputs.tag }}
+on:
+  workflow_dispatch:
+    inputs:
+      tag: {required: true}
+      jobs: {required: true}
+      qs: {required: false, default: '.75 8'}
+      iz: {required: false, default: ''}
+permissions: {contents: read, actions: read}
+jobs:
+  part:
+    name: part ${{ matrix.j.n }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: {j: "${{ fromJSON(inputs.jobs) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: tools
+        run: |
+          for n in 1 2 3 4; do sudo timeout 60 apt-get update -q; sudo DEBIAN_FRONTEND=noninteractive timeout 150 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 python3-numpy python3-opencv python3-pil python3-cairo ffmpeg fontconfig xz-utils && break; sudo sed -i "s#http://azure.archive#http://archive#g" /etc/apt/apt-mirrors.txt || true; done
+          pip install -q bpy==5.3.1 numpy OpenEXR
+          sudo mkdir -p /home/claude && sudo chown $USER /home/claude && tar xJf claude/g3/pak.txz -C /home/claude
+      - name: old keys
+        if: inputs.iz != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh run download ${{ inputs.iz }} -R ${{ github.repository }} -n kl-${{ matrix.j.n }} -D kl || true
+      - name: shoot
+        env: {J: "${{ toJSON(matrix.j) }}", QS: "${{ inputs.qs }}"}
+        run: python run3k.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "part-${{ matrix.j.n }}", path: out/, if-no-files-found: warn, compression-level: 0, retention-days: 5}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "kl-${{ matrix.j.n }}", path: kl/, if-no-files-found: ignore, compression-level: 0, retention-days: 5}
