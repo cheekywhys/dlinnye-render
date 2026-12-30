@@ -11,7 +11,7 @@ def dozhd3(k,f,far,y0=-3.4,m=1.):                                     # купю
         if (Y>y0)!=far: continue
         x,y,z,p=k.P((X,Y,z_))
         if z>1.4 and -60<x<1980 and -60<y<1140: S_.append((z,x,y,p,i))
-    S_.sort(reverse=True);g=[S_[j:j+70] for j in range(0,len(S_),70)]
+    S_.sort(reverse=True);g=[S_[j:j+110] for j in range(0,len(S_),110)]
     for G_ in g:
         def fn(c):
             for z,x,y,p,i in G_:
@@ -42,9 +42,9 @@ def kv(k,f):
     if not q: return f
     P,L,a=q;t=k.t;puh=1+.18*(T.TE+.2<t<T.TB_)*abs(s_(t*14));x,y,z,p=k.P(P)
     return k.za(f,lambda w:ov(w,on(TT(x,y,L*p/620*puh,a+.03*s_(t*3)),kevin,pas(t),t,.4*s_(t*1.2),0)),z-.4) if z>.7 else f
-def do(k,f): f=dozhd3(k,f,True);return kv(k,f)
+def do(k,f): return dozhd3(k,f,True)
 def posle(k,f):
-    t=k.t
+    t=k.t;f=kv(k,f)
     if T.TL<t<T.TS+.2:                                                # брюхо скребёт асфальт
         for j in range(3):
             a=T.TL+int((t-T.TL)*10-j)/10.
