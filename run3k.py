@@ -3,7 +3,9 @@ import json,os,subprocess,sys,time
 j=json.loads(os.environ['J']);iz=os.environ.get('IZ','');Q,S=os.environ.get('QS','.75 8').split();n,g,a,b=j['n'],j['g'],int(j['a']),int(j['b']);F='/home/claude/gran/f';t=time.time();os.makedirs('out',exist_ok=True);os.makedirs('kl',exist_ok=True);ks=[k for k in j['k'].split(',') if k]
 if g[0]=='s' and g[1:3].isdigit():                                       # станция поезда: a==b — только снять ключи
     subprocess.run('tar xJf claude/p/pak.txz -C /home/claude',shell=True,check=True);W='/home/claude/poezd';E={**os.environ,'ST':g,'OMP_NUM_THREADS':'1'}
-    for _ in range(4):
+    if not ks:                                                           # ключи по плану: свои и по одному соседнему с краёв
+        q=subprocess.run([sys.executable,'-c',"import sys,json,importlib;sys.path[:0]=['%s/f'];print(json.dumps(importlib.import_module('%s').PL.keys()))"%(W,g)],capture_output=True,text=True,check=True);A=json.loads(q.stdout.strip().split('\n')[-1]);ks=[k for k in A if a<=k<b];lo=[k for k in A if k<a][-1:];hi=[k for k in A if k>=b][:1];ks=sorted(set(lo+ks+hi));print('ключи по плану',len(ks),flush=True)
+    for _ in range(60):
         ne=[k for k in ks if not os.path.exists('kl/%05d.npz'%int(k))]
         if ne: subprocess.run(['python',W+'/f/mir_f.py',Q,S,os.path.abspath('kl'),'x','0','0','1',','.join(ne)],cwd=W,stdout=sys.stdout,env={**os.environ,'ST':g})
     assert all(os.path.exists('kl/%05d.npz'%int(k)) for k in ks);print('ключи',round(time.time()-t),flush=True)
