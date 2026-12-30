@@ -22,7 +22,7 @@ jobs:
         with: {python-version: '3.13'}
       - name: tools
         run: |
-          for n in 1 2 3 4; do sudo timeout 60 apt-get update -q; sudo DEBIAN_FRONTEND=noninteractive timeout 150 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 python3-numpy python3-opencv python3-pil python3-cairo ffmpeg fontconfig xz-utils && break; sudo sed -i "s#http://azure.archive#http://archive#g" /etc/apt/apt-mirrors.txt || true; done
+          for n in 1 2 3 4; do sudo timeout 60 apt-get update -q || true; sudo DEBIAN_FRONTEND=noninteractive timeout 150 apt-get install -y -q --no-install-recommends libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 libice6 python3-numpy python3-opencv python3-pil python3-cairo ffmpeg fontconfig xz-utils && break; sudo sed -i "s#http://azure.archive#http://archive#g" /etc/apt/apt-mirrors.txt || true; done
           pip install -q bpy==5.3.1 numpy OpenEXR
           sudo mkdir -p /home/claude && sudo chown $USER /home/claude && tar xJf claude/g3/pak.txz -C /home/claude
       - name: old keys
