@@ -169,10 +169,10 @@ class Us(Sc):
     def odeyalo(s,t):
         g=ss(t,.85,1.95);T=s.tug(t);o=s.ost(t);w=t-s.UK;X,Y=s.YU;x2,y2=s.YC
         # углы: A СЗ, B ЮЗ, C ЮВ, D СВ
-        yn=mx(Y-1.22,y2-1.12,g)-.5*T-.35*o*T;ys=mx(Y-3.6,Y+1.95,g)+(-.35*T-.35*o*T);hw=mx(2.7,2.1,T);hs=mx(2.7,.95,T);xm=mx(X,x2,g);xs=mx(X,(X+x2)/2,g);xs=mx(xs,X,T)
+        yn=mx(Y-1.22,y2-1.42,g)-.5*T-.35*o*T;ys=mx(Y-3.6,Y+1.95,g)+(-.35*T-.35*o*T);hw=mx(2.7,2.1,T);hs=mx(2.7,.95,T);xm=mx(X,x2,g);xs=mx(X,(X+x2)/2,g);xs=mx(xs,X,T)
         fl=ss(w,0,.45);return dict(tex='us_o',uv=(1.,1.),A=(xm-hw,yn),B=(xs-hs,ys),C=(xs+hs,ys),D=(xm+hw,yn),zc=0,zh=0,skl=.045+.03*T,fr=.55,seed=3,fly=fl)
     def kam(s,t):
-        x,y,D=KEY(t,[(0,.55,-1.75,8.0),(.95,.5,-1.45,8.8),(1.95,-.75,1.1,21.5),(s.UK,-.55,.9,19.5),(s.KON,-.5,.85,19.)]);a,b=tr(t,(s.UK,.30));T=s.tug(t);return kam(x,y,D,0,dx=a+.05*T*S_(t*50),dy_=b+.05*T*S_(t*43))
+        x,y,D=KEY(t,[(0,.55,-1.50,8.0),(.95,.5,-1.30,8.8),(1.90,-.75,1.1,21.5),(2.65,-.35,.55,17.0),(s.UK,-.25,.45,16.2),(s.KON,-.25,.45,16.2)]);a,b=tr(t,(s.UK,.30));T=s.tug(t);return kam(x,y,D,0,dx=a+.05*T*S_(t*50),dy_=b+.05*T*S_(t*43))
 SC=dict(cl=Cl(),it=It(),id=Id(),za=Za(),jp=Jp(),eg=Eg(),us=Us());ORD=list(SC);BS=dict(cl=0,it=6,id=12,za=20,jp=28,eg=34,us=38);F0={n:round(b*B*60) for n,b in BS.items()}
 PRE={'cl':28}                                                         # Чили снимается с запасом до нуля — для стыка
 def kol(n): i=ORD.index(n);return (F0[ORD[i+1]] if i<6 else NF)-F0[n]

@@ -56,7 +56,7 @@ def kr_stav(t):
         dx,dy,dz=Q.sdvig(t,k['i'],k['c']) if Q.sdvig else (0,0,0)
         for o,V,S in k['L']:
             if isinstance(S,str): 
-                if DYN: o.location=(V[0,0]+dx,V[0,1]+dy,dz+zq if not(SCN=='it' and k['i']==SIC and t>Q.HIT) else -9)
+                if DYN: o.location=(V[0,0]+dx,V[0,1]+dy,dz+zq if not(SCN=='it' and k['i']==SIC and t>Q.HIT or SCN=='id' and k['i']==Q.MAL and t>Q.PL-.42) else -9)
                 continue
             if not DYN and S is None: continue
             X,Y,Z=V[:,0],V[:,1],V[:,2]+dz+zq
@@ -66,7 +66,7 @@ def kr_stav(t):
             X=X+dx;Y=Y+dy
             if S is not None:
                 Z=Z.copy()
-                for b in sh.values():
+                for b in (sh.values() if dz<.5 else ()):
                     x,y,z=b['P'];r=b['r'];ro=np.hypot((X-x)/b['sx'],Y-y);bt=z-r*.96
                     if bt<ZT+.05+zq and z>.9: A=min(.20,max(0,ZT+zq-bt+.02)*.5);Z-=A*np.exp(-(ro/(r*.95))**2)*np.clip(S/.3,0,1)
                     if z>.75: c=np.sqrt(np.clip(r*r-ro*ro,0,None));Z=np.where((ro<r)&(S>.05),np.maximum(np.minimum(Z,z-c*.97),ZB+.05+zq),Z)
@@ -191,7 +191,7 @@ def stav(t,fr):
     if 'z' in PODV: q=Q.pod(t);o=PODV['z'];o.location=q[:3];o.scale=q[3:6];o.rotation_quaternion=Euler((q[7],0,q[6])).to_quaternion();out.append(o)
     if SCN=='it': w=t-Q.ST;u=ss(t,Q.ST+.05,Q.ST+.45);KAR.location=(-4.60+.5*u,2.75,2.75-1.85*u);KAR.rotation_quaternion=Euler((.9*u+.25*math.exp(-6*max(0,w))*math.sin(w*22)*(w>0),.35*u,0)).to_quaternion();out.append(KAR)
     if SCN=='jp':
-        a=Q.shk(t);zq=Q.zq(t);RZ=Euler((0,0,-RX_)).to_matrix();SH.rotation_quaternion=(RZ@Euler((a,0,0)).to_matrix()).to_quaternion();SH.location=(5.5,.62,zq*.4);out.append(SH);f=ss(t,.18,.62);AN.rotation_quaternion=Euler((0,-1.52*f+.10*math.sin(t*28)*(t<.2),.5*f)).to_quaternion();AN.location=(-3.2-.0*f,.6,zq*.5+.39*f);out.append(AN);M=RZ@Euler((a,0,0)).to_matrix();r=random.Random(9);t0=.80
+        a=Q.shk(t);zq=Q.zq(t);RZ=Euler((0,0,-RX_)).to_matrix();SH.rotation_quaternion=(RZ@Euler((a,0,0)).to_matrix()).to_quaternion();SH.location=(5.5,.62,zq*.4);out.append(SH);f=ss(t,.18,.62);AN.rotation_quaternion=Euler((0,-1.52*f+.10*math.sin(t*28)*(t<.2),.5*f)).to_quaternion();AN.location=(-.75,3.0,zq*.5+.39*f);out.append(AN);M=RZ@Euler((a,0,0)).to_matrix();r=random.Random(9);t0=.80
         for i,o in enumerate(LET):
             p=Vector(o['p']);q=[r.uniform(-1,1) for _ in range(6)]
             if t<t0: o.location=SH.location+M@p;o.rotation_quaternion=M.to_quaternion()
