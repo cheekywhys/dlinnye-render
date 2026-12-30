@@ -121,6 +121,7 @@ def _most(kto):
         d=t-TK;return 0.,y,HK+7.6*d-4.9*d*d,.10*S_(d*2),-A_+.62*ss(d,.1,1.2)+.05*S_(d*5),.12*S_(d*3.1)
     MT=dict(MEST0)
     if kto==1: MT['in']=(-.50,.02,1.34,.42);MT['br']=(.02,.80,1.30,.36)
+    if kto==2: MT['us']=(-.54,-.05,1.47,.53);MT['br']=(.52,.10,1.50,.51);MT['au']=(.66,1.25,2.02,.50);MT['in']=(-.62,1.15,1.95,.47)
     def par(n,t,P): d=t-TK;w=ss(d,.1,.5);i=dict(us=0,br=1,au=2).get(n,3);return P[0],P[1],P[2]+w*(.10+.07*(i%3))
     M=sidit(MT,hero,par)
     def kp(i,t):
@@ -133,7 +134,7 @@ def _most(kto):
     else:
         FR=1.70;KON=3.0;mir=lambda f:TK-1.05+(f if f<FR else FR+(f-FR)*.07)
         def kam(f):
-            t=mir(f);h=hero(t);u=ss(f,.75,1.35);w=ss(f,FR,KON);a=((-24.,-VK-5.,HK+6.5),(0,-VK+.6,HK+.6),21.);b=((-7.9+.8*w,h[1]-3.2+.5*w,h[2]+.15),(0,h[1]-.1,h[2]+1.0),24.+1.5*w);return tuple(tuple(mx(p,q,u) for p,q in zip(a[j],b[j])) for j in(0,1))+(mx(a[2],b[2],u),)
+            t=mir(f);h=hero(t);u=ss(f,.42,1.15);w=ss(f,FR,KON);a=((-24.,-VK-5.,HK+6.5),(0,-VK+.6,HK+.6),21.);b=((-7.9+.8*w,h[1]-3.2+.5*w,h[2]+.15),(0,h[1]-.1,h[2]+1.0),24.+1.5*w);return tuple(tuple(mx(p,q,u) for p,q in zip(a[j],b[j])) for j in(0,1))+(mx(a[2],b[2],u),)
     return base(KON=KON,mir=mir,hero=hero,mesto=M,shary=lambda t:{n:M(n,t) for n in MT},akt=lambda t:{'k%d'%i:kp(i,t) for i in range(2)},kd=kp,kam=kam,TK=TK,FR=1.70,svet=lambda t:(hero(t)[0],hero(t)[1],hero(t)[2]),put_h=lambda t:-Yh(t),SVZ=1,most=1)
 # ---- 8. падают на крышу того же банка: камера та же, что в первом кадре
 def _fin():
