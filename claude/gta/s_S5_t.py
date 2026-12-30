@@ -9,7 +9,7 @@ def our(n):
         x,y=Y[n];z=.04+R[n]+.045*abs(S_(t*3+i))
         if t<1.1: z+=.5*abs(S_(t*5.2+i*.9))*(1-t/1.1)
         w=ss(t,1.3,1.8);x+=(-.55 if n in('au','in') else .75)*w      # расступились
-        if t>TH: u=ss(t,TH,TH+.6);x=mx(x,dict(us=.95,br=1.75,au=-1.05,**{'in':-.72})[n],u);y=mx(y,dict(us=-2.15,br=-2.4,au=-2.1,**{'in':-2.75})[n],u);z+=.10*abs(S_(t*6+i))*u+(.35*abs(S_((t-31)*5+i)) if t>31 else 0)
+        if t>TH: u=ss(t,TH,TH+.6);x=mx(x,dict(us=.95,br=1.75,au=-1.05,**{'in':-.55})[n],u);y=mx(y,dict(us=-2.15,br=-2.4,au=-2.1,**{'in':-3.05})[n],u);z+=.10*abs(S_(t*6+i))*u+(.35*abs(S_((t-31)*5+i)) if t>31 else 0)
         return (x,y,z)
     return P
 def de(t):
