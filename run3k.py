@@ -7,7 +7,7 @@ if g[0]=='s' and g[1:3].isdigit():                                       # ст�
         q=subprocess.run([sys.executable,'-c',"import sys,json,importlib;sys.path[:0]=['%s/f'];print(json.dumps(importlib.import_module('%s').PL.keys()))"%(W,g)],capture_output=True,text=True,check=True);A=json.loads(q.stdout.strip().split('\n')[-1]);ks=[k for k in A if a<=k<b];lo=[k for k in A if k<a][-1:];hi=[k for k in A if k>=b][:1];ks=sorted(set(lo+ks+hi));print('ключи по плану',len(ks),flush=True)
     for _ in range(60):
         ne=[k for k in ks if not os.path.exists('kl/%05d.npz'%int(k))]
-        if ne: subprocess.run(['python',W+'/f/mir_f.py',Q,S,os.path.abspath('kl'),'x','0','0','1',','.join(ne)],cwd=W,stdout=sys.stdout,env={**os.environ,'ST':g})
+        if ne: subprocess.run(['python',W+'/f/mir_f.py',Q,S,os.path.abspath('kl'),'x','0','0','1',','.join(map(str,ne))],cwd=W,stdout=sys.stdout,env={**os.environ,'ST':g})
     assert all(os.path.exists('kl/%05d.npz'%int(k)) for k in ks);print('ключи',round(time.time()-t),flush=True)
     if a==b: sys.exit(0)
     P=[]
@@ -17,7 +17,7 @@ if g[0]=='s' and g[1:3].isdigit():                                       # ст�
 if g=='pr':                                                            # проба «поезд»: свой мир и своя сборка
     subprocess.run('tar xJf claude/p/pak.txz -C /home/claude',shell=True,check=True);W='/home/claude/poezd'
     ne=[k for k in ks if not os.path.exists('kl/%05d.npz'%int(k))]
-    if ne: subprocess.run(['python',W+'/mir3d.py',Q,S,os.path.abspath('kl'),'poezd','0','0','1',','.join(ne)],cwd=W,stdout=sys.stdout)
+    if ne: subprocess.run(['python',W+'/mir3d.py',Q,S,os.path.abspath('kl'),'poezd','0','0','1',','.join(map(str,ne))],cwd=W,stdout=sys.stdout)
     assert all(os.path.exists('kl/%05d.npz'%int(k)) for k in ks);print('ключи',round(time.time()-t),flush=True);P=[]
     for i in range(4):
         x,y=a+(b-a)*i//4,a+(b-a)*(i+1)//4;P.append(subprocess.Popen(['/usr/bin/python3.12',W+'/f/kadry.py',os.path.abspath('kl'),'r',str(x),str(y),os.path.abspath('out/pr_%05d.mp4'%x)],env={**os.environ,'OMP_NUM_THREADS':'1'}))
@@ -25,7 +25,7 @@ if g=='pr':                                                            # про�
 sh=lambda *c,**k:subprocess.run(list(c),check=True,**k)
 if ks:
     ne=[k for k in ks if not os.path.exists('kl/%05d.npz'%int(k))];print('ключей',len(ks),'снять',len(ne),flush=True)
-    if ne: subprocess.run(['python',F+'/snyat.py',g,Q,S,os.path.abspath('kl'),'0','1',','.join(ne)],cwd=F,stdout=sys.stdout)
+    if ne: subprocess.run(['python',F+'/snyat.py',g,Q,S,os.path.abspath('kl'),'0','1',','.join(map(str,ne))],cwd=F,stdout=sys.stdout)
     assert all(os.path.exists('kl/%05d.npz'%int(k)) for k in ks)
 print('ключи',round(time.time()-t),flush=True);m=min(4,max(1,(b-a)//20));P=[]
 for i in range(m):
